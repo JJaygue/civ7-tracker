@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>Civ VII · Desafíos</title>
+  <link rel="stylesheet" href="./styles.css?v=20261221b" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">VII</div>
+        <div>
+          <div class="brand-row">
+            <h1 class="brand-title" data-i18n="brandTitle">Civ VII · Desafíos</h1>
+            <span class="badge-mode" data-i18n="modeBadge">LOCAL</span>
+            <span id="sync-status" class="status-pill status-ok">Listo</span>
+          </div>
+          <p class="brand-subtitle" data-i18n="brandSubtitle">Seguimiento de hitos, líderes, eras y estrategias</p>
+        </div>
+      </div>
+
+      <div class="global-progress-box" data-i18n-aria="globalProgress" aria-label="Progreso global">
+        <div class="global-progress-meta">
+          <span data-i18n="globalProgress">Progreso global</span>
+          <strong id="global-progress-text">0 / 0 (0%)</strong>
+        </div>
+        <div class="progress-track progress-track--lg">
+          <div id="global-progress-bar" class="progress-fill progress-fill--gold" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" title="Español">
+            <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="16" fill="#AA151B"/>
+              <rect y="4" width="24" height="8" fill="#F1BF00"/>
+            </svg>
+            <span>ES</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">
+            <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="16" fill="#012169"/>
+              <path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFF" stroke-width="3.2"/>
+              <path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.6"/>
+              <path d="M12,0 V16 M0,8 H24" stroke="#FFF" stroke-width="5.2"/>
+              <path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3"/>
+            </svg>
+            <span>EN</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="btn-game-plan" data-i18n="planBtn">Plan de partida</button>
+        <button type="button" class="btn btn-secondary" id="btn-export" data-i18n="exportBtn">Exportar JSON</button>
+        <label class="btn btn-primary" for="input-import">
+          <span data-i18n="importBtn">Importar JSON</span>
+          <input id="input-import" type="file" accept="application/json,.json" hidden />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" data-i18n-aria="sidebarAria" aria-label="Resumen de progreso">
+      <details class="sidebar-details panel" open>
+        <summary class="panel-summary">
+          <span data-i18n="eraTitle">Progreso por era</span>
+          <span class="summary-hint" data-i18n="filterHint">Filtrar</span>
+        </summary>
+        <div id="era-progress-list" class="progress-list"></div>
+      </details>
+
+      <details class="sidebar-details panel" open>
+        <summary class="panel-summary">
+          <span data-i18n="foundationTitle">Fundación</span>
+          <span class="summary-hint" data-i18n="pathHint">Ruta</span>
+        </summary>
+        <div id="foundation-progress-list" class="progress-list"></div>
+      </details>
+
+      <details class="sidebar-details panel" open>
+        <summary class="panel-summary">
+          <span data-i18n="leadersTitle">Líderes</span>
+          <span class="summary-hint" data-i18n="iconsHint">Iconos</span>
+        </summary>
+        <div id="leader-progress-list" class="progress-list progress-list--scroll"></div>
+      </details>
+    </aside>
+
+    <section class="content" data-i18n-aria="catalogAria" aria-label="Catálogo de desafíos">
+      <form id="filters-form" class="filters-panel panel" autocomplete="off">
+        <div class="search-toolbar" role="region" data-i18n-aria="toolbarAria" aria-label="Buscador y filtros rápidos">
+          <div class="search-row-main">
+            <label class="search-field" for="search-input">
+              <span class="sr-only" data-i18n="searchLabel">Buscar</span>
+              <input id="search-input" type="search" placeholder="ID (MAR-001), requisito, civilización o notas..." />
+            </label>
+            <button type="button" class="icon-toggle-btn" id="btn-filter-meta" aria-pressed="false" data-i18n-title="onlyMetaTitle" data-i18n-aria="onlyMetaTitle" title="Mostrar solo metas" aria-label="Mostrar solo metas">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+              </svg>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-filters" data-i18n="resetBtn">Limpiar</button>
+          </div>
+
+          <div class="search-row-controls">
+            <div class="segmented-group" role="group" data-i18n-aria="eraLabel" aria-label="Era">
+              <button type="button" class="seg-btn era-btn" data-era="ANTIGÜEDAD" aria-pressed="false" title="Antigüedad" aria-label="Antigüedad">
+                <img class="seg-icon" src="./assets/icons/antiquity.png" alt="" loading="lazy" onerror="this.style.display='none'" />
+                <span>ANT</span>
+              </button>
+              <button type="button" class="seg-btn era-btn" data-era="EXPLORACIÓN" aria-pressed="false" title="Exploración" aria-label="Exploración">
+                <img class="seg-icon" src="./assets/icons/exploration.png" alt="" loading="lazy" onerror="this.style.display='none'" />
+                <span>EXP</span>
+              </button>
+              <button type="button" class="seg-btn era-btn" data-era="MODERNA" aria-pressed="false" title="Moderna" aria-label="Moderna">
+                <img class="seg-icon" src="./assets/icons/modern_age.png" alt="" loading="lazy" onerror="this.style.display='none'" />
+                <span>MOD</span>
+              </button>
+            </div>
+
+            <div class="segmented-group" role="group" data-i18n-aria="originLabel" aria-label="Origen">
+              <button type="button" class="seg-btn origin-btn is-active" data-origin="" aria-pressed="true" data-i18n="originAllShort">Todos</button>
+              <button type="button" class="seg-btn origin-btn" data-origin="BASE" aria-pressed="false" data-i18n="originBase">Base</button>
+              <button type="button" class="seg-btn origin-btn" data-origin="DLC" aria-pressed="false" data-i18n="originDlc">DLC</button>
+            </div>
+
+            <div class="segmented-group" role="group" data-i18n-aria="statusLabel" aria-label="Estado">
+              <button type="button" class="seg-btn status-btn is-active" data-status="" aria-pressed="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+                </svg>
+                <span data-i18n="statusAllShort">Todos</span>
+              </button>
+              <button type="button" class="seg-btn status-btn" data-status="completed" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span data-i18n="statusDoneShort">Hechos</span>
+              </button>
+              <button type="button" class="seg-btn status-btn" data-status="pending" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8"/><line x1="9" y1="12" x2="15" y2="12"/>
+                </svg>
+                <span data-i18n="statusPendingShort">Pendientes</span>
+              </button>
+            </div>
+
+            <label class="sort-control" for="sort-select">
+              <span class="sr-only" data-i18n="sortLabel">Ordenar por</span>
+              <select id="sort-select" data-i18n-aria="sortLabel" aria-label="Ordenar por">
+                <option value="id" data-i18n="sortId">ID</option>
+                <option value="meta" data-i18n="sortMeta">Metas primero</option>
+                <option value="pending" data-i18n="sortPending">Pendientes primero</option>
+                <option value="recent" data-i18n="sortRecent">Completados recientes</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </form>
+
+      <div id="active-filters" class="active-filters" hidden></div>
+
+      <div class="results-toolbar">
+        <span id="results-count" role="status" aria-live="polite"></span>
+        <div class="toolbar-meta">
+          <span class="shortcuts-hint" data-i18n="shortcutsHint">Atajos: / buscar · Esc limpiar</span>
+          <span class="save-note">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span data-i18n="autosave">Guardado automático en este navegador</span>
+          </span>
+        </div>
+      </div>
+
+      <div id="challenges-grid" class="challenges-grid" role="list"></div>
+
+      <div id="pagination-bar" class="pagination-bar" hidden>
+        <button type="button" id="btn-load-more" class="btn btn-secondary">Cargar más</button>
+        <button type="button" id="btn-show-all" class="btn btn-secondary" data-i18n="showAll">Mostrar todos</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="game-plan-modal" class="plan-modal" aria-labelledby="plan-modal-title">
+    <div class="plan-modal-head">
+      <div class="plan-modal-title-wrap">
+        <h2 id="plan-modal-title" data-i18n="planTitle">Plan de partida</h2>
+        <span id="plan-total-count" class="plan-total-badge" hidden>0</span>
+      </div>
+      <button type="button" class="btn btn-secondary btn-icon" id="btn-close-plan" data-i18n-aria="closeLabel" data-i18n-title="closeLabel" aria-label="Cerrar" title="Cerrar">✕</button>
+    </div>
+
+    <div class="plan-controls">
+      <label class="plan-field">
+        <span data-i18n="planLeader">Líder</span>
+        <select id="plan-leader">
+          <option value="">Cualquier líder</option>
+        </select>
+      </label>
+
+      <label class="plan-field">
+        <span data-i18n="planStartEra">Era inicial</span>
+        <select id="plan-era">
+          <option value="ANTIGÜEDAD">Antigüedad</option>
+          <option value="EXPLORACIÓN">Exploración</option>
+          <option value="MODERNA">Moderna</option>
+          <option value="">Todas</option>
+        </select>
+      </label>
+
+      <label class="plan-field">
+        <span data-i18n="planCivAntiquity">Civ · Antigüedad</span>
+        <select id="plan-civ-ant">
+          <option value="">Sin seleccionar</option>
+        </select>
+      </label>
+
+      <label class="plan-field">
+        <span data-i18n="planCivExploration">Civ · Exploración</span>
+        <select id="plan-civ-exp">
+          <option value="">Sin seleccionar</option>
+        </select>
+      </label>
+
+      <label class="plan-field">
+        <span data-i18n="planCivModern">Civ · Moderna</span>
+        <select id="plan-civ-mod">
+          <option value="">Sin seleccionar</option>
+        </select>
+      </label>
+
+      <div class="plan-toggles">
+        <label class="checkbox-inline">
+          <input type="checkbox" id="plan-only-meta" />
+          <span data-i18n="onlyMeta">★ Solo metas</span>
+        </label>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="plan-include-milestones" />
+          <span data-i18n="planIncludeMilestones">Incluir hitos</span>
+        </label>
+      </div>
+
+      <div class="plan-actions">
+        <button type="button" class="btn btn-secondary" id="btn-copy-plan" data-i18n="planCopy">Copiar</button>
+      </div>
+    </div>
+
+    <div class="plan-body">
+      <ul id="game-plan-list" class="plan-groups"></ul>
+    </div>
+  </dialog>
+
+  <script src="./app.js?v=20261221b" defer></script>
+</body>
+</html>

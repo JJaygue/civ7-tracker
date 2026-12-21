@@ -1,0 +1,296 @@
+[
+  {
+    "CATEGORIA": "ADA LOVELACE",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/ada_lovelace.png",
+    "CATEGORIA_ES": "Ada Lovelace",
+    "CATEGORIA_EN": "Ada Lovelace"
+  },
+  {
+    "CATEGORIA": "TUTORIALES",
+    "TIPO": "FUNDACION",
+    "ICONO": "",
+    "CATEGORIA_ES": "Tutoriales",
+    "CATEGORIA_EN": "Tutorials"
+  },
+  {
+    "CATEGORIA": "MARAVILLAS",
+    "TIPO": "FUNDACION",
+    "ICONO": "",
+    "CATEGORIA_ES": "Maravillas",
+    "CATEGORIA_EN": "Wonders"
+  },
+  {
+    "CATEGORIA": "CIVILIZACION",
+    "TIPO": "FUNDACION",
+    "ICONO": "",
+    "CATEGORIA_ES": "Civilización",
+    "CATEGORIA_EN": "Civilization"
+  },
+  {
+    "CATEGORIA": "HITOS",
+    "TIPO": "FUNDACION",
+    "ICONO": "",
+    "CATEGORIA_ES": "Hitos",
+    "CATEGORIA_EN": "Milestones"
+  },
+  {
+    "CATEGORIA": "HAZAÑAS",
+    "TIPO": "FUNDACION",
+    "ICONO": "",
+    "CATEGORIA_ES": "Hazañas",
+    "CATEGORIA_EN": "Feats"
+  },
+  {
+    "CATEGORIA": "ALEJANDRO",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/alexander.png",
+    "CATEGORIA_ES": "Alejandro",
+    "CATEGORIA_EN": "Alexander"
+  },
+  {
+    "CATEGORIA": "AMINA",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/amina.png",
+    "CATEGORIA_ES": "Amina",
+    "CATEGORIA_EN": "Amina"
+  },
+  {
+    "CATEGORIA": "ASHOKA REMEDIADOR",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/ashoka_world_renouncer.png",
+    "CATEGORIA_ES": "Ashoka (Remediador)",
+    "CATEGORIA_EN": "Ashoka, World Renouncer"
+  },
+  {
+    "CATEGORIA": "ASHOKA CONQUISTADOR",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/ashoka_world_conqueror.png",
+    "CATEGORIA_ES": "Ashoka (Conquistador)",
+    "CATEGORIA_EN": "Ashoka, World Conqueror"
+  },
+  {
+    "CATEGORIA": "AUGUSTO",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/augustus.png",
+    "CATEGORIA_ES": "Augusto",
+    "CATEGORIA_EN": "Augustus"
+  },
+  {
+    "CATEGORIA": "BENJAMIN FRANKLIN",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/benjamin_franklin.png",
+    "CATEGORIA_ES": "Benjamin Franklin",
+    "CATEGORIA_EN": "Benjamin Franklin"
+  },
+  {
+    "CATEGORIA": "CATALINA LA GRANDE",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/catherine_the_great.png",
+    "CATEGORIA_ES": "Catalina la Grande",
+    "CATEGORIA_EN": "Catherine the Great"
+  },
+  {
+    "CATEGORIA": "CARLOMAGNO",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/charlemagne.png",
+    "CATEGORIA_ES": "Carlomagno",
+    "CATEGORIA_EN": "Charlemagne"
+  },
+  {
+    "CATEGORIA": "CONFUCIO",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/confucius.png",
+    "CATEGORIA_ES": "Confucio",
+    "CATEGORIA_EN": "Confucius"
+  },
+  {
+    "CATEGORIA": "EDWARD TEACH",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/edward_teach.png",
+    "CATEGORIA_ES": "Edward Teach",
+    "CATEGORIA_EN": "Edward Teach"
+  },
+  {
+    "CATEGORIA": "FEDERICO BARROCO",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/friedrich_baroque.png",
+    "CATEGORIA_ES": "Federico (Barroco)",
+    "CATEGORIA_EN": "Frederick, Baroque"
+  },
+  {
+    "CATEGORIA": "FEDERICO OBLICUO",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/friedrich_oblique.png",
+    "CATEGORIA_ES": "Federico (Oblicuo)",
+    "CATEGORIA_EN": "Frederick, Oblique"
+  },
+  {
+    "CATEGORIA": "GENGIS KAN",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/genghis_khan.png",
+    "CATEGORIA_ES": "Gengis Kan",
+    "CATEGORIA_EN": "Genghis Khan"
+  },
+  {
+    "CATEGORIA": "GILGAMESH",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/gilgamesh.png",
+    "CATEGORIA_ES": "Gilgamesh",
+    "CATEGORIA_EN": "Gilgamesh"
+  },
+  {
+    "CATEGORIA": "HARRIET TUBMAN",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/harriet_tubman.png",
+    "CATEGORIA_ES": "Harriet Tubman",
+    "CATEGORIA_EN": "Harriet Tubman"
+  },
+  {
+    "CATEGORIA": "HATSHEPSUT",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/hatshepsut.png",
+    "CATEGORIA_ES": "Hatshepsut",
+    "CATEGORIA_EN": "Hatshepsut"
+  },
+  {
+    "CATEGORIA": "HIMIKO CHAMANA",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/himiko_high_shaman.png",
+    "CATEGORIA_ES": "Himiko (Chamana)",
+    "CATEGORIA_EN": "Himiko, High Shaman"
+  },
+  {
+    "CATEGORIA": "HIMIKO REINA",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/himiko_queen_of_wa.png",
+    "CATEGORIA_ES": "Himiko (Reina)",
+    "CATEGORIA_EN": "Himiko, Queen of Wa"
+  },
+  {
+    "CATEGORIA": "IBN BATTUTA",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/ibn_battuta.png",
+    "CATEGORIA_ES": "Ibn Battuta",
+    "CATEGORIA_EN": "Ibn Battuta"
+  },
+  {
+    "CATEGORIA": "ISABEL",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/isabella.png",
+    "CATEGORIA_ES": "Isabel",
+    "CATEGORIA_EN": "Isabella"
+  },
+  {
+    "CATEGORIA": "JOSE RIZAL",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/jose_rizal.png",
+    "CATEGORIA_ES": "José Rizal",
+    "CATEGORIA_EN": "José Rizal"
+  },
+  {
+    "CATEGORIA": "LAFAYETTE",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/lafayette.png",
+    "CATEGORIA_ES": "Lafayette",
+    "CATEGORIA_EN": "Lafayette"
+  },
+  {
+    "CATEGORIA": "LAKSHMIBAI",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/lakshmibai.png",
+    "CATEGORIA_ES": "Lakshmibai",
+    "CATEGORIA_EN": "Lakshmibai"
+  },
+  {
+    "CATEGORIA": "MAQUIAVELO",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/machiavelli.png",
+    "CATEGORIA_ES": "Maquiavelo",
+    "CATEGORIA_EN": "Machiavelli"
+  },
+  {
+    "CATEGORIA": "NAPOLEON EMPERADOR",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/napoleon_emperor.png",
+    "CATEGORIA_ES": "Napoleón (Emperador)",
+    "CATEGORIA_EN": "Napoleon, Emperor"
+  },
+  {
+    "CATEGORIA": "PACHACUTEC",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/pachacuti.png",
+    "CATEGORIA_ES": "Pachacútec",
+    "CATEGORIA_EN": "Pachacuti"
+  },
+  {
+    "CATEGORIA": "SAYYIDA AL HURRA",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/sayyida_al_hurra.png",
+    "CATEGORIA_ES": "Sayyida al-Hurra",
+    "CATEGORIA_EN": "Sayyida al-Hurra"
+  },
+  {
+    "CATEGORIA": "SIMON BOLIVAR",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/simon_bolivar.png",
+    "CATEGORIA_ES": "Simón Bolívar",
+    "CATEGORIA_EN": "Simón Bolívar"
+  },
+  {
+    "CATEGORIA": "TECUMSEH",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/tecumseh.png",
+    "CATEGORIA_ES": "Tecumseh",
+    "CATEGORIA_EN": "Tecumseh"
+  },
+  {
+    "CATEGORIA": "TRUNG TRAC",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/trung_trac.png",
+    "CATEGORIA_ES": "Trung Trac",
+    "CATEGORIA_EN": "Trung Trac"
+  },
+  {
+    "CATEGORIA": "JERJES AQUEMENIDA",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/xerxes_the_achaemenid.png",
+    "CATEGORIA_ES": "Jerjes (Aqueménida)",
+    "CATEGORIA_EN": "Xerxes, The Achaemenid"
+  },
+  {
+    "CATEGORIA": "JERJES REY",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/xerxes_king_of_kings.png",
+    "CATEGORIA_ES": "Jerjes (Rey de Reyes)",
+    "CATEGORIA_EN": "Xerxes, King of Kings"
+  },
+  {
+    "CATEGORIA": "YI SUN-SIN",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/yi_sun_sin.png",
+    "CATEGORIA_ES": "Yi Sun-sin",
+    "CATEGORIA_EN": "Yi Sun-sin"
+  },
+  {
+    "CATEGORIA": "TOYOTOMI HIDEYOSHI",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/toyotomi_hideyoshi.png",
+    "CATEGORIA_ES": "Toyotomi Hideyoshi",
+    "CATEGORIA_EN": "Toyotomi Hideyoshi"
+  },
+  {
+    "CATEGORIA": "GEORGE WASHINGTON",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/george_washington.png",
+    "CATEGORIA_ES": "George Washington",
+    "CATEGORIA_EN": "George Washington"
+  },
+  {
+    "CATEGORIA": "ELIZABETH",
+    "TIPO": "LIDER",
+    "ICONO": "./assets/icons/elizabeth.png",
+    "CATEGORIA_ES": "Elizabeth",
+    "CATEGORIA_EN": "Elizabeth"
+  }
+]

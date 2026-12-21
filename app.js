@@ -1,0 +1,1607 @@
+const STORAGE_KEY = "civ7_local_progress_v1";
+const LANG_STORAGE_KEY = "civ7_lang_v1";
+const PLAN_STORAGE_KEY = "civ7_game_plan_v1";
+const SORT_STORAGE_KEY = "civ7_sort_v1";
+const PAGE_SIZE = 60;
+const FOUNDATION_ORDER = ["tutoriales", "maravillas", "civilizacion", "hazanas", "hitos"];
+const ERA_KEYS = ["ANTIGÜEDAD", "EXPLORACIÓN", "MODERNA", "TODAS"];
+const ERA_ORDER = ["antiguedad", "exploracion", "moderna"];
+const ERA_ICONS = {
+  antiguedad: "./assets/icons/antiquity.png",
+  exploracion: "./assets/icons/exploration.png",
+  moderna: "./assets/icons/modern_age.png"
+};
+
+const notesTimers = new Map();
+let searchTimer = null;
+let copyFeedbackTimer = null;
+
+const CATEGORY_I18N = {
+  tutoriales: { es: "Tutoriales", en: "Tutorials" },
+  tutorials: { es: "Tutoriales", en: "Tutorials" },
+  maravillas: { es: "Maravillas", en: "Wonders" },
+  wonders: { es: "Maravillas", en: "Wonders" },
+  civilizacion: { es: "Civilización", en: "Civilization" },
+  civilization: { es: "Civilización", en: "Civilization" },
+  hazanas: { es: "Hazañas", en: "Feats" },
+  feats: { es: "Hazañas", en: "Feats" },
+  hitos: { es: "Hitos", en: "Milestones" },
+  milestones: { es: "Hitos", en: "Milestones" },
+  lideres: { es: "Líderes", en: "Leaders" },
+  leaders: { es: "Líderes", en: "Leaders" },
+  lider: { es: "Líder", en: "Leader" },
+  leader: { es: "Líder", en: "Leader" },
+  "sin categoria": { es: "Sin categoría", en: "Uncategorized" },
+  uncategorized: { es: "Sin categoría", en: "Uncategorized" }
+};
+
+const I18N = {
+  es: {
+    pageTitle: "Civ VII · Desafíos",
+    brandTitle: "Civ VII · Desafíos",
+    brandSubtitle: "Seguimiento de hitos, líderes, eras y estrategias",
+    modeBadge: "LOCAL",
+    globalProgress: "Progreso global",
+    sidebarAria: "Resumen de progreso",
+    catalogAria: "Catálogo de desafíos",
+    toolbarAria: "Buscador y filtros rápidos",
+    planBtn: "Plan de partida",
+    exportBtn: "Exportar JSON",
+    importBtn: "Importar JSON",
+    exportFilePrefix: "civ7-progreso",
+    eraTitle: "Progreso por era",
+    filterHint: "Filtrar",
+    foundationTitle: "Fundación",
+    pathHint: "Ruta",
+    leadersTitle: "Líderes",
+    iconsHint: "Iconos",
+    searchLabel: "Buscar",
+    searchPlaceholder: "ID (MAR-001), requisito, civilización o notas...",
+    eraLabel: "Era",
+    originLabel: "Origen",
+    statusLabel: "Estado",
+    eraNames: {
+      antiguedad: "Antigüedad",
+      exploracion: "Exploración",
+      moderna: "Moderna",
+      todas: "Todas"
+    },
+    originAllShort: "Todos",
+    originBase: "Base",
+    originDlc: "DLC",
+    statusAllShort: "Todos",
+    statusDoneShort: "Hechos",
+    statusPendingShort: "Pendientes",
+    sortLabel: "Ordenar por",
+    sortId: "ID",
+    sortMeta: "Metas primero",
+    sortPending: "Pendientes primero",
+    sortRecent: "Completados recientes",
+    shortcutsHint: "Atajos: / buscar · Esc limpiar",
+    onlyMeta: "★ Solo metas",
+    onlyMetaTitle: "Mostrar solo metas",
+    resetBtn: "Limpiar",
+    closeLabel: "Cerrar",
+    autosave: "Guardado automático en este navegador",
+    showAll: "Mostrar todos",
+    ready: "Listo",
+    saved: "Guardado",
+    saveError: "Error al guardar",
+    invalidJson: "JSON inválido",
+    missingJson: "Faltan datos JSON",
+    missingJsonHint: "Asegúrate de tener data/categories.json y data/challenges.json",
+    noMatches: "No hay desafíos que coincidan con los filtros actuales.",
+    untitled: "Sin título",
+    uncategorized: "Sin categoría",
+    notesPlaceholder: "Notas o estrategia...",
+    toggleLabel: id => `Marcar o desmarcar ${id}`,
+    completedOn: date => `Completado el ${date}`,
+    metaOn: "★ META",
+    metaOff: "☆ Meta",
+    loadMore: n => `Cargar ${n} más`,
+    resultsCount: (vis, filt, tot) => `Mostrando ${vis} de ${filt} (${tot} totales)`,
+    globalText: (done, tot, pct) => `${done} / ${tot} (${pct}%)`,
+    planTitle: "Plan de partida",
+    planLeader: "Líder",
+    planStartEra: "Era inicial",
+    planCiv: "Civilización",
+    planCivAntiquity: "Civ · Antigüedad",
+    planCivExploration: "Civ · Exploración",
+    planCivModern: "Civ · Moderna",
+    planAnyLeader: "Cualquier líder",
+    planAnyCiv: "Sin seleccionar",
+    planIncludeMilestones: "Incluir hitos",
+    planCopy: "Copiar",
+    planCopied: "Copiado ✓",
+    planTotalLabel: n => `${n} pendientes`,
+    planSelectLeaderHint: "Selecciona un líder arriba para ver sus desafíos pendientes.",
+    planSelectCivHint: "Elige al menos una civilización (Antigüedad, Exploración o Moderna) para ver sus retos.",
+    planSelectCivWondersHint: "Elige al menos una civilización para ver sus maravillas asociadas.",
+    planGroups: {
+      leader: "Líder",
+      civ: "Civilización",
+      wonders: "Maravillas de civilización",
+      tutsFeats: "Tutoriales y hazañas",
+      milestones: "Hitos acumulativos"
+    },
+    chipCategory: "Categoría",
+    chipEra: "Era",
+    chipOrigin: "Origen",
+    chipStatus: "Estado",
+    chipMeta: "★ Solo metas",
+    chipSearch: "Búsqueda",
+    removeFilterLabel: label => `Quitar filtro ${label}`
+  },
+  en: {
+    pageTitle: "Civ VII · Challenges",
+    brandTitle: "Civ VII · Challenges",
+    brandSubtitle: "Track milestones, leaders, ages, and strategies",
+    modeBadge: "LOCAL",
+    globalProgress: "Global progress",
+    sidebarAria: "Progress summary",
+    catalogAria: "Challenges catalog",
+    toolbarAria: "Search and quick filters",
+    planBtn: "Run Planner",
+    exportBtn: "Export JSON",
+    importBtn: "Import JSON",
+    exportFilePrefix: "civ7-progress",
+    eraTitle: "Progress by age",
+    filterHint: "Filter",
+    foundationTitle: "Foundation",
+    pathHint: "Path",
+    leadersTitle: "Leaders",
+    iconsHint: "Icons",
+    searchLabel: "Search",
+    searchPlaceholder: "ID (MAR-001), requirement, civilization, or notes...",
+    eraLabel: "Age",
+    originLabel: "Source",
+    statusLabel: "Status",
+    eraNames: {
+      antiguedad: "Antiquity",
+      exploracion: "Exploration",
+      moderna: "Modern",
+      todas: "All ages"
+    },
+    originAllShort: "All",
+    originBase: "Base",
+    originDlc: "DLC",
+    statusAllShort: "All",
+    statusDoneShort: "Done",
+    statusPendingShort: "Pending",
+    sortLabel: "Sort by",
+    sortId: "ID",
+    sortMeta: "Targets first",
+    sortPending: "Pending first",
+    sortRecent: "Recently completed",
+    shortcutsHint: "Shortcuts: / search · Esc clear",
+    onlyMeta: "★ Targets only",
+    onlyMetaTitle: "Show targets only",
+    resetBtn: "Clear",
+    closeLabel: "Close",
+    autosave: "Autosaved in this browser",
+    showAll: "Show all",
+    ready: "Ready",
+    saved: "Saved",
+    saveError: "Save error",
+    invalidJson: "Invalid JSON",
+    missingJson: "Missing JSON data",
+    missingJsonHint: "Make sure data/categories.json and data/challenges.json exist",
+    noMatches: "No challenges match the current filters.",
+    untitled: "Untitled",
+    uncategorized: "Uncategorized",
+    notesPlaceholder: "Notes or strategy...",
+    toggleLabel: id => `Toggle ${id}`,
+    completedOn: date => `Completed on ${date}`,
+    metaOn: "★ TARGET",
+    metaOff: "☆ Target",
+    loadMore: n => `Load ${n} more`,
+    resultsCount: (vis, filt, tot) => `Showing ${vis} of ${filt} (${tot} total)`,
+    globalText: (done, tot, pct) => `${done} / ${tot} (${pct}%)`,
+    planTitle: "Run Planner",
+    planLeader: "Leader",
+    planStartEra: "Starting age",
+    planCiv: "Civilization",
+    planCivAntiquity: "Civ · Antiquity",
+    planCivExploration: "Civ · Exploration",
+    planCivModern: "Civ · Modern",
+    planAnyLeader: "Any leader",
+    planAnyCiv: "None selected",
+    planIncludeMilestones: "Include milestones",
+    planCopy: "Copy",
+    planCopied: "Copied ✓",
+    planTotalLabel: n => `${n} pending`,
+    planSelectLeaderHint: "Select a leader above to see their pending challenges.",
+    planSelectCivHint: "Select at least one civilization (Antiquity, Exploration, or Modern) to see its challenges.",
+    planSelectCivWondersHint: "Select at least one civilization to see its linked wonders.",
+    planGroups: {
+      leader: "Leader",
+      civ: "Civilization",
+      wonders: "Civilization Wonders",
+      tutsFeats: "Tutorials & Feats",
+      milestones: "Cumulative Milestones"
+    },
+    chipCategory: "Category",
+    chipEra: "Age",
+    chipOrigin: "Source",
+    chipStatus: "Status",
+    chipMeta: "★ Targets only",
+    chipSearch: "Search",
+    removeFilterLabel: label => `Remove filter ${label}`
+  }
+};
+
+function getLang() {
+  try {
+    return localStorage.getItem(LANG_STORAGE_KEY) === "en" ? "en" : "es";
+  } catch {
+    return "es";
+  }
+}
+
+function getSavedSort() {
+  try {
+    const v = localStorage.getItem(SORT_STORAGE_KEY);
+    return ["id", "meta", "pending", "recent"].includes(v) ? v : "id";
+  } catch {
+    return "id";
+  }
+}
+
+const state = {
+  lang: getLang(),
+  sortBy: getSavedSort(),
+  syncStatus: { key: "ready", isError: false },
+  initError: "",
+  catalog: [],
+  categorias: [],
+  progressMap: new Map(),
+  iconByName: new Map(),
+  civIconByName: new Map(),
+  tipoByCategory: new Map(),
+  categoryLabelByKey: new Map(),
+  visibleLimit: PAGE_SIZE,
+  filters: {
+    search: "",
+    categoria: "",
+    era: "",
+    origen: "",
+    estado: "",
+    soloMeta: false
+  }
+};
+
+const els = {
+  syncStatus: document.getElementById("sync-status"),
+  globalText: document.getElementById("global-progress-text"),
+  globalBar: document.getElementById("global-progress-bar"),
+  eraList: document.getElementById("era-progress-list"),
+  foundationList: document.getElementById("foundation-progress-list"),
+  leaderList: document.getElementById("leader-progress-list"),
+  filtersForm: document.getElementById("filters-form"),
+  search: document.getElementById("search-input"),
+  sortSelect: document.getElementById("sort-select"),
+  btnFilterMeta: document.getElementById("btn-filter-meta"),
+  btnReset: document.getElementById("btn-reset-filters"),
+  activeFilters: document.getElementById("active-filters"),
+  resultsCount: document.getElementById("results-count"),
+  grid: document.getElementById("challenges-grid"),
+  paginationBar: document.getElementById("pagination-bar"),
+  btnLoadMore: document.getElementById("btn-load-more"),
+  btnShowAll: document.getElementById("btn-show-all"),
+  btnExport: document.getElementById("btn-export"),
+  inputImport: document.getElementById("input-import"),
+  btnGamePlan: document.getElementById("btn-game-plan"),
+  planModal: document.getElementById("game-plan-modal"),
+  btnClosePlan: document.getElementById("btn-close-plan"),
+  planLeader: document.getElementById("plan-leader"),
+  planEra: document.getElementById("plan-era"),
+  planCivAnt: document.getElementById("plan-civ-ant"),
+  planCivExp: document.getElementById("plan-civ-exp"),
+  planCivMod: document.getElementById("plan-civ-mod"),
+  planOnlyMeta: document.getElementById("plan-only-meta"),
+  planIncludeMilestones: document.getElementById("plan-include-milestones"),
+  planTotalCount: document.getElementById("plan-total-count"),
+  btnGeneratePlan: document.getElementById("btn-generate-plan"),
+  btnCopyPlan: document.getElementById("btn-copy-plan"),
+  planList: document.getElementById("game-plan-list"),
+  sidebarDetails: [...document.querySelectorAll(".sidebar-details")]
+};
+
+function t() {
+  return I18N[state.lang] || I18N.es;
+}
+
+function normalizeText(str) {
+  return String(str ?? "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
+
+function normalizeAssetPath(raw) {
+  if (!raw) return "";
+  const clean = String(raw).trim().replace(/\\/g, "/");
+  if (/^(https?:)?\/\//i.test(clean)) return clean;
+  return clean.startsWith("./") ? clean : `./${clean.replace(/^\/+/, "")}`;
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function compareIds(a, b) {
+  return String(a.ID).localeCompare(String(b.ID), undefined, { numeric: true, sensitivity: "base" });
+}
+
+function pickLocalizedValue(val) {
+  if (val && typeof val === "object") {
+    return String(val[state.lang] ?? val.es ?? val.en ?? "").trim();
+  }
+  return String(val ?? "").trim();
+}
+
+function normalizeEraKey(rawEra) {
+  const norm = normalizeText(rawEra);
+  if (!norm || norm === "todas" || norm === "all" || norm === "all ages") return "todas";
+  if (norm === "antiguedad" || norm === "antiquity") return "antiguedad";
+  if (norm === "exploracion" || norm === "exploration") return "exploracion";
+  if (norm === "moderna" || norm === "modern") return "moderna";
+  return norm;
+}
+
+function getEraDisplayName(eraKey) {
+  const names = t().eraNames;
+  const norm = normalizeEraKey(eraKey);
+  return names[norm] || String(eraKey || names.todas);
+}
+
+function getCategoryDisplayName(rawCategory, challenge = null) {
+  if (challenge) {
+    const field = state.lang === "en"
+      ? (challenge.CATEGORIA_EN || challenge.CATEGORY_EN)
+      : (challenge.CATEGORIA_ES || challenge.CATEGORY_ES);
+    if (field) return String(field).trim();
+  }
+  const key = normalizeText(rawCategory);
+  if (!key) return t().uncategorized;
+
+  const fromCatJson = state.categoryLabelByKey.get(key);
+  if (fromCatJson?.[state.lang]) return fromCatJson[state.lang];
+
+  if (CATEGORY_I18N[key]?.[state.lang]) return CATEGORY_I18N[key][state.lang];
+
+  return String(rawCategory).trim();
+}
+
+function getSubcategoryDisplayName(challenge) {
+  if (!challenge) return "";
+  if (state.lang === "en") {
+    const en = challenge.SUBCATEGORIA_EN || challenge.SUBCATEGORY_EN;
+    if (en) return String(en).trim();
+  } else {
+    const es = challenge.SUBCATEGORIA_ES || challenge.SUBCATEGORY_ES;
+    if (es) return String(es).trim();
+  }
+  return pickLocalizedValue(challenge.SUBCATEGORIA);
+}
+
+function getChallengeTitle(challenge) {
+  if (!challenge) return t().untitled;
+  if (state.lang === "en") {
+    const en = pickLocalizedValue(
+      challenge.REQUISITO_EN ||
+      challenge.REQUIREMENT_EN ||
+      challenge.DESCRIPCION_EN ||
+      challenge.DESCRIPTION_EN ||
+      challenge.TITULO_EN ||
+      challenge.TITLE_EN
+    );
+    if (en) return en;
+  } else {
+    const es = pickLocalizedValue(
+      challenge.REQUISITO_ES ||
+      challenge.DESCRIPCION_ES ||
+      challenge.TITULO_ES
+    );
+    if (es) return es;
+  }
+  return (
+    pickLocalizedValue(challenge.REQUISITO) ||
+    pickLocalizedValue(challenge.DESCRIPCION) ||
+    pickLocalizedValue(challenge.TITULO) ||
+    t().untitled
+  );
+}
+
+function getChallengeDescription(challenge) {
+  if (!challenge) return "";
+  if (state.lang === "en") {
+    const en = pickLocalizedValue(challenge.DESCRIPCION_EN || challenge.DESCRIPTION_EN);
+    if (en) return en;
+  } else {
+    const es = pickLocalizedValue(challenge.DESCRIPCION_ES);
+    if (es) return es;
+  }
+  return pickLocalizedValue(challenge.DESCRIPCION);
+}
+
+function getOriginDisplayName(rawOrigin) {
+  const tr = t();
+  const norm = normalizeText(rawOrigin);
+  if (!norm) return "";
+  if (norm === "base" || norm === "juego base" || norm === "base game") return tr.originBase;
+  if (norm === "dlc") return tr.originDlc;
+  return String(rawOrigin).trim();
+}
+
+function allowsSubcategory(categoria) {
+  const key = normalizeText(categoria);
+  return key === "maravillas" || key === "civilizacion" || key === "wonders" || key === "civilization";
+}
+
+function resolveTipo(categoria) {
+  const key = normalizeText(categoria);
+  const fromJson = state.tipoByCategory.get(key);
+  if (fromJson === "FUNDACION" || fromJson === "LIDER") return fromJson;
+  return FOUNDATION_ORDER.includes(key) ? "FUNDACION" : "LIDER";
+}
+
+function extractReqPrefix(ch) {
+  const req = pickLocalizedValue(ch.REQUISITO);
+  const idx = req.indexOf(" - ");
+  return idx > 0 ? req.slice(0, idx).trim() : "";
+}
+
+function getLeaderName(ch) {
+  const catKey = normalizeText(ch.CATEGORIA);
+  if (catKey === "lideres" || catKey === "lider" || catKey === "leaders" || catKey === "leader") {
+    return String(ch.SUBCATEGORIA || "").trim();
+  }
+  if (resolveTipo(ch.CATEGORIA) === "LIDER") {
+    return String(ch.CATEGORIA || "").trim();
+  }
+  return "";
+}
+
+function resolveCivIcon(challenge) {
+  const subKey = normalizeText(challenge.SUBCATEGORIA);
+  if (subKey && state.civIconByName.has(subKey)) {
+    return state.civIconByName.get(subKey);
+  }
+  const prefixKey = normalizeText(extractReqPrefix(challenge));
+  if (prefixKey && state.civIconByName.has(prefixKey)) {
+    return state.civIconByName.get(prefixKey);
+  }
+  return "";
+}
+
+function setSyncStatus(key, isError = false) {
+  state.syncStatus = { key, isError };
+  if (!els.syncStatus) return;
+  const tr = t();
+  els.syncStatus.textContent = typeof tr[key] === "string" ? tr[key] : key;
+  els.syncStatus.className = `status-pill ${isError ? "status-offline" : "status-ok"}`;
+}
+
+function hasActiveFilters() {
+  const f = state.filters;
+  return Boolean(f.search.trim() || f.categoria || f.era || f.origen || f.estado || f.soloMeta);
+}
+
+/* --- STORAGE --- */
+function sanitizeProgressEntry(raw) {
+  if (!raw || typeof raw !== "object") {
+    return { estado: false, fecha_completado: "", es_meta: false, notas: "" };
+  }
+  return {
+    estado: Boolean(raw.estado ?? raw.completed ?? raw.done),
+    fecha_completado: typeof raw.fecha_completado === "string" ? raw.fecha_completado : "",
+    es_meta: Boolean(raw.es_meta ?? raw.meta ?? raw.target),
+    notas: typeof raw.notas === "string" ? raw.notas : "",
+    updated_at: typeof raw.updated_at === "string" ? raw.updated_at : ""
+  };
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const obj = JSON.parse(raw);
+    if (obj && typeof obj === "object") {
+      state.progressMap = new Map(
+        Object.entries(obj).map(([k, v]) => [k, sanitizeProgressEntry(v)])
+      );
+    }
+  } catch {
+    state.progressMap = new Map();
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(state.progressMap)));
+    setSyncStatus("saved", false);
+  } catch {
+    setSyncStatus("saveError", true);
+  }
+}
+
+function updateEntry(id, patch) {
+  const cur = state.progressMap.get(id) || sanitizeProgressEntry(null);
+  state.progressMap.set(id, { ...cur, ...patch, updated_at: new Date().toISOString() });
+  saveProgress();
+}
+
+
+
+function flushPendingNotes() {
+  for (const [id, timer] of notesTimers.entries()) {
+    clearTimeout(timer);
+    notesTimers.delete(id);
+    const textarea = els.grid?.querySelector(`.card[data-id="${CSS.escape(id)}"] .card-notes`);
+    if (textarea) {
+      updateEntry(id, { notas: textarea.value });
+    }
+  }
+}
+
+/* --- CATALOG --- */
+async function loadCatalog() {
+  const [catsRes, chRes] = await Promise.all([
+    fetch("./data/categories.json", { cache: "no-store" }),
+    fetch("./data/challenges.json", { cache: "no-store" })
+  ]);
+  if (!catsRes.ok || !chRes.ok) {
+    throw new Error(`HTTP ${catsRes.status} / ${chRes.status}`);
+  }
+  state.categorias = await catsRes.json();
+  state.catalog = await chRes.json();
+
+  state.iconByName.clear();
+  state.tipoByCategory.clear();
+  state.categoryLabelByKey.clear();
+
+  for (const cat of state.categorias) {
+    const key = normalizeText(cat.CATEGORIA);
+    if (!key) continue;
+    const icon = normalizeAssetPath(cat.ICONO);
+    if (icon) state.iconByName.set(key, icon);
+    state.tipoByCategory.set(key, String(cat.TIPO || "").toUpperCase());
+
+    const labelEs = String(cat.CATEGORIA_ES || cat.NOMBRE_ES || cat.CATEGORIA || "").trim();
+    const labelEn = String(cat.CATEGORIA_EN || cat.NOMBRE_EN || cat.NAME_EN || cat.EN || "").trim();
+    if (labelEs || labelEn) {
+      state.categoryLabelByKey.set(key, {
+        es: labelEs || cat.CATEGORIA,
+        en: labelEn || CATEGORY_I18N[key]?.en || labelEs || cat.CATEGORIA
+      });
+    }
+  }
+
+  try {
+    const civRes = await fetch("./data/civ-icons.json", { cache: "no-store" });
+    if (civRes.ok) {
+      const civJson = await civRes.json();
+      state.civIconByName.clear();
+      for (const [k, v] of Object.entries(civJson || {})) {
+        const icon = normalizeAssetPath(v);
+        if (k && icon) state.civIconByName.set(normalizeText(k), icon);
+      }
+    }
+  } catch {
+    // Opcional: si no existe civ-icons.json, no bloquea la app
+  }
+}
+
+function getMergedChallenges() {
+  return state.catalog.map(c => {
+    const p = state.progressMap.get(String(c.ID)) || {};
+    return {
+      ...c,
+      ID: String(c.ID),
+      ESTADO: Boolean(p.estado),
+      FECHA_COMPLETADO: p.fecha_completado || "",
+      ES_META: Boolean(p.es_meta),
+      NOTAS: p.notas || ""
+    };
+  });
+}
+
+/* --- I18N --- */
+function applyStaticTranslations() {
+  const tr = t();
+  document.documentElement.lang = state.lang;
+  document.title = tr.pageTitle;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (typeof tr[key] === "string") {
+      el.textContent = tr[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    const key = el.dataset.i18nAria;
+    if (typeof tr[key] === "string") {
+      el.setAttribute("aria-label", tr[key]);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    const key = el.dataset.i18nTitle;
+    if (typeof tr[key] === "string") {
+      el.title = tr[key];
+    }
+  });
+
+  if (els.search) els.search.placeholder = tr.searchPlaceholder;
+
+  document.querySelectorAll(".era-btn[data-era]").forEach(btn => {
+    const label = getEraDisplayName(btn.dataset.era);
+    btn.title = label;
+    btn.setAttribute("aria-label", label);
+  });
+
+  if (els.planEra) {
+    for (const opt of els.planEra.options) {
+      opt.textContent = getEraDisplayName(opt.value || "TODAS");
+    }
+  }
+
+  document.querySelectorAll(".lang-btn[data-lang]").forEach(btn => {
+    const active = btn.dataset.lang === state.lang;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
+  setSyncStatus(state.syncStatus.key, state.syncStatus.isError);
+
+  if (state.initError && els.resultsCount) {
+    els.resultsCount.textContent = `${tr.missingJsonHint} (${state.initError})`;
+  }
+}
+
+/* --- FILTERING, SORTING & RENDERING --- */
+function sortFilteredChallenges(items) {
+  const mode = state.sortBy;
+  const copy = [...items];
+
+  if (mode === "meta") {
+    return copy.sort((a, b) => Number(b.ES_META) - Number(a.ES_META) || compareIds(a, b));
+  }
+  if (mode === "pending") {
+    return copy.sort((a, b) =>
+      Number(a.ESTADO) - Number(b.ESTADO) ||
+      Number(b.ES_META) - Number(a.ES_META) ||
+      compareIds(a, b)
+    );
+  }
+  if (mode === "recent") {
+    return copy.sort((a, b) => {
+      const da = a.FECHA_COMPLETADO || "";
+      const db = b.FECHA_COMPLETADO || "";
+      if (da !== db) return db.localeCompare(da);
+      return Number(b.ESTADO) - Number(a.ESTADO) || compareIds(a, b);
+    });
+  }
+  return copy.sort(compareIds);
+}
+
+function matchesOrigin(challengeOrigin, filterOrigin) {
+  const want = normalizeText(filterOrigin);
+  if (!want) return true;
+  const val = normalizeText(challengeOrigin);
+  if (want === "base") return val === "base" || val === "juego base" || val === "base game";
+  if (want === "dlc") return val.includes("dlc");
+  return val === want;
+}
+
+function getFiltered() {
+  const q = normalizeText(state.filters.search);
+  const eraFilter = state.filters.era ? normalizeEraKey(state.filters.era) : "";
+  const items = getMergedChallenges();
+
+  const matched = items.filter(d => {
+    if (state.filters.categoria && d.CATEGORIA !== state.filters.categoria) return false;
+    if (eraFilter && normalizeEraKey(d.ERA || "TODAS") !== eraFilter) return false;
+    if (!matchesOrigin(d.ORIGEN, state.filters.origen)) return false;
+    if (state.filters.estado === "completed" && !d.ESTADO) return false;
+    if (state.filters.estado === "pending" && d.ESTADO) return false;
+    if (state.filters.soloMeta && !d.ES_META) return false;
+    if (q) {
+      const hay = normalizeText([
+        d.ID,
+        d.CATEGORIA,
+        getCategoryDisplayName(d.CATEGORIA, d),
+        d.SUBCATEGORIA,
+        getSubcategoryDisplayName(d),
+        d.REQUISITO,
+        d.DESCRIPCION,
+        getChallengeTitle(d),
+        getChallengeDescription(d),
+        d.ERA,
+        getEraDisplayName(d.ERA),
+        d.ORIGEN,
+        getOriginDisplayName(d.ORIGEN),
+        d.NOTAS
+      ].join(" "));
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  return sortFilteredChallenges(matched);
+}
+
+function syncQuickFilterButtons() {
+  const activeEra = state.filters.era ? normalizeEraKey(state.filters.era) : "";
+  document.querySelectorAll(".era-btn[data-era]").forEach(btn => {
+    const on = Boolean(activeEra) && normalizeEraKey(btn.dataset.era) === activeEra;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+
+  const activeOrigin = String(state.filters.origen || "").toUpperCase();
+  document.querySelectorAll(".origin-btn[data-origin]").forEach(btn => {
+    const on = String(btn.dataset.origin || "").toUpperCase() === activeOrigin;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+
+  const activeStatus = state.filters.estado;
+  document.querySelectorAll(".status-btn[data-status]").forEach(btn => {
+    const on = btn.dataset.status === activeStatus;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+
+  if (els.btnFilterMeta) {
+    const metaOn = Boolean(state.filters.soloMeta);
+    els.btnFilterMeta.classList.toggle("is-active", metaOn);
+    els.btnFilterMeta.setAttribute("aria-pressed", String(metaOn));
+  }
+
+  if (els.sortSelect && els.sortSelect.value !== state.sortBy) {
+    els.sortSelect.value = state.sortBy;
+  }
+}
+
+function renderActiveFilterChips() {
+  if (!els.activeFilters) return;
+  const tr = t();
+  const chips = [];
+
+  if (state.filters.categoria) {
+    chips.push({ key: "categoria", label: `${tr.chipCategory}: ${getCategoryDisplayName(state.filters.categoria)}` });
+  }
+  if (state.filters.era) {
+    chips.push({ key: "era", label: `${tr.chipEra}: ${getEraDisplayName(state.filters.era)}` });
+  }
+  if (state.filters.origen) {
+    const originText = getOriginDisplayName(state.filters.origen);
+    chips.push({ key: "origen", label: `${tr.chipOrigin}: ${originText}` });
+  }
+  if (state.filters.estado) {
+    const statusText = state.filters.estado === "completed" ? tr.statusDoneShort : tr.statusPendingShort;
+    chips.push({ key: "estado", label: `${tr.chipStatus}: ${statusText}` });
+  }
+  if (state.filters.soloMeta) {
+    chips.push({ key: "soloMeta", label: tr.chipMeta });
+  }
+  if (state.filters.search.trim()) {
+    chips.push({ key: "search", label: `${tr.chipSearch}: "${state.filters.search.trim()}"` });
+  }
+
+  els.activeFilters.hidden = chips.length === 0;
+  els.activeFilters.innerHTML = chips
+    .map(c => `<button type="button" class="filter-chip" data-clear="${escapeHtml(c.key)}" aria-label="${escapeHtml(tr.removeFilterLabel(c.label))}">${escapeHtml(c.label)} <span aria-hidden="true">×</span></button>`)
+    .join("");
+}
+
+function renderCategoryList(targetEl, entries) {
+  if (!targetEl) return;
+  targetEl.innerHTML = entries.map(c => {
+    const p = c.total ? Math.round((c.done / c.total) * 100) : 0;
+    const icon = state.iconByName.get(normalizeText(c.name));
+    const displayName = getCategoryDisplayName(c.name);
+    const iconHtml = icon
+      ? `<img class="leader-icon" src="${escapeHtml(icon)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
+      : "";
+    return `
+      <button type="button" class="progress-btn ${state.filters.categoria === c.name ? "is-active" : ""}" data-categoria="${escapeHtml(c.name)}">
+        <div class="progress-row-head">
+          <span class="leader-label">${iconHtml}${escapeHtml(displayName)}</span>
+          <span>${c.done}/${c.total}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderProgress() {
+  const tr = t();
+  const items = getMergedChallenges();
+  const total = items.length;
+  const done = items.filter(d => d.ESTADO).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  if (els.globalText) els.globalText.textContent = tr.globalText(done, total, pct);
+  if (els.globalBar) els.globalBar.style.width = `${pct}%`;
+
+  const activeEraNorm = state.filters.era ? normalizeEraKey(state.filters.era) : "";
+  if (els.eraList) {
+    els.eraList.innerHTML = ERA_KEYS.map(era => {
+      const eraNorm = normalizeEraKey(era);
+      const group = items.filter(d => normalizeEraKey(d.ERA || "TODAS") === eraNorm);
+      const ok = group.filter(d => d.ESTADO).length;
+      const p = group.length ? Math.round((ok / group.length) * 100) : 0;
+      const isActive = Boolean(activeEraNorm) && activeEraNorm === eraNorm;
+      const eraIcon = ERA_ICONS[eraNorm];
+      const eraIconHtml = eraIcon
+        ? `<img class="leader-icon" src="${escapeHtml(eraIcon)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
+        : "";
+      return `
+        <button type="button" class="progress-btn ${isActive ? "is-active" : ""}" data-era="${escapeHtml(era)}">
+          <div class="progress-row-head">
+            <span class="leader-label">${eraIconHtml}${escapeHtml(getEraDisplayName(era))}</span>
+            <span>${ok}/${group.length}</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div>
+        </button>
+      `;
+    }).join("");
+  }
+
+  const mapCat = new Map();
+  for (const d of items) {
+    const k = d.CATEGORIA || "";
+    if (!mapCat.has(k)) mapCat.set(k, { name: k, tipo: resolveTipo(k), total: 0, done: 0 });
+    const entry = mapCat.get(k);
+    entry.total++;
+    if (d.ESTADO) entry.done++;
+  }
+
+  const allCats = [...mapCat.values()];
+  const locale = state.lang === "en" ? "en" : "es";
+
+  const foundationCats = allCats
+    .filter(c => c.tipo === "FUNDACION")
+    .sort((a, b) => {
+      const ia = FOUNDATION_ORDER.indexOf(normalizeText(a.name));
+      const ib = FOUNDATION_ORDER.indexOf(normalizeText(b.name));
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+      return getCategoryDisplayName(a.name).localeCompare(getCategoryDisplayName(b.name), locale);
+    });
+
+  const leaderCats = allCats
+    .filter(c => c.tipo !== "FUNDACION")
+    .sort((a, b) => b.done - a.done || getCategoryDisplayName(a.name).localeCompare(getCategoryDisplayName(b.name), locale));
+
+  renderCategoryList(els.foundationList, foundationCats);
+  renderCategoryList(els.leaderList, leaderCats);
+}
+
+function renderGrid() {
+  const tr = t();
+  const filtered = getFiltered();
+  const visible = filtered.slice(0, state.visibleLimit);
+  const remaining = filtered.length - visible.length;
+
+  if (els.resultsCount) {
+    els.resultsCount.textContent = tr.resultsCount(visible.length, filtered.length, state.catalog.length);
+  }
+
+  if (!visible.length) {
+    if (els.grid) {
+      els.grid.innerHTML = `<div class="panel empty-state">${escapeHtml(tr.noMatches)}</div>`;
+    }
+    if (els.paginationBar) els.paginationBar.hidden = true;
+    return;
+  }
+
+  if (els.grid) {
+    els.grid.innerHTML = visible.map(d => {
+      const catKey = normalizeText(d.CATEGORIA);
+      const subDisplay = getSubcategoryDisplayName(d);
+      const showSub = allowsSubcategory(d.CATEGORIA) && Boolean(subDisplay);
+      const catDisplay = getCategoryDisplayName(d.CATEGORIA, d);
+      const titleDisplay = getChallengeTitle(d);
+      const descDisplay = getChallengeDescription(d);
+      const showDesc = Boolean(descDisplay) && normalizeText(descDisplay) !== normalizeText(titleDisplay);
+      const originDisplay = getOriginDisplayName(d.ORIGEN);
+      const catIcon = state.iconByName.get(catKey);
+      const civIcon = showSub || catKey === "civilizacion" || catKey === "maravillas" ? resolveCivIcon(d) : "";
+      const ownIcon = normalizeAssetPath(d.ICONO);
+      const chosenIcon = ownIcon || civIcon || catIcon;
+      const iconHtml = chosenIcon
+        ? `<img class="card-icon" src="${escapeHtml(chosenIcon)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
+        : "";
+      const toggleText = tr.toggleLabel(d.ID);
+
+      return `
+        <article class="card ${d.ESTADO ? "is-done" : ""}" role="listitem" data-id="${escapeHtml(d.ID)}">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <label class="card-toggle" title="${escapeHtml(toggleText)}">
+                <input class="card-check" type="checkbox" ${d.ESTADO ? "checked" : ""} aria-label="${escapeHtml(toggleText)}" />
+              </label>
+              <div class="card-heading">
+                <div class="card-id">${escapeHtml(d.ID)} · ${escapeHtml(catDisplay)}</div>
+                <h2 class="card-title">${escapeHtml(titleDisplay)}</h2>
+                ${showDesc ? `<p class="card-desc">${escapeHtml(descDisplay)}</p>` : ""}
+              </div>
+            </div>
+            ${iconHtml}
+          </div>
+          <div class="badges">
+            ${showSub ? `<span class="badge">${escapeHtml(subDisplay)}</span>` : ""}
+            ${d.ERA ? (() => { const eIcon = ERA_ICONS[normalizeEraKey(d.ERA)]; return `<span class="badge badge-era">${eIcon ? `<img class="badge-icon" src="${escapeHtml(eIcon)}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ""}${escapeHtml(getEraDisplayName(d.ERA))}</span>`; })() : ""}
+            ${originDisplay ? `<span class="badge">${escapeHtml(originDisplay)}</span>` : ""}
+            ${d.ESTADO && d.FECHA_COMPLETADO ? `<span class="badge badge-date" title="${escapeHtml(tr.completedOn(d.FECHA_COMPLETADO))}">✓ ${escapeHtml(d.FECHA_COMPLETADO)}</span>` : ""}
+            <button type="button" class="badge btn-meta ${d.ES_META ? "meta is-active" : ""}">${escapeHtml(d.ES_META ? tr.metaOn : tr.metaOff)}</button>
+          </div>
+          <textarea class="card-notes" placeholder="${escapeHtml(tr.notesPlaceholder)}">${escapeHtml(d.NOTAS)}</textarea>
+        </article>
+      `;
+    }).join("");
+  }
+
+  if (els.paginationBar) els.paginationBar.hidden = remaining <= 0;
+  if (els.btnLoadMore) els.btnLoadMore.textContent = tr.loadMore(Math.min(PAGE_SIZE, remaining));
+}
+
+function renderAll(resetPage = false) {
+  if (resetPage) state.visibleLimit = PAGE_SIZE;
+  syncQuickFilterButtons();
+  renderActiveFilterChips();
+  renderProgress();
+  renderGrid();
+}
+
+function resetFilters() {
+  state.filters = {
+    search: "",
+    categoria: "",
+    era: "",
+    origen: "",
+    estado: "",
+    soloMeta: false
+  };
+  if (els.search) els.search.value = "";
+  renderAll(true);
+}
+
+/* --- RUN PLANNER --- */
+function loadSavedPlanConfig() {
+  try {
+    return JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || "null");
+  } catch {
+    return null;
+  }
+}
+
+function savePlanConfig(cfg) {
+  try {
+    localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(cfg));
+  } catch {
+    // Ignora fallo de cuota
+  }
+}
+
+function getCivEraMap() {
+  const civsByEra = {
+    antiguedad: new Map(),
+    exploracion: new Map(),
+    moderna: new Map(),
+    all: new Map()
+  };
+
+  for (const ch of state.catalog) {
+    const cat = normalizeText(ch.CATEGORIA);
+    const sub = String(ch.SUBCATEGORIA || "").trim();
+    if (!sub) continue;
+    if (cat !== "civilizacion" && cat !== "civilization" && cat !== "maravillas" && cat !== "wonders") {
+      continue;
+    }
+    const label = getSubcategoryDisplayName(ch) || sub;
+    const eraKey = normalizeEraKey(ch.ERA);
+    civsByEra.all.set(sub, label);
+    if (eraKey === "antiguedad" || eraKey === "exploracion" || eraKey === "moderna") {
+      civsByEra[eraKey].set(sub, label);
+    }
+  }
+  return civsByEra;
+}
+
+function populateRunSelectors() {
+  if (!els.planLeader) return;
+  const tr = t();
+  const locale = state.lang === "en" ? "en" : "es";
+  const saved = loadSavedPlanConfig() || {};
+
+  const leadersMap = new Map();
+  for (const ch of state.catalog) {
+    const cat = normalizeText(ch.CATEGORIA);
+    const subLabel = getSubcategoryDisplayName(ch) || String(ch.SUBCATEGORIA || "").trim();
+    const leaderRaw = getLeaderName(ch);
+    if (leaderRaw && !leadersMap.has(leaderRaw)) {
+      const leaderLabel =
+        cat === "lideres" || cat === "lider" || cat === "leaders" || cat === "leader"
+          ? subLabel
+          : getCategoryDisplayName(leaderRaw, ch);
+      leadersMap.set(leaderRaw, leaderLabel || leaderRaw);
+    }
+  }
+
+  const prevLeader = els.planLeader.value || saved.leader || "";
+  const sortedLeaders = [...leadersMap.entries()].sort((a, b) => a[1].localeCompare(b[1], locale));
+  els.planLeader.innerHTML = `<option value="">${escapeHtml(tr.planAnyLeader)}</option>` +
+    sortedLeaders.map(([val, label]) => `<option value="${escapeHtml(val)}">${escapeHtml(label)}</option>`).join("");
+  if (leadersMap.has(prevLeader)) els.planLeader.value = prevLeader;
+
+  const civsByEra = getCivEraMap();
+  const fillCivSelect = (selectEl, eraBucket, savedVal) => {
+    if (!selectEl) return;
+    const sourceMap = eraBucket.size ? eraBucket : civsByEra.all;
+    const current = selectEl.value || savedVal || "";
+    const sorted = [...sourceMap.entries()].sort((a, b) => a[1].localeCompare(b[1], locale));
+    selectEl.innerHTML = `<option value="">${escapeHtml(tr.planAnyCiv)}</option>` +
+      sorted.map(([val, label]) => `<option value="${escapeHtml(val)}">${escapeHtml(label)}</option>`).join("");
+    if (sourceMap.has(current)) selectEl.value = current;
+  };
+
+  fillCivSelect(els.planCivAnt, civsByEra.antiguedad, saved.civAnt || saved.civ || "");
+  fillCivSelect(els.planCivExp, civsByEra.exploracion, saved.civExp || "");
+  fillCivSelect(els.planCivMod, civsByEra.moderna, saved.civMod || "");
+
+  if (els.planEra && typeof saved.era === "string") {
+    els.planEra.value = saved.era;
+  }
+  if (els.planOnlyMeta) {
+    els.planOnlyMeta.checked = Boolean(saved.onlyMeta);
+  }
+  if (els.planIncludeMilestones) {
+    els.planIncludeMilestones.checked = Boolean(saved.includeMilestones);
+  }
+}
+
+function isEraOrLater(challengeEra, selectedEra) {
+  const selKey = normalizeEraKey(selectedEra);
+  if (selKey === "todas") return true;
+
+  const chKey = normalizeEraKey(challengeEra);
+  if (chKey === "todas") return true;
+
+  const selIdx = ERA_ORDER.indexOf(selKey);
+  const chIdx = ERA_ORDER.indexOf(chKey);
+  if (selIdx === -1 || chIdx === -1) return chKey === selKey;
+
+  return chIdx >= selIdx;
+}
+
+function buildRunGroups({
+  leader = "",
+  era = "",
+  civAnt = "",
+  civExp = "",
+  civMod = "",
+  onlyMeta = false,
+  includeMilestones = false
+} = {}) {
+  const tr = t();
+  const leaderKey = normalizeText(leader);
+  const selectedCivKeys = [civAnt, civExp, civMod].map(normalizeText).filter(Boolean);
+  const selectedCivSet = new Set(selectedCivKeys);
+  const eraKey = normalizeEraKey(era);
+
+  const pending = getMergedChallenges().filter(ch => {
+    if (ch.ESTADO) return false;
+    if (onlyMeta && !ch.ES_META) return false;
+    return true;
+  });
+
+  const leaderChallenges = pending.filter(ch =>
+    leaderKey && normalizeText(getLeaderName(ch)) === leaderKey && isEraOrLater(ch.ERA, era)
+  );
+
+  const civChallenges = pending.filter(ch => {
+    if (!selectedCivSet.size) return false;
+    const cat = normalizeText(ch.CATEGORIA);
+    return (cat === "civilizacion" || cat === "civilization") && selectedCivSet.has(normalizeText(ch.SUBCATEGORIA));
+  });
+
+  const wonderChallenges = pending.filter(ch => {
+    if (!selectedCivSet.size) return false;
+    const cat = normalizeText(ch.CATEGORIA);
+    if (cat !== "maravillas" && cat !== "wonders") return false;
+    return selectedCivSet.has(normalizeText(ch.SUBCATEGORIA)) || selectedCivSet.has(normalizeText(extractReqPrefix(ch)));
+  });
+
+  const tutsFeatsChallenges = pending.filter(ch => {
+    const cat = normalizeText(ch.CATEGORIA);
+    const isTutOrFeat =
+      cat === "tutoriales" || cat === "tutorials" ||
+      cat === "hazanas" || cat === "feats";
+    return isTutOrFeat && isEraOrLater(ch.ERA, era);
+  });
+
+  const milestoneChallenges = includeMilestones
+    ? pending.filter(ch => {
+        const cat = normalizeText(ch.CATEGORIA);
+        return (cat === "hitos" || cat === "milestones") && isEraOrLater(ch.ERA, era);
+      })
+    : [];
+
+  const selIdx = ERA_ORDER.indexOf(eraKey);
+  const sortRunItems = (a, b) => {
+    const metaDiff = Number(b.ES_META) - Number(a.ES_META);
+    if (metaDiff !== 0) return metaDiff;
+
+    const eraDist = ch => {
+      const idx = ERA_ORDER.indexOf(normalizeEraKey(ch.ERA));
+      if (selIdx === -1 || idx === -1) return 1;
+      return Math.max(0, idx - selIdx) * 2;
+    };
+    const distDiff = eraDist(a) - eraDist(b);
+    if (distDiff !== 0) return distDiff;
+
+    return compareIds(a, b);
+  };
+
+  const groups = [
+    {
+      key: "leader",
+      title: tr.planGroups.leader,
+      items: leaderChallenges.sort(sortRunItems),
+      emptyHint: !leaderKey ? tr.planSelectLeaderHint : tr.noMatches
+    },
+    {
+      key: "civ",
+      title: tr.planGroups.civ,
+      items: civChallenges.sort(sortRunItems),
+      emptyHint: !selectedCivSet.size ? tr.planSelectCivHint : tr.noMatches
+    },
+    {
+      key: "wonders",
+      title: tr.planGroups.wonders,
+      items: wonderChallenges.sort(sortRunItems),
+      emptyHint: !selectedCivSet.size ? tr.planSelectCivWondersHint : tr.noMatches
+    },
+    {
+      key: "tutsFeats",
+      title: tr.planGroups.tutsFeats,
+      items: tutsFeatsChallenges.sort(sortRunItems),
+      emptyHint: tr.noMatches
+    }
+  ];
+
+  if (includeMilestones) {
+    groups.push({
+      key: "milestones",
+      title: tr.planGroups.milestones,
+      items: milestoneChallenges.sort(sortRunItems),
+      emptyHint: tr.noMatches
+    });
+  }
+
+  return groups;
+}
+
+function getPlanItemIcon(ch) {
+  const ownIcon = normalizeAssetPath(ch.ICONO);
+  if (ownIcon) return ownIcon;
+  const catKey = normalizeText(ch.CATEGORIA);
+  if (allowsSubcategory(ch.CATEGORIA) || catKey === "civilizacion" || catKey === "maravillas") {
+    const civIcon = resolveCivIcon(ch);
+    if (civIcon) return civIcon;
+  }
+  const catIcon = state.iconByName.get(catKey);
+  if (catIcon) return catIcon;
+  const eraIcon = typeof ERA_ICONS !== "undefined" ? ERA_ICONS[normalizeEraKey(ch.ERA)] : "";
+  return eraIcon || "";
+}
+
+function syncPlanCivVisibility() {
+  const eraKey = normalizeEraKey(els.planEra?.value || "");
+  const showAnt = eraKey === "todas" || eraKey === "antiguedad";
+  const showExp = eraKey === "todas" || eraKey === "antiguedad" || eraKey === "exploracion";
+
+  const antWrap = els.planCivAnt?.closest(".plan-field");
+  const expWrap = els.planCivExp?.closest(".plan-field");
+  const modWrap = els.planCivMod?.closest(".plan-field");
+
+  if (antWrap) {
+    antWrap.classList.toggle("is-hidden", !showAnt);
+    antWrap.style.display = showAnt ? "" : "none";
+  }
+  if (expWrap) {
+    expWrap.classList.toggle("is-hidden", !showExp);
+    expWrap.style.display = showExp ? "" : "none";
+  }
+  if (modWrap) {
+    modWrap.classList.remove("is-hidden");
+    modWrap.style.display = "";
+  }
+}
+
+function renderRunGroups() {
+  if (!els.planList) return;
+  syncPlanCivVisibility();
+  const eraKey = normalizeEraKey(els.planEra?.value || "");
+  const showAnt = eraKey === "todas" || eraKey === "antiguedad";
+  const showExp = eraKey === "todas" || eraKey === "antiguedad" || eraKey === "exploracion";
+
+  const cfg = {
+    leader: els.planLeader?.value || "",
+    era: els.planEra?.value || "",
+    civAnt: showAnt ? (els.planCivAnt?.value || "") : "",
+    civExp: showExp ? (els.planCivExp?.value || "") : "",
+    civMod: els.planCivMod?.value || "",
+    onlyMeta: Boolean(els.planOnlyMeta?.checked),
+    includeMilestones: Boolean(els.planIncludeMilestones?.checked)
+  };
+  savePlanConfig(cfg);
+
+  const groups = buildRunGroups(cfg);
+  const totalCount = groups.reduce((acc, g) => acc + g.items.length, 0);
+  if (els.planTotalCount) {
+    els.planTotalCount.textContent = t().planTotalLabel(totalCount);
+    els.planTotalCount.hidden = false;
+  }
+
+  els.planList.innerHTML = groups.map(g => {
+    const rows = g.items.length
+      ? g.items.map(ch => {
+          const req = getChallengeTitle(ch);
+          const desc = typeof getChallengeDescription === "function" ? getChallengeDescription(ch) : "";
+          const showDesc = Boolean(desc) && normalizeText(desc) !== normalizeText(req);
+          const star = ch.ES_META ? " ★" : "";
+          const icon = getPlanItemIcon(ch);
+          const eraIcon = typeof ERA_ICONS !== "undefined" ? ERA_ICONS[normalizeEraKey(ch.ERA)] : "";
+          const iconHtml = icon
+            ? `<img class="plan-item-icon" src="${escapeHtml(icon)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
+            : "";
+          const eraBadge = ch.ERA
+            ? `<span class="badge badge-era plan-era-badge">${eraIcon ? `<img class="badge-icon" src="${escapeHtml(eraIcon)}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ""}${escapeHtml(getEraDisplayName(ch.ERA))}</span>`
+            : "";
+
+          return `
+            <li class="plan-item">
+              <input type="checkbox" data-plan-id="${escapeHtml(ch.ID)}" />
+              ${iconHtml}
+              <div class="plan-item-body">
+                <div class="plan-item-head">
+                  <strong>${escapeHtml(ch.ID)}${star}</strong>
+                  ${eraBadge}
+                </div>
+                <span class="plan-item-title">${escapeHtml(req)}</span>
+                ${showDesc ? `<p class="plan-item-desc">${escapeHtml(desc)}</p>` : ""}
+              </div>
+            </li>
+          `;
+        }).join("")
+      : `<li class="plan-item plan-empty"><span>${escapeHtml(g.emptyHint)}</span></li>`;
+
+    return `
+      <li class="plan-group">
+        <h3>${escapeHtml(g.title)} (${g.items.length})</h3>
+        <ul class="plan-list">${rows}</ul>
+      </li>
+    `;
+  }).join("");
+}
+
+/* --- EVENTS --- */
+function bindEvents() {
+  els.filtersForm?.addEventListener("submit", e => e.preventDefault());
+
+  els.search?.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      state.filters.search = els.search.value;
+      renderAll(true);
+    }, 120);
+  });
+
+  els.sortSelect?.addEventListener("change", () => {
+    state.sortBy = els.sortSelect.value;
+    try { localStorage.setItem(SORT_STORAGE_KEY, state.sortBy); } catch {}
+    renderAll(true);
+  });
+
+  els.btnFilterMeta?.addEventListener("click", () => {
+    state.filters.soloMeta = !state.filters.soloMeta;
+    renderAll(true);
+  });
+
+  els.btnReset?.addEventListener("click", resetFilters);
+
+  els.btnLoadMore?.addEventListener("click", () => {
+    state.visibleLimit += PAGE_SIZE;
+    renderGrid();
+  });
+
+  els.btnShowAll?.addEventListener("click", () => {
+    state.visibleLimit = state.catalog.length;
+    renderGrid();
+  });
+
+  document.querySelectorAll(".era-btn[data-era]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.era;
+      state.filters.era = normalizeEraKey(state.filters.era) === normalizeEraKey(next) ? "" : next;
+      renderAll(true);
+    });
+  });
+
+  document.querySelectorAll(".origin-btn[data-origin]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.filters.origen = btn.dataset.origin;
+      renderAll(true);
+    });
+  });
+
+  document.querySelectorAll(".status-btn[data-status]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.filters.estado = btn.dataset.status;
+      renderAll(true);
+    });
+  });
+
+  document.querySelectorAll(".lang-btn[data-lang]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const nextLang = btn.dataset.lang === "en" ? "en" : "es";
+      if (nextLang === state.lang) return;
+      state.lang = nextLang;
+      try { localStorage.setItem(LANG_STORAGE_KEY, state.lang); } catch {}
+      applyStaticTranslations();
+      renderAll(false);
+      if (els.planModal?.open) {
+        populateRunSelectors();
+        renderRunGroups();
+      }
+    });
+  });
+
+  els.eraList?.addEventListener("click", e => {
+    const b = e.target.closest("[data-era]");
+    if (!b) return;
+    const next = b.dataset.era;
+    state.filters.era = normalizeEraKey(state.filters.era) === normalizeEraKey(next) ? "" : next;
+    renderAll(true);
+  });
+
+  const onCategoryClick = e => {
+    const b = e.target.closest("[data-categoria]");
+    if (!b) return;
+    state.filters.categoria = state.filters.categoria === b.dataset.categoria ? "" : b.dataset.categoria;
+    renderAll(true);
+  };
+  els.foundationList?.addEventListener("click", onCategoryClick);
+  els.leaderList?.addEventListener("click", onCategoryClick);
+
+  els.activeFilters?.addEventListener("click", e => {
+    const chip = e.target.closest("[data-clear]");
+    if (!chip) return;
+    const key = chip.dataset.clear;
+    if (key === "soloMeta") state.filters.soloMeta = false;
+    else if (key === "search") {
+      state.filters.search = "";
+      if (els.search) els.search.value = "";
+    } else if (key in state.filters) {
+      state.filters[key] = "";
+    }
+    renderAll(true);
+  });
+
+  els.grid?.addEventListener("click", e => {
+    const btn = e.target.closest(".btn-meta");
+    if (!btn) return;
+    const id = btn.closest(".card")?.dataset.id;
+    if (!id) return;
+    const cur = state.progressMap.get(id) || {};
+    updateEntry(id, { es_meta: !cur.es_meta });
+    renderGrid();
+  });
+
+  els.grid?.addEventListener("change", e => {
+    if (!e.target.classList.contains("card-check")) return;
+    const id = e.target.closest(".card")?.dataset.id;
+    if (!id) return;
+    const checked = e.target.checked;
+    updateEntry(id, {
+      estado: checked,
+      fecha_completado: checked ? new Date().toISOString().slice(0, 10) : ""
+    });
+    renderProgress();
+    renderGrid();
+  });
+
+  els.grid?.addEventListener("input", e => {
+    if (!e.target.classList.contains("card-notes")) return;
+    const id = e.target.closest(".card")?.dataset.id;
+    if (!id) return;
+    const notas = e.target.value;
+    clearTimeout(notesTimers.get(id));
+    notesTimers.set(id, setTimeout(() => {
+      notesTimers.delete(id);
+      updateEntry(id, { notas });
+    }, 350));
+  });
+
+  els.grid?.addEventListener("focusout", e => {
+    if (!e.target.classList.contains("card-notes")) return;
+    const id = e.target.closest(".card")?.dataset.id;
+    if (!id || !notesTimers.has(id)) return;
+    clearTimeout(notesTimers.get(id));
+    notesTimers.delete(id);
+    updateEntry(id, { notas: e.target.value });
+  });
+
+  els.btnExport?.addEventListener("click", () => {
+    flushPendingNotes();
+    const payload = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      progress: Object.fromEntries(state.progressMap)
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${t().exportFilePrefix}-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  els.inputImport?.addEventListener("change", async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const source = parsed?.progress && typeof parsed.progress === "object" ? parsed.progress : null;
+      if (!source) throw new Error("Formato inválido");
+      state.progressMap = new Map(
+        Object.entries(source).map(([k, v]) => [k, sanitizeProgressEntry(v)])
+      );
+      saveProgress();
+      renderAll(false);
+    } catch {
+      setSyncStatus("invalidJson", true);
+    } finally {
+      e.target.value = "";
+    }
+  });
+
+  /* --- KEYBOARD SHORTCUTS --- */
+  document.addEventListener("keydown", e => {
+    if (els.planModal?.open) return;
+
+    const target = e.target;
+    const isTyping = Boolean(
+      target &&
+      (target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT" ||
+        target.isContentEditable)
+    );
+
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !isTyping) {
+      e.preventDefault();
+      els.search?.focus();
+      els.search?.select();
+      return;
+    }
+
+    if (e.key === "Escape") {
+      if (document.activeElement === els.search) {
+        if (els.search.value) {
+          els.search.value = "";
+          state.filters.search = "";
+          renderAll(true);
+        } else {
+          els.search.blur();
+        }
+        return;
+      }
+
+      if (!isTyping && hasActiveFilters()) {
+        resetFilters();
+      }
+    }
+  });
+
+  /* --- RUN PLANNER EVENTS --- */
+  els.btnGamePlan?.addEventListener("click", () => {
+    populateRunSelectors();
+    renderRunGroups();
+    els.planModal?.showModal?.();
+  });
+
+  els.btnClosePlan?.addEventListener("click", () => els.planModal?.close?.());
+
+  els.planModal?.addEventListener("click", e => {
+    if (e.target === els.planModal) els.planModal.close();
+  });
+  [els.planLeader, els.planEra, els.planCivAnt, els.planCivExp, els.planCivMod, els.planOnlyMeta, els.planIncludeMilestones]
+    .filter(Boolean)
+    .forEach(el => el.addEventListener("change", renderRunGroups));
+
+  els.btnCopyPlan?.addEventListener("click", async () => {
+    const lines = [];
+    els.planList?.querySelectorAll(".plan-group").forEach(group => {
+      const title = group.querySelector("h3")?.textContent?.trim();
+      const items = [...group.querySelectorAll(".plan-item:not(.plan-empty)")];
+      if (!items.length) return;
+      if (title) lines.push(`## ${title}`);
+      items.forEach(li => {
+        const chk = li.querySelector("input[type='checkbox']")?.checked ? "[x]" : "[ ]";
+        const id = li.querySelector("strong")?.textContent?.trim() || "";
+        const req = li.querySelector(".plan-item-title")?.textContent?.trim() || "";
+        const desc = li.querySelector(".plan-item-desc")?.textContent?.trim() || "";
+        lines.push(desc ? `- ${chk} ${id}: ${req} — ${desc}` : `- ${chk} ${id}: ${req}`);
+      });
+      lines.push("");
+    });
+
+    try {
+      await navigator.clipboard.writeText(lines.join("\n").trim());
+      clearTimeout(copyFeedbackTimer);
+      els.btnCopyPlan.textContent = t().planCopied;
+      copyFeedbackTimer = setTimeout(() => {
+        if (els.btnCopyPlan) els.btnCopyPlan.textContent = t().planCopy;
+      }, 1500);
+    } catch {
+      setSyncStatus("saveError", true);
+    }
+  });
+
+  els.planList?.addEventListener("change", e => {
+    const chk = e.target.closest("input[type='checkbox'][data-plan-id]");
+    if (!chk) return;
+    const id = chk.dataset.planId;
+    const checked = chk.checked;
+    chk.closest(".plan-item")?.classList.toggle("is-done", checked);
+    updateEntry(id, {
+      estado: checked,
+      fecha_completado: checked ? new Date().toISOString().slice(0, 10) : ""
+    });
+    renderProgress();
+    renderGrid();
+  });
+}
+
+/* --- INIT --- */
+async function init() {
+  const isMobile = window.matchMedia("(max-width: 640px)").matches;
+  els.sidebarDetails.forEach(d => { d.open = !isMobile; });
+  if (els.paginationBar) els.paginationBar.hidden = true;
+
+  loadProgress();
+  applyStaticTranslations();
+  bindEvents();
+
+  try {
+    await loadCatalog();
+    state.initError = "";
+    setSyncStatus("ready", false);
+    renderAll(true);
+  } catch (err) {
+    console.error("Error en init():", err);
+    state.initError = err?.message || String(err);
+    setSyncStatus("missingJson", true);
+    if (els.resultsCount) {
+      els.resultsCount.textContent = `${t().missingJsonHint} (${state.initError})`;
+    }
+    if (els.paginationBar) els.paginationBar.hidden = true;
+  }
+}
+
+init();

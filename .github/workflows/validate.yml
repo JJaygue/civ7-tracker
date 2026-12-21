@@ -1,0 +1,39 @@
+name: Validar proyecto Civ VII Tracker
+
+on:
+  push:
+    branches: [main, feat/**]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Comprobar sintaxis de app.js
+        run: node --check app.js
+
+      - name: Validar archivos JSON en data/
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const files = ["data/categories.json", "data/challenges.json", "data/civ-icons.json"];
+            for (const f of files) {
+              const raw = fs.readFileSync(f, "utf8").replace(/^\uFEFF/, "");
+              JSON.parse(raw);
+              console.log("JSON válido:", f);
+            }
+          '
+
+      - name: Validar iconos en assets/icons (case-sensitive)
+        run: node ./scripts/check-icons.mjs
