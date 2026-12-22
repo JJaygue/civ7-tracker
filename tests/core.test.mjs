@@ -1,0 +1,255 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test, { after } from "node:test";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ERA_VALUES = new Set(["ANTIGÜEDAD", "EXPLORACIÓN", "MODERNA", "TODAS"]);
+
+function readJson(relativePath) {
+  const raw = fs.readFileSync(path.join(ROOT, relativePath), "utf8").replace(/^\uFEFF/, "");
+  return JSON.parse(raw);
+}
+
+const challenges = readJson("data/challenges.json");
+const categories = readJson("data/categories.json");
+const civIcons = readJson("data/civ-icons.json");
+let summary = {};
+
+function createAppHarness(initialStorage = {}) {
+  const values = new Map(Object.entries(initialStorage));
+  const localStorage = {
+    getItem(key) {
+      return values.has(key) ? values.get(key) : null;
+    },
+    setItem(key, value) {
+      values.set(String(key), String(value));
+    },
+    removeItem(key) {
+      values.delete(String(key));
+    }
+  };
+  const document = {
+    getElementById: () => null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener: () => {},
+    documentElement: { lang: "es" },
+    title: ""
+  };
+  const window = {
+    matchMedia: () => ({ matches: false }),
+    confirm: () => true
+  };
+  const context = vm.createContext({ localStorage, document, window, console });
+  const sourcePath = path.join(ROOT, "app.js");
+  const appSource = fs.readFileSync(sourcePath, "utf8");
+  const sourceWithoutBootstrap = appSource.replace(/\ninit\(\);\s*$/, "\n");
+  assert.notEqual(sourceWithoutBootstrap, appSource, "app.js bootstrap call should be isolated in this harness");
+
+  vm.runInContext(
+    `${sourceWithoutBootstrap}
+globalThis.__civ7Test = {
+  state,
+  loadProgress,
+  saveProgress,
+  importProgressFile,
+  restoreProgressBackup,
+  isEraOrLater,
+  buildRunGroups
+};`,
+    context,
+    { filename: sourcePath }
+  );
+
+  return { api: context.__civ7Test, values };
+}
+
+test("data JSON schema, IDs, categories, and paired eras are consistent", () => {
+  assert.ok(Array.isArray(challenges));
+  assert.ok(Array.isArray(categories));
+  assert.ok(civIcons && typeof civIcons === "object" && !Array.isArray(civIcons));
+
+  const ids = new Set();
+  const categoryById = new Map();
+  for (const category of categories) {
+    for (const field of ["CATEGORIA", "TIPO", "ICONO", "CATEGORIA_ES", "CATEGORIA_EN"]) {
+      assert.equal(typeof category[field], "string", `categories.json ${field} must be a string`);
+    }
+    assert.ok(category.CATEGORIA_ES.trim(), "category Spanish name must not be empty");
+    assert.ok(category.CATEGORIA_EN.trim(), "category English name must not be empty");
+    categoryById.set(category.CATEGORIA, category);
+  }
+
+  const requiredStringFields = ["ID", "CATEGORIA", "SUBCATEGORIA", "ERA", "ORIGEN", "REQUISITO"];
+  const optionalStringFields = [
+    "DESCRIPCION",
+    "DESCRIPCION_EN",
+    "ICONO",
+    "REQUISITO_EN",
+    "SUBCATEGORIA_EN",
+    "SUBCATEGORIA_ES",
+    "TITULO",
+    "TITULO_EN"
+  ];
+  for (const challenge of challenges) {
+    for (const field of requiredStringFields) {
+      assert.equal(typeof challenge[field], "string", `${challenge.ID || "challenge"} ${field} must be a string`);
+    }
+    assert.ok(challenge.ID.trim(), "challenge IDs must not be empty");
+    assert.ok(!ids.has(challenge.ID), `duplicate challenge ID: ${challenge.ID}`);
+    ids.add(challenge.ID);
+    assert.ok(ERA_VALUES.has(challenge.ERA), `${challenge.ID} has unsupported era ${challenge.ERA}`);
+    assert.ok(categoryById.has(challenge.CATEGORIA), `${challenge.ID} has unknown category ${challenge.CATEGORIA}`);
+
+    for (const field of optionalStringFields) {
+      if (Object.hasOwn(challenge, field)) {
+        assert.equal(typeof challenge[field], "string", `${challenge.ID} ${field} must be a string when present`);
+      }
+    }
+  }
+
+  const wonderMeta = challenges.find(challenge => challenge.ID === "MAR-032");
+  const civMeta = challenges.find(challenge => challenge.ID === "CIV-032");
+  assert.ok(wonderMeta, "MAR-032 meta challenge must remain in the catalog");
+  assert.ok(civMeta, "CIV-032 meta challenge must remain in the catalog");
+  assert.equal(wonderMeta.ERA, "TODAS");
+  assert.equal(civMeta.ERA, "TODAS");
+
+  const getUniqueBySubcategory = (categoryId, excludedId) => {
+    const records = challenges.filter(challenge =>
+      challenge.CATEGORIA === categoryId && challenge.ID !== excludedId
+    );
+    const bySubcategory = new Map();
+    for (const record of records) {
+      assert.ok(record.SUBCATEGORIA.trim(), `${record.ID} must have a subcategory`);
+      assert.ok(!bySubcategory.has(record.SUBCATEGORIA), `duplicate ${categoryId} subcategory: ${record.SUBCATEGORIA}`);
+      bySubcategory.set(record.SUBCATEGORIA, record);
+    }
+    return bySubcategory;
+  };
+  const wonders = getUniqueBySubcategory("MARAVILLAS", "MAR-032");
+  const civilizations = getUniqueBySubcategory("CIVILIZACION", "CIV-032");
+  assert.deepEqual([...wonders.keys()].sort(), [...civilizations.keys()].sort());
+  for (const [subcategory, wonder] of wonders) {
+    assert.equal(
+      wonder.ERA,
+      civilizations.get(subcategory).ERA,
+      `wonder/civilization era differs for ${subcategory}`
+    );
+  }
+
+  summary = {
+    challenges: challenges.length,
+    categories: categories.length,
+    uniqueIds: ids.size,
+    pairedWonderCivilizations: wonders.size
+  };
+});
+
+test("real app.js import, backup, restore, and quarantine protect progress", async () => {
+  const previous = {
+    "KNOWN-001": { estado: true, es_meta: false, notas: "before import" }
+  };
+  const { api, values } = createAppHarness({
+    civ7_local_progress_v1: JSON.stringify(previous)
+  });
+  api.state.catalogIds = new Set(["KNOWN-001", "KNOWN-002", "KNOWN-003"]);
+  api.loadProgress();
+
+  await api.importProgressFile({
+    text: async () => JSON.stringify({
+      progress: {
+        "KNOWN-002": { estado: true, es_meta: false, notas: "imported" },
+        "UNKNOWN-001": { estado: true },
+        "KNOWN-003": { unsupported: true }
+      }
+    })
+  });
+
+  const importedRaw = values.get("civ7_local_progress_v1");
+  const imported = JSON.parse(importedRaw);
+  assert.deepEqual(Object.keys(imported), ["KNOWN-002"]);
+  assert.equal(imported["KNOWN-002"].notas, "imported");
+  assert.deepEqual([...api.state.storageNoticeArgs], [1, 1, 1]);
+
+  const backup = JSON.parse(values.get("civ7_local_progress_backup_v1"));
+  assert.equal(backup.version, 1);
+  assert.equal(backup.progress["KNOWN-001"].notas, "before import");
+
+  await api.importProgressFile({ text: async () => "{broken json" });
+  assert.equal(values.get("civ7_local_progress_v1"), importedRaw);
+  assert.equal(api.state.storageNoticeKey, "importInvalidJson");
+
+  await api.importProgressFile({
+    text: async () => JSON.stringify({ version: 2, progress: { "KNOWN-001": { estado: true } } })
+  });
+  assert.equal(values.get("civ7_local_progress_v1"), importedRaw);
+  assert.equal(api.state.storageNoticeKey, "importUnsupportedVersion");
+
+  await api.importProgressFile({
+    text: async () => JSON.stringify({ progress: { "UNKNOWN-002": { estado: true } } })
+  });
+  assert.equal(values.get("civ7_local_progress_v1"), importedRaw);
+  assert.equal(api.state.storageNoticeKey, "importNoValid");
+
+  api.restoreProgressBackup();
+  const restored = JSON.parse(values.get("civ7_local_progress_v1"));
+  assert.equal(restored["KNOWN-001"].notas, "before import");
+  assert.equal(api.state.storageLocked, false);
+
+  const corruptRaw = " { this is not valid JSON ";
+  const corruptHarness = createAppHarness({ civ7_local_progress_v1: corruptRaw });
+  corruptHarness.api.loadProgress();
+  assert.equal(corruptHarness.api.state.storageLocked, true);
+  assert.equal(corruptHarness.values.get("civ7_local_progress_v1"), corruptRaw);
+  assert.equal(corruptHarness.values.get("civ7_local_progress_quarantine_v1"), corruptRaw);
+  assert.equal(corruptHarness.api.saveProgress(new Map([["KNOWN-001", { estado: true }]])), false);
+  assert.equal(corruptHarness.values.get("civ7_local_progress_v1"), corruptRaw);
+  assert.equal(corruptHarness.api.state.storageNoticeKey, "progressChangesBlocked");
+});
+
+test("Run Planner era logic preserves inclusive ALL behavior and filters Ada by starting era", () => {
+  const { api } = createAppHarness();
+  api.state.catalog = challenges;
+  api.state.progressMap = new Map();
+  api.state.tipoByCategory = new Map(categories.map(category => [
+    category.CATEGORIA.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(),
+    category.TIPO
+  ]));
+
+  assert.equal(api.isEraOrLater("TODAS", "ANTIGÜEDAD"), true);
+  assert.equal(api.isEraOrLater("ANTIGÜEDAD", "TODAS"), true);
+  assert.equal(api.isEraOrLater("EXPLORACIÓN", "ANTIGÜEDAD"), true);
+  assert.equal(api.isEraOrLater("ANTIGÜEDAD", "EXPLORACIÓN"), false);
+  assert.equal(api.isEraOrLater("MODERNA", "MODERNA"), true);
+  assert.equal(api.isEraOrLater("EXPLORACIÓN", "MODERNA"), false);
+
+  const adaChallenges = challenges.filter(challenge => challenge.CATEGORIA === "ADA LOVELACE");
+  const eras = ["ANTIGÜEDAD", "EXPLORACIÓN", "MODERNA"];
+  const plannerCounts = eras.map(era => {
+    const leaderGroup = api.buildRunGroups({ leader: "Ada Lovelace", era })
+      .find(group => group.key === "leader");
+    return leaderGroup.items.length;
+  });
+  const expectedCounts = eras.map(era =>
+    adaChallenges.filter(challenge => api.isEraOrLater(challenge.ERA, era)).length
+  );
+
+  assert.deepEqual(plannerCounts, expectedCounts);
+  assert.ok(plannerCounts[0] >= plannerCounts[1]);
+  assert.ok(plannerCounts[1] >= plannerCounts[2]);
+  summary.adaRunPlannerCounts = plannerCounts;
+});
+
+after(() => {
+  if (Object.keys(summary).length) {
+    console.log(
+      `Core data summary: ${summary.challenges} challenges, ${summary.categories} categories, ` +
+      `${summary.pairedWonderCivilizations} wonder/civilization pairs; ` +
+      `Ada Run Planner counts by era: ${(summary.adaRunPlannerCounts || []).join(" / ")}.`
+    );
+  }
+});

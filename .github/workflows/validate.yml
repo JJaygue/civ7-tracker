@@ -37,3 +37,6 @@ jobs:
 
       - name: Validar iconos en assets/icons (case-sensitive)
         run: node ./scripts/check-icons.mjs
+
+      - name: Ejecutar pruebas core nativas de Node.js
+        run: node --test tests/core.test.mjs

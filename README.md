@@ -35,11 +35,13 @@ Todo el progreso se guarda automáticamente en el navegador (`localStorage`). La
 ## Estructura del proyecto
 
 - `.github/workflows/validate.yml` — Validación automática en GitHub Actions.
+- `assets/favicon.svg` — Favicon vectorial del tema oscuro y dorado.
 - `assets/icons/` — Iconos PNG (líderes, civs, eras y maravillas).
 - `data/categories.json` — Categorías y líderes (`CATEGORIA_ES` / `CATEGORIA_EN`).
 - `data/challenges.json` — Catálogo de desafíos (`*_ES` / `*_EN` e iconos).
 - `data/civ-icons.json` — Mapeo de civilización a archivo de icono.
-- `scripts/check-icons.mjs` — Validador case-sensitive de rutas e iconos.
+- `scripts/check-icons.mjs` — Valida rutas de iconos de categorías, civilizaciones y desafíos con coincidencia case-sensitive.
+- `tests/core.test.mjs` — Pruebas nativas de esquema, persistencia y Run Planner (`node:test`, sin dependencias externas).
 - `app.js` — Lógica de estado, filtros, i18n y Plan de partida.
 - `index.html` — Estructura semántica y modal del Plan de partida.
 - `styles.css` — Diseño responsive y tema oscuro.
@@ -57,9 +59,10 @@ npx serve .
 ```powershell
 node --check app.js
 node ./scripts/check-icons.mjs
+node --test tests/core.test.mjs
 ```
 
-Esta misma comprobación se ejecuta en **GitHub Actions** (`.github/workflows/validate.yml`) en cada `push` a `main` o `feat/**` y en cada `pull_request`.
+Estas comprobaciones también se ejecutan en **GitHub Actions** (`.github/workflows/validate.yml`) con Node.js 20 en cada `push` a `main` o `feat/**` y en cada `pull_request`.
 
 ## Publicación en GitHub Pages
 
