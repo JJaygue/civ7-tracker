@@ -541,6 +541,8 @@ function getChallengeTitle(challenge) {
       challenge.TITLE_EN
     );
     if (en) return en;
+    const spanishTitle = pickLocalizedValue(challenge.TITULO_ES || challenge.TITULO);
+    if (spanishTitle) return spanishTitle;
   } else {
     const es = pickLocalizedValue(
       challenge.REQUISITO_ES ||

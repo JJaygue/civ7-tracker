@@ -41,5 +41,8 @@
   "SIAM": "./assets/icons/siamese.png",
   "SILLA": "./assets/icons/silla.png",
   "SONGHAI": "./assets/icons/songhai.png",
-  "TONGA": "./assets/icons/tongan.png"
+  "TONGA": "./assets/icons/tongan.png",
+  "Goryeo": "./assets/icons/goryeo.png",
+  "Joseon": "./assets/icons/joseon.png",
+  "Choson": "./assets/icons/joseon.png"
 }
