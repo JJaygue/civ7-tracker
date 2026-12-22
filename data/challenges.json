@@ -4715,7 +4715,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - CONQUISTAR A LOS DIOSES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Conquer the Gods"
+    "REQUISITO_EN": "Antiquity - Conquer the Gods",
+    "TITULO": "Conquistar a los dioses"
   },
   {
     "ID": "LID-ALE-052",
@@ -4725,7 +4726,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - HONRAR A LAS MUSAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Honor the Muses"
+    "REQUISITO_EN": "Antiquity - Honor the Muses",
+    "TITULO": "Honrar a las musas"
   },
   {
     "ID": "LID-ALE-053",
@@ -4735,7 +4737,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - CUMPLIR EL MANDATO DEL DESTINO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Fulfill Destiny's Mandate"
+    "REQUISITO_EN": "Exploration - Fulfill Destiny's Mandate",
+    "TITULO": "Cumplir el mandato del destino"
   },
   {
     "ID": "LID-ALE-054",
@@ -4745,7 +4748,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - INSPIRAR ASOMBRO Y LEALTAD",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Inspire Awe and Loyalty"
+    "REQUISITO_EN": "Exploration - Inspire Awe and Loyalty",
+    "TITULO": "Inspirar asombro y lealtad"
   },
   {
     "ID": "LID-ALE-055",
@@ -4755,7 +4759,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - RECLAMAR EL HORIZONTE",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Claim the Horizon"
+    "REQUISITO_EN": "Modern - Claim the Horizon",
+    "TITULO": "Reclamar el horizonte"
   },
   {
     "ID": "LID-ALE-056",
@@ -4765,7 +4770,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - DAR VIDA A LAS LEYENDAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Bring Legends to Life"
+    "REQUISITO_EN": "Modern - Bring Legends to Life",
+    "TITULO": "Dar vida a las leyendas"
   },
   {
     "ID": "LID-ALE-057",
@@ -5416,7 +5422,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - ARMAS DE FILO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Bladed Weapons"
+    "REQUISITO_EN": "Antiquity - Bladed Weapons",
+    "TITULO": "Armas de filo"
   },
   {
     "ID": "LID-AMI-052",
@@ -5426,7 +5433,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - PRIORIDAD A LA MONEDA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Priority to Coinage"
+    "REQUISITO_EN": "Antiquity - Priority to Coinage",
+    "TITULO": "Prioridad a la moneda"
   },
   {
     "ID": "LID-AMI-053",
@@ -5436,7 +5444,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - ESGRIMIENDO HIERRO Y ACERO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Wielding Iron and Steel"
+    "REQUISITO_EN": "Exploration - Wielding Iron and Steel",
+    "TITULO": "Esgrimiendo hierro y acero"
   },
   {
     "ID": "LID-AMI-054",
@@ -5446,7 +5455,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - IMPORTAR ORO DESDE MUY LEJOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Import Gold from Afar"
+    "REQUISITO_EN": "Exploration - Import Gold from Afar",
+    "TITULO": "Importar oro desde muy lejos"
   },
   {
     "ID": "LID-AMI-055",
@@ -5456,7 +5466,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - LATIDOS DE UNA GUERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Heartbeat of War"
+    "REQUISITO_EN": "Modern - Heartbeat of War",
+    "TITULO": "Latidos de una guerra"
   },
   {
     "ID": "LID-AMI-056",
@@ -5466,7 +5477,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - FACILITE EL FLUIR DEL LUJO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Ease the Flow of Luxury"
+    "REQUISITO_EN": "Modern - Ease the Flow of Luxury",
+    "TITULO": "Facilite el fluir del lujo"
   },
   {
     "ID": "LID-AMI-057",
@@ -6117,7 +6129,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - DHAMMARAJA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Dhammaraja"
+    "REQUISITO_EN": "Antiquity - Dhammaraja",
+    "TITULO": "Dhammaraja"
   },
   {
     "ID": "LID-ASR-052",
@@ -6127,7 +6140,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - DEVARAJA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Devaraja"
+    "REQUISITO_EN": "Antiquity - Devaraja",
+    "TITULO": "Devaraja"
   },
   {
     "ID": "LID-ASR-053",
@@ -6137,7 +6151,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - DESARROLLAR LUGARES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Develop Sites"
+    "REQUISITO_EN": "Exploration - Develop Sites",
+    "TITULO": "Desarrollar lugares"
   },
   {
     "ID": "LID-ASR-054",
@@ -6147,7 +6162,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - REFUGIO PARA ESTUDIOSOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Haven for Scholars"
+    "REQUISITO_EN": "Exploration - Haven for Scholars",
+    "TITULO": "Refugio para estudiosos"
   },
   {
     "ID": "LID-ASR-055",
@@ -6157,7 +6173,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - AFERRARTE A LA ESPADA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Hold Fast to the Sword"
+    "REQUISITO_EN": "Modern - Hold Fast to the Sword",
+    "TITULO": "Aferrarte a la espada"
   },
   {
     "ID": "LID-ASR-056",
@@ -6167,7 +6184,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - LIBERAR LA ESPADA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Release the Sword"
+    "REQUISITO_EN": "Modern - Release the Sword",
+    "TITULO": "Liberar la espada"
   },
   {
     "ID": "LID-ASR-057",
@@ -6818,7 +6836,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - SOLDADOS EN ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Soldiers in Prayer"
+    "REQUISITO_EN": "Antiquity - Soldiers in Prayer",
+    "TITULO": "Soldados en oración"
   },
   {
     "ID": "LID-ASC-052",
@@ -6828,7 +6847,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - ATENCIÓN DEL MUNDO ENTERO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Attention of the Entire World"
+    "REQUISITO_EN": "Antiquity - Attention of the Entire World",
+    "TITULO": "Atención del mundo entero"
   },
   {
     "ID": "LID-ASC-053",
@@ -6838,7 +6858,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - PROPORCIONAR GUÍA ESPIRITUAL",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Provide Spiritual Guidance"
+    "REQUISITO_EN": "Exploration - Provide Spiritual Guidance",
+    "TITULO": "Proporcionar guía espiritual"
   },
   {
     "ID": "LID-ASC-054",
@@ -6848,7 +6869,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - INSTRUIR AL PUEBLO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Instruct the People"
+    "REQUISITO_EN": "Exploration - Instruct the People",
+    "TITULO": "Instruir al pueblo"
   },
   {
     "ID": "LID-ASC-055",
@@ -6858,7 +6880,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - CONVERTIRTE EN EL REY DIOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Become the God-King"
+    "REQUISITO_EN": "Modern - Become the God-King",
+    "TITULO": "Convertirte en el rey dios"
   },
   {
     "ID": "LID-ASC-056",
@@ -6868,7 +6891,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO GUÍE EL FUTURO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Let Knowledge Guide the Future"
+    "REQUISITO_EN": "Modern - Let Knowledge Guide the Future",
+    "TITULO": "Conocimiento guíe el futuro"
   },
   {
     "ID": "LID-ASC-057",
@@ -7519,7 +7543,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - OTORGA PODER A LOS ARTESANOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Empower the Artisans"
+    "REQUISITO_EN": "Antiquity - Empower the Artisans",
+    "TITULO": "Otorga poder a los artesanos"
   },
   {
     "ID": "LID-AUG-052",
@@ -7529,7 +7554,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - SOL INVICTUS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Sol Invictus"
+    "REQUISITO_EN": "Antiquity - Sol Invictus",
+    "TITULO": "Sol Invictus"
   },
   {
     "ID": "LID-AUG-053",
@@ -7539,7 +7565,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - ASCENDER A LOS TEMPLOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Ascend to the Temples"
+    "REQUISITO_EN": "Exploration - Ascend to the Temples",
+    "TITULO": "Ascender a los templos"
   },
   {
     "ID": "LID-AUG-054",
@@ -7549,7 +7576,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - INSPIRE LEALTAD A LOS SOLDADOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Inspire Loyalty in Soldiers"
+    "REQUISITO_EN": "Exploration - Inspire Loyalty in Soldiers",
+    "TITULO": "Inspire lealtad a los soldados"
   },
   {
     "ID": "LID-AUG-055",
@@ -7559,7 +7587,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - INSPIRACION AL REINO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Inspiration to the Realm"
+    "REQUISITO_EN": "Modern - Inspiration to the Realm",
+    "TITULO": "Inspiración al reino"
   },
   {
     "ID": "LID-AUG-056",
@@ -7569,7 +7598,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - ENCARNAR AL PRIMER CIUDADANO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Embody the First Citizen"
+    "REQUISITO_EN": "Modern - Embody the First Citizen",
+    "TITULO": "Encarnar al primer ciudadano"
   },
   {
     "ID": "LID-AUG-057",
@@ -8220,7 +8250,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - EXPONER INVENTOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Showcase Inventions"
+    "REQUISITO_EN": "Antiquity - Showcase Inventions",
+    "TITULO": "Exponer inventos"
   },
   {
     "ID": "LID-BEN-052",
@@ -8230,7 +8261,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - COMPARTIR HISTORIAS CON EL PUEBLO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Share Stories with the People"
+    "REQUISITO_EN": "Antiquity - Share Stories with the People",
+    "TITULO": "Compartir historias con el pueblo"
   },
   {
     "ID": "LID-BEN-053",
@@ -8240,7 +8272,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - ORGANIZAR CONFERENCIAS CIENTIFICAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Host Scientific Conferences"
+    "REQUISITO_EN": "Exploration - Host Scientific Conferences",
+    "TITULO": "Organizar conferencias científicas"
   },
   {
     "ID": "LID-BEN-054",
@@ -8250,7 +8283,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - DIPLOMACIA AL ORTO LADO DEL MAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Diplomacy Across the Sea"
+    "REQUISITO_EN": "Exploration - Diplomacy Across the Sea",
+    "TITULO": "Diplomacia al otro lado del mar"
   },
   {
     "ID": "LID-BEN-055",
@@ -8260,7 +8294,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - OTORGAR PRIORIDAD A LA ERUDICION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Prioritize Scholarship"
+    "REQUISITO_EN": "Modern - Prioritize Scholarship",
+    "TITULO": "Otorgar prioridad a la erudición"
   },
   {
     "ID": "LID-BEN-056",
@@ -8270,7 +8305,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - CONVENCER CON LA ORATORIA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Persuade Through Oratory"
+    "REQUISITO_EN": "Modern - Persuade Through Oratory",
+    "TITULO": "Convencer con la oratoria"
   },
   {
     "ID": "LID-BEN-057",
@@ -8921,7 +8957,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - ARQUITECTURA PALACIAL",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Palatial Architecture"
+    "REQUISITO_EN": "Antiquity - Palatial Architecture",
+    "TITULO": "Arquitectura palacial"
   },
   {
     "ID": "LID-CAT-052",
@@ -8931,7 +8968,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - VALORES GENERACIONALES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Generational Values"
+    "REQUISITO_EN": "Antiquity - Generational Values",
+    "TITULO": "Valores generacionales"
   },
   {
     "ID": "LID-CAT-053",
@@ -8941,7 +8979,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - ORGANIZAR LA EDUCACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Organize Education"
+    "REQUISITO_EN": "Exploration - Organize Education",
+    "TITULO": "Organizar la educación"
   },
   {
     "ID": "LID-CAT-054",
@@ -8951,7 +8990,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - MISIONES AL EXTRANJERO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Missions Abroad"
+    "REQUISITO_EN": "Exploration - Missions Abroad",
+    "TITULO": "Misiones al extranjero"
   },
   {
     "ID": "LID-CAT-055",
@@ -8961,7 +9001,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - REFUERZO DE LA SOCIEDAD POR LA BELLEZA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Strengthen Society Through Beauty"
+    "REQUISITO_EN": "Modern - Strengthen Society Through Beauty",
+    "TITULO": "Refuerzo de la sociedad por la belleza"
   },
   {
     "ID": "LID-CAT-056",
@@ -9622,7 +9663,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - RESPETAR LA AUTORIDAD",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Respect Authority"
+    "REQUISITO_EN": "Antiquity - Respect Authority",
+    "TITULO": "Respetar la autoridad"
   },
   {
     "ID": "LID-CAR-052",
@@ -9632,7 +9674,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - CAMINAR ENTRE EL PUEBLO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Walk Among the People"
+    "REQUISITO_EN": "Antiquity - Walk Among the People",
+    "TITULO": "Caminar entre el pueblo"
   },
   {
     "ID": "LID-CAR-053",
@@ -9642,7 +9685,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - DOMINAR LOS VIAJES MARITIMOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Master Sea Voyages"
+    "REQUISITO_EN": "Exploration - Master Sea Voyages",
+    "TITULO": "Dominar los viajes marítimos"
   },
   {
     "ID": "LID-CAR-054",
@@ -9652,7 +9696,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - BANQUETE LEGENDARIO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Legendary Feast"
+    "REQUISITO_EN": "Exploration - Legendary Feast",
+    "TITULO": "Banquete legendario"
   },
   {
     "ID": "LID-CAR-055",
@@ -9662,7 +9707,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - HACER ARDER EL MUNDO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Set the World Ablaze"
+    "REQUISITO_EN": "Modern - Set the World Ablaze",
+    "TITULO": "Hacer arder el mundo"
   },
   {
     "ID": "LID-CAR-056",
@@ -9672,7 +9718,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - ILUMINAR EL IMPERIO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Enlighten the Empire"
+    "REQUISITO_EN": "Modern - Enlighten the Empire",
+    "TITULO": "Iluminar el imperio"
   },
   {
     "ID": "LID-CAR-057",
@@ -10323,7 +10370,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - PRECEDENTES COMERCIALES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Trade Precedents"
+    "REQUISITO_EN": "Antiquity - Trade Precedents",
+    "TITULO": "Precedentes comerciales"
   },
   {
     "ID": "LID-CON-052",
@@ -10333,7 +10381,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - QUIEN PUEDE ACCEDER A LOS CODICES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Who May Access the Codices"
+    "REQUISITO_EN": "Antiquity - Who May Access the Codices",
+    "TITULO": "Quién puede acceder a los códices"
   },
   {
     "ID": "LID-CON-053",
@@ -10343,7 +10392,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - LLEVAR GENTE AL OTRO LADO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Bring People Across"
+    "REQUISITO_EN": "Exploration - Bring People Across",
+    "TITULO": "Llevar gente al otro lado"
   },
   {
     "ID": "LID-CON-054",
@@ -10353,7 +10403,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - ORDEN DIVINO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Divine Order"
+    "REQUISITO_EN": "Exploration - Divine Order",
+    "TITULO": "Orden divino"
   },
   {
     "ID": "LID-CON-055",
@@ -10363,7 +10414,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - DIFUNDIR EL PENSAMIENTO CONFUCIANO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Spread Confucian Thought"
+    "REQUISITO_EN": "Modern - Spread Confucian Thought",
+    "TITULO": "Difundir el pensamiento confuciano"
   },
   {
     "ID": "LID-CON-056",
@@ -10373,7 +10425,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - LECCIONES DEL PASADO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Lessons of the Past"
+    "REQUISITO_EN": "Modern - Lessons of the Past",
+    "TITULO": "Lecciones del pasado"
   },
   {
     "ID": "LID-CON-057",
@@ -11024,7 +11077,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - ACCEDER AL MAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Access the Sea"
+    "REQUISITO_EN": "Antiquity - Access the Sea",
+    "TITULO": "Acceder al mar"
   },
   {
     "ID": "LID-EDW-052",
@@ -11034,7 +11088,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - DESAVENENCIA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Discord"
+    "REQUISITO_EN": "Antiquity - Discord",
+    "TITULO": "Desavenencia"
   },
   {
     "ID": "LID-EDW-053",
@@ -11044,7 +11099,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - MECHA DE LA REVOLUCION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Fuse of Revolution"
+    "REQUISITO_EN": "Exploration - Fuse of Revolution",
+    "TITULO": "Mecha de la revolución"
   },
   {
     "ID": "LID-EDW-054",
@@ -11054,7 +11110,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS -  CODIGO PIRATA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Pirate Code"
+    "REQUISITO_EN": "Exploration - Pirate Code",
+    "TITULO": "Código pirata"
   },
   {
     "ID": "LID-EDW-055",
@@ -11064,7 +11121,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - IMPONER LA LEY DEL MAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Enforce the Law of the Sea"
+    "REQUISITO_EN": "Modern - Enforce the Law of the Sea",
+    "TITULO": "Imponer la ley del mar"
   },
   {
     "ID": "LID-EDW-056",
@@ -11074,7 +11132,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - AMENAZA BAJO LAS AGUAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Menace Beneath the Waves"
+    "REQUISITO_EN": "Modern - Menace Beneath the Waves",
+    "TITULO": "Amenaza bajo las aguas"
   },
   {
     "ID": "LID-EDW-057",
@@ -11725,7 +11784,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - ANIMAR LA ORQUESTA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Rally the Orchestra"
+    "REQUISITO_EN": "Antiquity - Rally the Orchestra",
+    "TITULO": "Animar la orquesta"
   },
   {
     "ID": "LID-FEB-052",
@@ -11735,7 +11795,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - INSTRUIR EL PUEBLO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Instruct the People"
+    "REQUISITO_EN": "Antiquity - Instruct the People",
+    "TITULO": "Instruir el pueblo"
   },
   {
     "ID": "LID-FEB-053",
@@ -11745,7 +11806,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - HOSTIGAR AL ENEMIGO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Harass the Enemy"
+    "REQUISITO_EN": "Exploration - Harass the Enemy",
+    "TITULO": "Hostigar al enemigo"
   },
   {
     "ID": "LID-FEB-054",
@@ -11755,7 +11817,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - RACIONALISMO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Rationalism"
+    "REQUISITO_EN": "Exploration - Rationalism",
+    "TITULO": "Racionalismo"
   },
   {
     "ID": "LID-FEB-055",
@@ -12426,7 +12489,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - COMPONER SINFONIAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Compose Symphonies"
+    "REQUISITO_EN": "Antiquity - Compose Symphonies",
+    "TITULO": "Componer sinfonías"
   },
   {
     "ID": "LID-FEO-052",
@@ -12436,7 +12500,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - DESTREZA DE LOS SOLDADOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Skill of the Soldiers"
+    "REQUISITO_EN": "Antiquity - Skill of the Soldiers",
+    "TITULO": "Destreza de los soldados"
   },
   {
     "ID": "LID-FEO-053",
@@ -12446,7 +12511,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - SENTIDO TACTICO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Tactical Sense"
+    "REQUISITO_EN": "Exploration - Tactical Sense",
+    "TITULO": "Sentido táctico"
   },
   {
     "ID": "LID-FEO-054",
@@ -12456,7 +12522,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - PODER SABIDURIA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Power and Wisdom"
+    "REQUISITO_EN": "Exploration - Power and Wisdom",
+    "TITULO": "Poder sabiduría"
   },
   {
     "ID": "LID-FEO-055",
@@ -12466,7 +12533,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - ORQUESTAR LA VICTORIA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Orchestrate Victory"
+    "REQUISITO_EN": "Modern - Orchestrate Victory",
+    "TITULO": "Orquestar la victoria"
   },
   {
     "ID": "LID-FEO-056",
@@ -12476,7 +12544,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - INSPIRAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Inspire"
+    "REQUISITO_EN": "Modern - Inspire",
+    "TITULO": "Inspirar"
   },
   {
     "ID": "LID-FEO-057",
@@ -13127,7 +13196,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - CELEBRAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Celebrate"
+    "REQUISITO_EN": "Antiquity - Celebrate",
+    "TITULO": "Celebrar"
   },
   {
     "ID": "LID-GEN-052",
@@ -13137,7 +13207,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - BATALLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Battles"
+    "REQUISITO_EN": "Antiquity - Battles",
+    "TITULO": "Batallas"
   },
   {
     "ID": "LID-GEN-053",
@@ -13147,7 +13218,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - RECAUDAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Collect Tribute"
+    "REQUISITO_EN": "Exploration - Collect Tribute",
+    "TITULO": "Recaudar"
   },
   {
     "ID": "LID-GEN-054",
@@ -13157,7 +13229,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - DESTRUCCION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Destruction"
+    "REQUISITO_EN": "Exploration - Destruction",
+    "TITULO": "Destrucción"
   },
   {
     "ID": "LID-GEN-055",
@@ -13167,7 +13240,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - MANUFACTURAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Manufacture"
+    "REQUISITO_EN": "Modern - Manufacture",
+    "TITULO": "Manufacturar"
   },
   {
     "ID": "LID-GEN-056",
@@ -13177,7 +13251,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - VICTORIA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Victory"
+    "REQUISITO_EN": "Modern - Victory",
+    "TITULO": "Victoria"
   },
   {
     "ID": "LID-GEN-057",
@@ -13828,7 +13903,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - AMIGO INTIMO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Close Friend"
+    "REQUISITO_EN": "Antiquity - Close Friend",
+    "TITULO": "Amigo íntimo"
   },
   {
     "ID": "LID-GIL-052",
@@ -13838,7 +13914,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - HALLAR LEYENDAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Find Legends"
+    "REQUISITO_EN": "Antiquity - Find Legends",
+    "TITULO": "Hallar leyendas"
   },
   {
     "ID": "LID-GIL-053",
@@ -13848,7 +13925,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - OBSESION AMISTOSA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Friendly Obsession"
+    "REQUISITO_EN": "Exploration - Friendly Obsession",
+    "TITULO": "Obsesión amistosa"
   },
   {
     "ID": "LID-GIL-054",
@@ -13858,7 +13936,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - LIBERAR LOS DIOSES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Unleash the Gods"
+    "REQUISITO_EN": "Exploration - Unleash the Gods",
+    "TITULO": "Liberar los dioses"
   },
   {
     "ID": "LID-GIL-055",
@@ -13868,7 +13947,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - ESTRECHAR MANOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Shake Hands"
+    "REQUISITO_EN": "Modern - Shake Hands",
+    "TITULO": "Estrechar manos"
   },
   {
     "ID": "LID-GIL-056",
@@ -13878,7 +13958,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - CAZA A MONSTRUO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Monster Hunt"
+    "REQUISITO_EN": "Modern - Monster Hunt",
+    "TITULO": "Caza a monstruo"
   },
   {
     "ID": "LID-GIL-057",
@@ -14529,7 +14610,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - POTENCIAS EXTRANJERAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Foreign Powers"
+    "REQUISITO_EN": "Antiquity - Foreign Powers",
+    "TITULO": "Potencias extranjeras"
   },
   {
     "ID": "LID-HAR-052",
@@ -14539,7 +14621,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - OFRENDA DEVOCIONAL",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Devotional Offering"
+    "REQUISITO_EN": "Antiquity - Devotional Offering",
+    "TITULO": "Ofrenda devocional"
   },
   {
     "ID": "LID-HAR-053",
@@ -14549,7 +14632,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - FIELES A SALVO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Keep the Faithful Safe"
+    "REQUISITO_EN": "Exploration - Keep the Faithful Safe",
+    "TITULO": "Fieles a salvo"
   },
   {
     "ID": "LID-HAR-054",
@@ -14559,7 +14643,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - CONTROLAR LA FURIA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Control the Fury"
+    "REQUISITO_EN": "Exploration - Control the Fury",
+    "TITULO": "Controlar la furia"
   },
   {
     "ID": "LID-HAR-055",
@@ -14569,7 +14654,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - DIALOGO FLUIDO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Open Dialogue"
+    "REQUISITO_EN": "Modern - Open Dialogue",
+    "TITULO": "Diálogo fluido"
   },
   {
     "ID": "LID-HAR-056",
@@ -14579,7 +14665,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - PASO POR DELANTE",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - One Step Ahead"
+    "REQUISITO_EN": "Modern - One Step Ahead",
+    "TITULO": "Paso por delante"
   },
   {
     "ID": "LID-HAR-057",
@@ -15230,7 +15317,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - DESEOS DEL PUEBLO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Wishes of the People"
+    "REQUISITO_EN": "Antiquity - Wishes of the People",
+    "TITULO": "Deseos del pueblo"
   },
   {
     "ID": "LID-HAT-052",
@@ -15240,7 +15328,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - DIVINIDAD",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Divinity"
+    "REQUISITO_EN": "Antiquity - Divinity",
+    "TITULO": "Divinidad"
   },
   {
     "ID": "LID-HAT-053",
@@ -15250,7 +15339,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - RIQUEZAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Riches"
+    "REQUISITO_EN": "Exploration - Riches",
+    "TITULO": "Riquezas"
   },
   {
     "ID": "LID-HAT-054",
@@ -15260,7 +15350,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - SACERDOTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Priests"
+    "REQUISITO_EN": "Exploration - Priests",
+    "TITULO": "Sacerdotes"
   },
   {
     "ID": "LID-HAT-055",
@@ -15270,7 +15361,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - LUJOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Luxuries"
+    "REQUISITO_EN": "Modern - Luxuries",
+    "TITULO": "Lujos"
   },
   {
     "ID": "LID-HAT-056",
@@ -15280,7 +15372,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - DETERIORO DEL PODER",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Decay of Power"
+    "REQUISITO_EN": "Modern - Decay of Power",
+    "TITULO": "Deterioro del poder"
   },
   {
     "ID": "LID-HAT-057",
@@ -15931,7 +16024,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - INFLUIR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Influence"
+    "REQUISITO_EN": "Antiquity - Influence",
+    "TITULO": "Influir"
   },
   {
     "ID": "LID-HIC-052",
@@ -15941,7 +16035,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - TESOROS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Treasures"
+    "REQUISITO_EN": "Antiquity - Treasures",
+    "TITULO": "Tesoros"
   },
   {
     "ID": "LID-HIC-053",
@@ -15951,7 +16046,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - HISTORIAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Stories"
+    "REQUISITO_EN": "Exploration - Stories",
+    "TITULO": "Historias"
   },
   {
     "ID": "LID-HIC-054",
@@ -15961,7 +16057,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - CELEBRAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Celebrate"
+    "REQUISITO_EN": "Exploration - Celebrate",
+    "TITULO": "Celebrar"
   },
   {
     "ID": "LID-HIC-055",
@@ -15971,7 +16068,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - SIMBOLOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Symbols"
+    "REQUISITO_EN": "Modern - Symbols",
+    "TITULO": "Símbolos"
   },
   {
     "ID": "LID-HIC-056",
@@ -15981,7 +16079,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - PRODUCCION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Production"
+    "REQUISITO_EN": "Modern - Production",
+    "TITULO": "Producción"
   },
   {
     "ID": "LID-HIC-057",
@@ -16632,7 +16731,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - MONTAÑA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Mountain"
+    "REQUISITO_EN": "Antiquity - Mountain",
+    "TITULO": "Montaña"
   },
   {
     "ID": "LID-HIR-052",
@@ -16642,7 +16742,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - RIQUEZA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Wealth"
+    "REQUISITO_EN": "Antiquity - Wealth",
+    "TITULO": "Riqueza"
   },
   {
     "ID": "LID-HIR-053",
@@ -16652,7 +16753,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - GENTES DEL CAMPO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Country Folk"
+    "REQUISITO_EN": "Exploration - Country Folk",
+    "TITULO": "Gentes del campo"
   },
   {
     "ID": "LID-HIR-054",
@@ -16662,7 +16764,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - ESPACIOS SAGRADOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Sacred Spaces"
+    "REQUISITO_EN": "Exploration - Sacred Spaces",
+    "TITULO": "Espacios sagrados"
   },
   {
     "ID": "LID-HIR-055",
@@ -16672,7 +16775,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - ESFUERZO COLECTIVO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Collective Effort"
+    "REQUISITO_EN": "Modern - Collective Effort",
+    "TITULO": "Esfuerzo colectivo"
   },
   {
     "ID": "LID-HIR-056",
@@ -16682,7 +16786,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - DAR PODER A LOS KAMI",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Empower the Kami"
+    "REQUISITO_EN": "Modern - Empower the Kami",
+    "TITULO": "Dar poder a los Kami"
   },
   {
     "ID": "LID-HIR-057",
@@ -17333,7 +17438,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - SABORES EXTRANJEROS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Foreign Flavors"
+    "REQUISITO_EN": "Antiquity - Foreign Flavors",
+    "TITULO": "Sabores extranjeros"
   },
   {
     "ID": "LID-IBN-052",
@@ -17343,7 +17449,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - MAQUINAS CON AGUA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Water Machines"
+    "REQUISITO_EN": "Antiquity - Water Machines",
+    "TITULO": "Máquinas con agua"
   },
   {
     "ID": "LID-IBN-053",
@@ -17353,7 +17460,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - CRUCE EL EXTREMO DEL MAPA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Cross the Edge of the Map"
+    "REQUISITO_EN": "Exploration - Cross the Edge of the Map",
+    "TITULO": "Cruce el extremo del mapa"
   },
   {
     "ID": "LID-IBN-054",
@@ -17363,7 +17471,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - MERCADERES Y TURISTAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Merchants and Tourists"
+    "REQUISITO_EN": "Exploration - Merchants and Tourists",
+    "TITULO": "Mercaderes y turistas"
   },
   {
     "ID": "LID-IBN-055",
@@ -17373,7 +17482,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - COSTUMBRES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Customs"
+    "REQUISITO_EN": "Modern - Customs",
+    "TITULO": "Costumbres"
   },
   {
     "ID": "LID-IBN-056",
@@ -17383,7 +17493,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - LUZ SOBRE LOS CORAZONES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Light Upon Hearts"
+    "REQUISITO_EN": "Modern - Light Upon Hearts",
+    "TITULO": "Luz sobre los corazones"
   },
   {
     "ID": "LID-IBN-057",
@@ -18034,7 +18145,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - GALERA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Galley"
+    "REQUISITO_EN": "Antiquity - Galley",
+    "TITULO": "Galera"
   },
   {
     "ID": "LID-ISA-052",
@@ -18044,7 +18156,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - CABALLERIA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Cavalry"
+    "REQUISITO_EN": "Antiquity - Cavalry",
+    "TITULO": "Caballería"
   },
   {
     "ID": "LID-ISA-053",
@@ -18054,7 +18167,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - BUSCAR COSTAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Seek New Shores"
+    "REQUISITO_EN": "Exploration - Seek New Shores",
+    "TITULO": "Buscar costas"
   },
   {
     "ID": "LID-ISA-054",
@@ -18064,7 +18178,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - SACERDOTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Priests"
+    "REQUISITO_EN": "Exploration - Priests",
+    "TITULO": "Sacerdotes"
   },
   {
     "ID": "LID-ISA-055",
@@ -18074,7 +18189,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - COMERCIO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Trade"
+    "REQUISITO_EN": "Modern - Trade",
+    "TITULO": "Comercio"
   },
   {
     "ID": "LID-ISA-056",
@@ -18084,7 +18200,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - CORONA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Crown"
+    "REQUISITO_EN": "Modern - Crown",
+    "TITULO": "Corona"
   },
   {
     "ID": "LID-ISA-057",
@@ -18735,7 +18852,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Library"
+    "REQUISITO_EN": "Antiquity - Library",
+    "TITULO": "Gran obra"
   },
   {
     "ID": "LID-JOS-052",
@@ -18745,7 +18863,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "Disyuntiva política"
   },
   {
     "ID": "LID-JOS-053",
@@ -18755,7 +18874,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "El bibliófilo"
   },
   {
     "ID": "LID-JOS-054",
@@ -18765,7 +18885,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "Una estrella estática"
   },
   {
     "ID": "LID-JOS-055",
@@ -18775,7 +18896,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "La visión del poeta"
   },
   {
     "ID": "LID-JOS-056",
@@ -18785,7 +18907,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "El corazón de su pueblo"
   },
   {
     "ID": "LID-JOS-057",
@@ -19436,7 +19559,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Library"
+    "REQUISITO_EN": "Antiquity - Library",
+    "TITULO": "Un mañana nuevo"
   },
   {
     "ID": "LID-LAF-052",
@@ -19446,7 +19570,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "La naturaleza del gobierno"
   },
   {
     "ID": "LID-LAF-053",
@@ -19456,7 +19581,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "La vida como arte"
   },
   {
     "ID": "LID-LAF-054",
@@ -19466,7 +19592,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "Divinidad y razón"
   },
   {
     "ID": "LID-LAF-055",
@@ -19476,7 +19603,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "Héroe del viejo mundo"
   },
   {
     "ID": "LID-LAF-056",
@@ -19486,7 +19614,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "Héroe del nuevo mundo"
   },
   {
     "ID": "LID-LAF-057",
@@ -20137,7 +20266,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Library"
+    "REQUISITO_EN": "Antiquity - Library",
+    "TITULO": "Una visión exigente"
   },
   {
     "ID": "LID-LAK-052",
@@ -20147,7 +20277,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "Responder a la llamada"
   },
   {
     "ID": "LID-LAK-053",
@@ -20157,7 +20288,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "Derecho divino"
   },
   {
     "ID": "LID-LAK-054",
@@ -20167,7 +20299,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "Visitantes indeseados"
   },
   {
     "ID": "LID-LAK-055",
@@ -20177,7 +20310,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "Ahora y siempre"
   },
   {
     "ID": "LID-LAK-056",
@@ -20187,7 +20321,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "Una línea en la arena"
   },
   {
     "ID": "LID-LAK-057",
@@ -20838,7 +20973,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - CONSEJERO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Advisor"
+    "REQUISITO_EN": "Antiquity - Advisor",
+    "TITULO": "El diplomático"
   },
   {
     "ID": "LID-MAQ-052",
@@ -20848,7 +20984,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - LECTURA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Reading"
+    "REQUISITO_EN": "Antiquity - Reading",
+    "TITULO": "El erudito"
   },
   {
     "ID": "LID-MAQ-053",
@@ -20858,7 +20995,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - JUVENTUD",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Youth"
+    "REQUISITO_EN": "Exploration - Youth",
+    "TITULO": "Apertura de fronteras"
   },
   {
     "ID": "LID-MAQ-054",
@@ -20868,7 +21006,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - INTERES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Interest"
+    "REQUISITO_EN": "Exploration - Interest",
+    "TITULO": "El ardor de la juventud"
   },
   {
     "ID": "LID-MAQ-055",
@@ -20878,7 +21017,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - ERUDITO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Scholar"
+    "REQUISITO_EN": "Modern - Scholar",
+    "TITULO": "Realpolitik"
   },
   {
     "ID": "LID-MAQ-056",
@@ -20888,7 +21028,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - PRAGMATISMO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Pragmatism"
+    "REQUISITO_EN": "Modern - Pragmatism",
+    "TITULO": "Pragmatismo inclemente"
   },
   {
     "ID": "LID-MAQ-057",
@@ -21539,7 +21680,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - SUPERSTICION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Superstition"
+    "REQUISITO_EN": "Antiquity - Superstition",
+    "TITULO": "Independencia"
   },
   {
     "ID": "LID-NAP-052",
@@ -21549,7 +21691,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "Independientes"
   },
   {
     "ID": "LID-NAP-053",
@@ -21559,7 +21702,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "Una misa para las masas"
   },
   {
     "ID": "LID-NAP-054",
@@ -21569,7 +21713,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "El pequeño cabo"
   },
   {
     "ID": "LID-NAP-055",
@@ -21579,7 +21724,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "El 18 de Brumario"
   },
   {
     "ID": "LID-NAP-056",
@@ -21589,7 +21735,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "El 11 de Frimario"
   },
   {
     "ID": "LID-NAP-057",
@@ -22240,7 +22387,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - PUEBLO DE LA PIEDRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - People of Stone"
+    "REQUISITO_EN": "Antiquity - People of Stone",
+    "TITULO": "Pueblo de la piedra"
   },
   {
     "ID": "LID-PAC-052",
@@ -22250,7 +22398,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - MENSAJE CELESTIAL",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Celestial Message"
+    "REQUISITO_EN": "Antiquity - Celestial Message",
+    "TITULO": "Un mensaje celestial"
   },
   {
     "ID": "LID-PAC-053",
@@ -22260,7 +22409,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - RUMORES DE RIQUEZAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Rumors of Riches"
+    "REQUISITO_EN": "Exploration - Rumors of Riches",
+    "TITULO": "Rumores de riquezas"
   },
   {
     "ID": "LID-PAC-054",
@@ -22270,7 +22420,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - HIMNOS SAGRADOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Sacred Hymns"
+    "REQUISITO_EN": "Exploration - Sacred Hymns",
+    "TITULO": "Himnos sagrados"
   },
   {
     "ID": "LID-PAC-055",
@@ -22280,7 +22431,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - LA SABIDURIA DEL FUTURO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Wisdom of the Future"
+    "REQUISITO_EN": "Modern - Wisdom of the Future",
+    "TITULO": "La sabiduría del futuro"
   },
   {
     "ID": "LID-PAC-056",
@@ -22290,7 +22442,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - HIJO DEL SOL",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Child of the Sun"
+    "REQUISITO_EN": "Modern - Child of the Sun",
+    "TITULO": "Hijo del sol"
   },
   {
     "ID": "LID-PAC-057",
@@ -22941,7 +23094,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Library"
+    "REQUISITO_EN": "Antiquity - Library",
+    "TITULO": "Alternativas"
   },
   {
     "ID": "LID-SAY-052",
@@ -22951,7 +23105,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "Creación de un legado"
   },
   {
     "ID": "LID-SAY-053",
@@ -22961,7 +23116,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "El modelo del éxito"
   },
   {
     "ID": "LID-SAY-054",
@@ -22971,7 +23127,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "Cambio de rumbo"
   },
   {
     "ID": "LID-SAY-055",
@@ -22981,7 +23138,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "Un dilema"
   },
   {
     "ID": "LID-SAY-056",
@@ -22991,7 +23149,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "Un eco"
   },
   {
     "ID": "LID-SAY-057",
@@ -23642,7 +23801,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Library"
+    "REQUISITO_EN": "Antiquity - Library",
+    "TITULO": "Un pueblo"
   },
   {
     "ID": "LID-SIM-052",
@@ -23652,7 +23812,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "Preparados para todo"
   },
   {
     "ID": "LID-SIM-053",
@@ -23662,7 +23823,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "Si no hay más remedio"
   },
   {
     "ID": "LID-SIM-054",
@@ -23672,7 +23834,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "Un puñado de flechas"
   },
   {
     "ID": "LID-SIM-055",
@@ -23682,7 +23845,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "Una puerta abierta"
   },
   {
     "ID": "LID-SIM-056",
@@ -23692,7 +23856,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "Ahínco infatigable"
   },
   {
     "ID": "LID-SIM-057",
@@ -24343,7 +24508,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Library"
+    "REQUISITO_EN": "Antiquity - Library",
+    "TITULO": "Rescoldos diseminados"
   },
   {
     "ID": "LID-TEC-052",
@@ -24353,7 +24519,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "La pipa ceremonial"
   },
   {
     "ID": "LID-TEC-053",
@@ -24363,7 +24530,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "La víspera de la batalla"
   },
   {
     "ID": "LID-TEC-054",
@@ -24373,7 +24541,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "Nuevas tierras"
   },
   {
     "ID": "LID-TEC-055",
@@ -24383,7 +24552,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "Unión y armonía"
   },
   {
     "ID": "LID-TEC-056",
@@ -24393,7 +24563,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "Un pueblo unido"
   },
   {
     "ID": "LID-TEC-057",
@@ -25044,7 +25215,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Library"
+    "REQUISITO_EN": "Antiquity - Library",
+    "TITULO": "Jamás me doblegaré"
   },
   {
     "ID": "LID-TRU-052",
@@ -25054,7 +25226,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "Lecciones de una piedra"
   },
   {
     "ID": "LID-TRU-053",
@@ -25064,7 +25237,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "El avance del enemigo"
   },
   {
     "ID": "LID-TRU-054",
@@ -25074,7 +25248,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "Un solo pueblo"
   },
   {
     "ID": "LID-TRU-055",
@@ -25084,7 +25259,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "Imparable"
   },
   {
     "ID": "LID-TRU-056",
@@ -25094,7 +25270,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "Doi Moi"
   },
   {
     "ID": "LID-TRU-057",
@@ -25745,7 +25922,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Library"
+    "REQUISITO_EN": "Antiquity - Library",
+    "TITULO": "Axis Mundi"
   },
   {
     "ID": "LID-JEA-052",
@@ -25755,7 +25933,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "Ahura Mazda"
   },
   {
     "ID": "LID-JEA-053",
@@ -25765,7 +25944,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "Las reglas de la corte"
   },
   {
     "ID": "LID-JEA-054",
@@ -25775,7 +25955,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "Las llamas de la guerra"
   },
   {
     "ID": "LID-JEA-055",
@@ -25785,7 +25966,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "El orden del universo"
   },
   {
     "ID": "LID-JEA-056",
@@ -25795,7 +25977,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "Una orden nueva"
   },
   {
     "ID": "LID-JEA-057",
@@ -26446,7 +26629,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Library"
+    "REQUISITO_EN": "Antiquity - Library",
+    "TITULO": "Axis Mundi"
   },
   {
     "ID": "LID-JER-052",
@@ -26456,7 +26640,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "Ahura Mazda"
   },
   {
     "ID": "LID-JER-053",
@@ -26466,7 +26651,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "Las reglas de la corte"
   },
   {
     "ID": "LID-JER-054",
@@ -26476,7 +26662,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "Las llamas de la guerra"
   },
   {
     "ID": "LID-JER-055",
@@ -26486,7 +26673,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "El orden del universo"
   },
   {
     "ID": "LID-JER-056",
@@ -26496,7 +26684,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "Una orden nueva"
   },
   {
     "ID": "LID-JER-057",
@@ -27147,7 +27336,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Library"
+    "REQUISITO_EN": "Antiquity - Library",
+    "TITULO": "El valor de un almirante"
   },
   {
     "ID": "LID-YSS-052",
@@ -27157,7 +27347,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "La cola del tigre"
   },
   {
     "ID": "LID-YSS-053",
@@ -27167,7 +27358,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "A cada braza, un premio"
   },
   {
     "ID": "LID-YSS-054",
@@ -27177,7 +27369,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "La curiosidad no conoce límites"
   },
   {
     "ID": "LID-YSS-055",
@@ -27187,7 +27380,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "Del mar al cielo"
   },
   {
     "ID": "LID-YSS-056",
@@ -27197,7 +27391,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "Una frontera insondable"
   },
   {
     "ID": "LID-YSS-057",
@@ -27848,7 +28043,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - Library"
+    "REQUISITO_EN": "Antiquity - Library",
+    "TITULO": "La conquista de la cultura"
   },
   {
     "ID": "LID-TOY-052",
@@ -27858,7 +28054,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Antiquity - New Home"
+    "REQUISITO_EN": "Antiquity - New Home",
+    "TITULO": "Contra la marea"
   },
   {
     "ID": "LID-TOY-053",
@@ -27868,7 +28065,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Best and Brightest"
+    "REQUISITO_EN": "Exploration - Best and Brightest",
+    "TITULO": "La guerra del drama, el drama de la guerra"
   },
   {
     "ID": "LID-TOY-054",
@@ -27878,7 +28076,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exploration - Help the People Through Prayer"
+    "REQUISITO_EN": "Exploration - Help the People Through Prayer",
+    "TITULO": "La hoja envainada"
   },
   {
     "ID": "LID-TOY-055",
@@ -27888,7 +28087,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Journey to the Stars"
+    "REQUISITO_EN": "Modern - Journey to the Stars",
+    "TITULO": "Kabuki político"
   },
   {
     "ID": "LID-TOY-056",
@@ -27898,7 +28098,8 @@
     "ORIGEN": "DLC",
     "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Modern - Knowledge Underground"
+    "REQUISITO_EN": "Modern - Knowledge Underground",
+    "TITULO": "El cielo oscurecido"
   },
   {
     "ID": "LID-TOY-057",
