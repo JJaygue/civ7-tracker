@@ -107,6 +107,10 @@ const I18N = {
     notesPlaceholder: "Notas o estrategia...",
     notesAdd: "+ Nota",
     notesEdit: "Editar nota",
+    detailsShow: "Ver detalles",
+    detailsHide: "Ocultar detalles",
+    requirementLabel: "Requisito",
+    descriptionLabel: "Condición / detalle",
     toggleLabel: id => `Marcar o desmarcar ${id}`,
     completedOn: date => `Completado el ${date}`,
     metaOn: "★ META",
@@ -216,6 +220,10 @@ const I18N = {
     notesPlaceholder: "Notes or strategy...",
     notesAdd: "+ Note",
     notesEdit: "Edit note",
+    detailsShow: "Show details",
+    detailsHide: "Hide details",
+    requirementLabel: "Requirement",
+    descriptionLabel: "Condition / details",
     toggleLabel: id => `Toggle ${id}`,
     completedOn: date => `Completed on ${date}`,
     metaOn: "★ TARGET",
@@ -875,9 +883,11 @@ function getFiltered() {
         d.SUBCATEGORIA,
         getSubcategoryDisplayName(d),
         d.REQUISITO,
+        d.REQUISITO_EN,
         d.TITULO,
         d.TITULO_EN,
         d.DESCRIPCION,
+        d.DESCRIPCION_EN,
         getChallengeTitle(d),
         getChallengeDescription(d),
         d.ERA,
@@ -1075,8 +1085,12 @@ function renderGrid() {
       const catDisplay = getCategoryDisplayName(d.CATEGORIA, d);
       const officialTitle = getOfficialChallengeTitle(d);
       const titleDisplay = officialTitle || getChallengeTitle(d);
-      const descDisplay = officialTitle ? getChallengeRequirement(d) : getChallengeDescription(d);
-      const showDesc = Boolean(descDisplay) && (Boolean(officialTitle) || normalizeText(descDisplay) !== normalizeText(titleDisplay));
+      const requirementDisplay = getChallengeRequirement(d);
+      const descriptionDisplay = getChallengeDescription(d);
+      const normalizedTitle = normalizeText(titleDisplay);
+      const detailRequirement = normalizeText(requirementDisplay) !== normalizedTitle ? requirementDisplay : "";
+      const detailDescription = normalizeText(descriptionDisplay) !== normalizedTitle ? descriptionDisplay : "";
+      const hasDetails = Boolean(detailRequirement || detailDescription);
       const xpBadge = typeof d.XP === "number" && Number.isFinite(d.XP)
         ? `<span class="badge badge-xp">${escapeHtml(`${d.XP} XP`)}</span>`
         : "";
@@ -1088,10 +1102,21 @@ function renderGrid() {
       const notes = String(d.NOTAS || "");
       const hasNotes = Boolean(notes.trim());
       const notesId = `notes-${escapeHtml(d.ID)}`;
+      const detailsId = `details-${escapeHtml(d.ID)}`;
+      const detailsButtonId = `details-toggle-${escapeHtml(d.ID)}`;
       const iconHtml = chosenIcon
         ? `<img class="card-icon" src="${escapeHtml(chosenIcon)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
         : "";
       const toggleText = tr.toggleLabel(d.ID);
+      const detailsHtml = hasDetails
+        ? `<div class="card-details" id="${detailsId}" aria-labelledby="${detailsButtonId}" hidden>
+            ${detailRequirement ? `<p class="card-detail"><span class="card-detail-label">${escapeHtml(tr.requirementLabel)}</span><span class="card-detail-text">${escapeHtml(detailRequirement)}</span></p>` : ""}
+            ${detailDescription ? `<p class="card-detail"><span class="card-detail-label">${escapeHtml(tr.descriptionLabel)}</span><span class="card-detail-text">${escapeHtml(detailDescription)}</span></p>` : ""}
+          </div>`
+        : "";
+      const detailsButton = hasDetails
+        ? `<button type="button" class="details-toggle" id="${detailsButtonId}" aria-label="${escapeHtml(tr.detailsShow)}" title="${escapeHtml(tr.detailsShow)}" aria-controls="${detailsId}" aria-expanded="false">⋯</button>`
+        : "";
 
       return `
         <article class="card ${d.ESTADO ? "is-done" : ""}" role="listitem" data-id="${escapeHtml(d.ID)}">
@@ -1106,7 +1131,6 @@ function renderGrid() {
                   ${xpBadge}
                 </div>
                 <h2 class="card-title ${officialTitle ? "card-title-official" : ""}">${escapeHtml(titleDisplay)}</h2>
-                ${showDesc ? `<p class="card-desc">${escapeHtml(descDisplay)}</p>` : ""}
               </div>
             </div>
             ${iconHtml}
@@ -1117,7 +1141,9 @@ function renderGrid() {
             ${originDisplay ? `<span class="badge">${escapeHtml(originDisplay)}</span>` : ""}
             ${d.ESTADO && d.FECHA_COMPLETADO ? `<span class="badge badge-date" title="${escapeHtml(tr.completedOn(d.FECHA_COMPLETADO))}">✓ ${escapeHtml(d.FECHA_COMPLETADO)}</span>` : ""}
             <button type="button" class="badge btn-meta ${d.ES_META ? "meta is-active" : ""}">${escapeHtml(d.ES_META ? tr.metaOn : tr.metaOff)}</button>
+            ${detailsButton}
           </div>
+          ${detailsHtml}
           <div class="notes-editor ${hasNotes ? "" : "is-collapsed"}">
             <button type="button" class="btn btn-secondary notes-toggle" aria-controls="${notesId}" aria-expanded="${hasNotes}">${escapeHtml(hasNotes ? tr.notesEdit : tr.notesAdd)}</button>
             <textarea class="card-notes" id="${notesId}" placeholder="${escapeHtml(tr.notesPlaceholder)}">${escapeHtml(notes)}</textarea>
@@ -1612,6 +1638,21 @@ function bindEvents() {
   });
 
   els.grid?.addEventListener("click", e => {
+    const detailsButton = e.target.closest(".details-toggle");
+    if (detailsButton) {
+      e.preventDefault();
+      e.stopPropagation();
+      const details = detailsButton.closest(".card")?.querySelector(".card-details");
+      if (!details) return;
+      const expanded = detailsButton.getAttribute("aria-expanded") !== "true";
+      details.hidden = !expanded;
+      detailsButton.setAttribute("aria-expanded", String(expanded));
+      const label = expanded ? t().detailsHide : t().detailsShow;
+      detailsButton.setAttribute("aria-label", label);
+      detailsButton.title = label;
+      return;
+    }
+
     const notesButton = e.target.closest(".notes-toggle");
     if (notesButton) {
       const editor = notesButton.closest(".notes-editor");

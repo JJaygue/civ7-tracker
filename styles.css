@@ -799,6 +799,68 @@ select {
   white-space: nowrap;
 }
 
+.details-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  min-width: 34px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--gold);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.details-toggle[aria-expanded="true"] {
+  border-color: rgba(227, 190, 104, 0.55);
+  background: var(--gold-soft);
+}
+
+.details-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.card-details {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.72rem 0.8rem;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid rgba(227, 190, 104, 0.65);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.card-details[hidden] {
+  display: none;
+}
+
+.card-detail {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.card-detail-label {
+  display: block;
+  color: var(--gold);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card-detail-text {
+  display: block;
+  margin-top: 0.16rem;
+}
+
 .btn-meta {
   min-height: 30px;
   padding: 0.22rem 0.65rem;
@@ -1189,6 +1251,12 @@ select {
     min-height: 44px;
   }
   .seg-btn {
+    min-height: 44px;
+  }
+  .details-toggle {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
     min-height: 44px;
   }
   .segmented-group {
