@@ -13,7 +13,7 @@
 
 Aplicación web estática (sin backend ni dependencias externas) para llevar el seguimiento de desafíos, hitos, maravillas, líderes y civilizaciones de **Civilization VII**.
 
-Todo el progreso se guarda automáticamente en el navegador (`localStorage`), con soporte para exportar e importar copias en JSON y respaldo automático previo a cada importación.
+Todo el progreso se guarda automáticamente en el navegador (`localStorage`). La importación valida los datos, ignora IDs que no existan en el catálogo y guarda una copia recuperable del progreso anterior antes de reemplazarlo.
 
 ## Funcionalidades principales
 
@@ -29,7 +29,8 @@ Todo el progreso se guarda automáticamente en el navegador (`localStorage`), co
   - Selección de líder, era inicial y una civilización por cada era aplicable (oculta automáticamente eras anteriores).
   - Separación entre **Líder**, **Civilización**, **Maravillas**, **Tutoriales y hazañas** e **Hitos acumulativos** (opcional).
   - Iconos, descripciones, checks sincronizados con el progreso global y botón **Copiar** en formato checklist Markdown.
-- **Exportar / Importar JSON con respaldo automático:** antes de importar un archivo, se guarda automáticamente una copia de seguridad en `localStorage` con botón **Restaurar copia**.
+- **Exportar / Importar JSON con respaldo recuperable:** antes de reemplazar el progreso, la app guarda una copia en `localStorage` que puede recuperarse con **Restaurar copia** (pide confirmación). Se aceptan copias antiguas sin campo de versión; los IDs desconocidos o registros inválidos se omiten y se resumen en pantalla.
+- **Protección de datos locales:** si el progreso guardado está corrupto, la app conserva el valor original, intenta guardar una copia en cuarentena y bloquea escrituras automáticas hasta que el usuario lo exporte o decida iniciar sin progreso. Los errores de almacenamiento se muestran también en móvil.
 
 ## Estructura del proyecto
 

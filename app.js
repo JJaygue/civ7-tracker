@@ -2,10 +2,15 @@ const STORAGE_KEY = "civ7_local_progress_v1";
 const LANG_STORAGE_KEY = "civ7_lang_v1";
 const PLAN_STORAGE_KEY = "civ7_game_plan_v1";
 const SORT_STORAGE_KEY = "civ7_sort_v1";
+const BACKUP_STORAGE_KEY = "civ7_local_progress_backup_v1";
+const QUARANTINE_STORAGE_KEY = "civ7_local_progress_quarantine_v1";
 const PAGE_SIZE = 60;
 const FOUNDATION_ORDER = ["tutoriales", "maravillas", "civilizacion", "hazanas", "hitos"];
 const ERA_KEYS = ["ANTIGÜEDAD", "EXPLORACIÓN", "MODERNA", "TODAS"];
 const ERA_ORDER = ["antiguedad", "exploracion", "moderna"];
+const PROGRESS_BOOLEAN_FIELDS = ["estado", "completed", "done", "es_meta", "meta", "target"];
+const PROGRESS_STRING_FIELDS = ["fecha_completado", "notas", "updated_at"];
+const PROGRESS_FIELDS = [...PROGRESS_BOOLEAN_FIELDS, ...PROGRESS_STRING_FIELDS];
 const ERA_ICONS = {
   antiguedad: "./assets/icons/antiquity.png",
   exploracion: "./assets/icons/exploration.png",
@@ -42,6 +47,7 @@ const I18N = {
     brandSubtitle: "Seguimiento de hitos, líderes, eras y estrategias",
     modeBadge: "LOCAL",
     globalProgress: "Progreso global",
+    sidebarNavigation: "Navegación por desafíos",
     sidebarAria: "Resumen de progreso",
     sidebarTitle: "Explorar desafíos",
     sidebarButton: "Explorar",
@@ -59,6 +65,40 @@ const I18N = {
     planBtnShort: "Plan",
     exportBtn: "Exportar JSON",
     importBtn: "Importar JSON",
+    quarantineExportFilePrefix: "civ7-progreso-cuarentena",
+    restoreBackup: "Restaurar copia",
+    restoreConfirm: "¿Restaurar la copia de progreso anterior? El progreso actual será reemplazado.",
+    backupMissing: "No hay una copia de progreso válida para restaurar.",
+    backupInvalid: "La copia guardada no es válida; no se modificó el progreso actual.",
+    backupSaveFailed: "No se pudo guardar una copia previa; no se importó el archivo.",
+    backupRestored: "Se restauró la copia de progreso anterior.",
+    importSuccess: (valid, unknown, invalid) =>
+      `Importación completada: ${valid} registros aplicados; ${unknown} IDs desconocidos y ${invalid} registros inválidos omitidos.`,
+    importNoValid: (unknown, invalid) =>
+      `El archivo no contiene progreso válido. No se modificó el progreso actual; ${unknown} IDs desconocidos y ${invalid} registros inválidos.`,
+    importInvalidJson: "El archivo no contiene JSON válido. No se modificó el progreso actual.",
+    importInvalidFormat: "El archivo debe contener un objeto progress válido. No se modificó el progreso actual.",
+    importUnsupportedVersion: "La versión del archivo no es compatible. No se modificó el progreso actual.",
+    importReadError: "No se pudo leer el archivo de progreso.",
+    catalogNotReady: "El catálogo aún no está listo. Espera un momento y vuelve a importar.",
+    storageCorrupt: "El progreso local está corrupto. Se conservó intacto y no se sobrescribirá hasta que decidas cómo continuar.",
+    storageCorruptQuarantined: "Hay una copia recuperable en cuarentena.",
+    storageQuarantineFailed: "No se pudo guardar la copia en cuarentena; expórtala antes de descartar los datos.",
+    storageReadError: "No se pudo leer el almacenamiento local; se bloquearon las escrituras para proteger los datos existentes.",
+    storageWriteError: "No se pudo guardar en el almacenamiento local. Este cambio no se ha confirmado; libera espacio o expórtalo.",
+    progressChangesBlocked: "Los cambios de progreso están bloqueados hasta resolver el aviso de almacenamiento.",
+    exportQuarantined: "Exportar datos en cuarentena",
+    discardCorrupt: "Iniciar sin progreso",
+    discardCorruptConfirm: "¿Descartar el progreso corrupto activo e iniciar sin progreso? La copia en cuarentena se conservará si pudo guardarse.",
+    discardNeedsExport: "La copia en cuarentena no pudo guardarse. Expórtala antes de descartar el estado original.",
+    corruptDiscarded: "Se inició sin progreso. La copia en cuarentena se conserva para recuperarla.",
+    quarantineAvailable: "Hay datos locales en cuarentena disponibles para exportar.",
+    exportCurrent: "Exportar progreso actual",
+    dismissNotice: "Cerrar aviso",
+    catalogLoadError: "No se pudo cargar el catálogo. Comprueba los archivos JSON y vuelve a cargar la página.",
+    clipboardError: "No se pudo copiar el plan al portapapeles.",
+    unknownIds: n => `${n} IDs desconocidos`,
+    invalidEntries: n => `${n} registros inválidos`,
     exportFilePrefix: "civ7-progreso",
     eraTitle: "Progreso por era",
     filterHint: "Filtrar",
@@ -155,6 +195,7 @@ const I18N = {
     brandSubtitle: "Track milestones, leaders, ages, and strategies",
     modeBadge: "LOCAL",
     globalProgress: "Global progress",
+    sidebarNavigation: "Challenge navigation",
     sidebarAria: "Progress summary",
     sidebarTitle: "Explore challenges",
     sidebarButton: "Browse",
@@ -172,6 +213,40 @@ const I18N = {
     planBtnShort: "Plan",
     exportBtn: "Export JSON",
     importBtn: "Import JSON",
+    quarantineExportFilePrefix: "civ7-progress-quarantine",
+    restoreBackup: "Restore backup",
+    restoreConfirm: "Restore the previous progress snapshot? Current progress will be replaced.",
+    backupMissing: "There is no valid progress backup to restore.",
+    backupInvalid: "The saved backup is invalid; current progress was not changed.",
+    backupSaveFailed: "A previous copy could not be saved; the file was not imported.",
+    backupRestored: "The previous progress snapshot was restored.",
+    importSuccess: (valid, unknown, invalid) =>
+      `Import complete: ${valid} records applied; ${unknown} unknown IDs and ${invalid} invalid records skipped.`,
+    importNoValid: (unknown, invalid) =>
+      `The file contains no valid progress. Current progress was not changed; ${unknown} unknown IDs and ${invalid} invalid records.`,
+    importInvalidJson: "The file does not contain valid JSON. Current progress was not changed.",
+    importInvalidFormat: "The file must contain a valid progress object. Current progress was not changed.",
+    importUnsupportedVersion: "The file version is not supported. Current progress was not changed.",
+    importReadError: "The progress file could not be read.",
+    catalogNotReady: "The catalog is not ready yet. Wait a moment and try importing again.",
+    storageCorrupt: "Local progress is corrupt. It was preserved and will not be overwritten until you choose how to continue.",
+    storageCorruptQuarantined: "A recoverable copy is in quarantine.",
+    storageQuarantineFailed: "The quarantine copy could not be saved; export it before discarding the data.",
+    storageReadError: "Local storage could not be read; writes are blocked to protect existing data.",
+    storageWriteError: "This change could not be saved to local storage. It is not confirmed; free storage or export it.",
+    progressChangesBlocked: "Progress changes are blocked until the storage warning is resolved.",
+    exportQuarantined: "Export quarantined data",
+    discardCorrupt: "Start with empty progress",
+    discardCorruptConfirm: "Discard the active corrupt progress and start empty? The quarantine copy will be kept if it was saved.",
+    discardNeedsExport: "The quarantine copy could not be saved. Export it before discarding the original state.",
+    corruptDiscarded: "Started with empty progress. The quarantine copy is retained for recovery.",
+    quarantineAvailable: "Quarantined local data is available to export.",
+    exportCurrent: "Export current progress",
+    dismissNotice: "Dismiss notice",
+    catalogLoadError: "The catalog could not be loaded. Check the JSON files and reload the page.",
+    clipboardError: "The plan could not be copied to the clipboard.",
+    unknownIds: n => `${n} unknown IDs`,
+    invalidEntries: n => `${n} invalid records`,
     exportFilePrefix: "civ7-progress",
     eraTitle: "Progress by age",
     filterHint: "Filter",
@@ -287,8 +362,19 @@ const state = {
   syncStatus: { key: "ready", isError: false },
   initError: "",
   catalog: [],
+  catalogIds: new Set(),
   categorias: [],
   progressMap: new Map(),
+  storageLocked: false,
+  storageLockMessageKey: "",
+  storageQuarantineMessageKey: "",
+  corruptProgressRaw: null,
+  quarantinedProgressRaw: null,
+  quarantineStored: false,
+  corruptRawExported: false,
+  storageNoticeKey: "",
+  storageNoticeArgs: [],
+  storageNoticeDismissed: false,
   iconByName: new Map(),
   civIconByName: new Map(),
   tipoByCategory: new Map(),
@@ -324,7 +410,14 @@ const els = {
   btnLoadMore: document.getElementById("btn-load-more"),
   btnShowAll: document.getElementById("btn-show-all"),
   btnExport: document.getElementById("btn-export"),
+  btnRestoreBackup: document.getElementById("btn-restore-backup"),
   inputImport: document.getElementById("input-import"),
+  storageNotice: document.getElementById("storage-notice"),
+  storageNoticeMessage: document.getElementById("storage-notice-message"),
+  btnExportQuarantined: document.getElementById("btn-export-quarantined"),
+  btnDiscardCorrupt: document.getElementById("btn-discard-corrupt"),
+  btnExportCurrent: document.getElementById("btn-export-current"),
+  btnDismissNotice: document.getElementById("btn-dismiss-storage-notice"),
   actionsToggle: document.getElementById("btn-toggle-actions"),
   actionsPanel: document.getElementById("header-actions-panel"),
   sidebarToggle: document.getElementById("btn-open-sidebar"),
@@ -361,13 +454,38 @@ function t() {
   return I18N[state.lang] || I18N.es;
 }
 
+function focusWhenVisible(element) {
+  if (!element) return;
+  const panel = element.closest("#sidebar-panel");
+  const focus = () => {
+    if (!element.isConnected) return;
+    if (panel && (!panel.classList.contains("is-open") || getComputedStyle(panel).visibility !== "visible")) return;
+    element.focus({ preventScroll: true });
+  };
+  if (!panel || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.setTimeout(focus, 0);
+    return;
+  }
+
+  const onTransitionEnd = event => {
+    if (event.target !== panel || event.propertyName !== "transform") return;
+    panel.removeEventListener("transitionend", onTransitionEnd);
+    focus();
+  };
+  panel.addEventListener("transitionend", onTransitionEnd);
+  window.setTimeout(() => {
+    panel.removeEventListener("transitionend", onTransitionEnd);
+    focus();
+  }, 300);
+}
+
 function setSidebarOpen(open, restoreFocus = true) {
   if (!els.sidebar || !els.sidebarToggle || (open && desktopMedia.matches)) return;
   const isOpen = els.sidebar.classList.contains("is-open");
   if (open === isOpen) return;
 
   if (open) {
-    drawerReturnFocus = document.activeElement;
+    drawerReturnFocus = els.sidebarToggle;
     bodyOverflowBeforeDrawer = document.body.style.overflow;
     rootOverflowBeforeDrawer = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
@@ -377,7 +495,7 @@ function setSidebarOpen(open, restoreFocus = true) {
     els.sidebar.setAttribute("aria-modal", "true");
     if (els.sidebarBackdrop) els.sidebarBackdrop.hidden = false;
     els.sidebarToggle.setAttribute("aria-expanded", "true");
-    els.sidebarClose?.focus();
+    focusWhenVisible(els.sidebarClose || els.sidebar.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"));
     return;
   }
 
@@ -388,7 +506,7 @@ function setSidebarOpen(open, restoreFocus = true) {
   els.sidebarToggle.setAttribute("aria-expanded", "false");
   document.body.style.overflow = bodyOverflowBeforeDrawer;
   document.documentElement.style.overflow = rootOverflowBeforeDrawer;
-  if (restoreFocus) (drawerReturnFocus || els.sidebarToggle).focus();
+  if (restoreFocus) focusWhenVisible(drawerReturnFocus || els.sidebarToggle);
   drawerReturnFocus = null;
 }
 
@@ -662,34 +780,221 @@ function sanitizeProgressEntry(raw) {
   };
 }
 
-function loadProgress() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
-    const obj = JSON.parse(raw);
-    if (obj && typeof obj === "object") {
-      state.progressMap = new Map(
-        Object.entries(obj).map(([k, v]) => [k, sanitizeProgressEntry(v)])
-      );
-    }
-  } catch {
-    state.progressMap = new Map();
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function isValidProgressEntry(value) {
+  if (!isRecord(value)) return false;
+  const keys = Object.keys(value);
+  if (!keys.some(key => PROGRESS_FIELDS.includes(key))) return false;
+  return PROGRESS_BOOLEAN_FIELDS.every(key =>
+    !Object.prototype.hasOwnProperty.call(value, key) || typeof value[key] === "boolean"
+  ) && PROGRESS_STRING_FIELDS.every(key =>
+    !Object.prototype.hasOwnProperty.call(value, key) || typeof value[key] === "string"
+  );
+}
+
+function isValidProgressObject(value) {
+  return isRecord(value) && Object.entries(value).every(([id, entry]) =>
+    Boolean(id.trim()) && isValidProgressEntry(entry)
+  );
+}
+
+function getLocalizedNotice(key, args = []) {
+  const message = t()[key];
+  return typeof message === "function" ? message(...args) : message || "";
+}
+
+function renderStorageNotice() {
+  if (!els.storageNotice || !els.storageNoticeMessage) return;
+  const messages = [];
+  if (state.storageLocked && state.storageLockMessageKey) {
+    messages.push(getLocalizedNotice(state.storageLockMessageKey));
+  }
+  if (state.storageLocked && state.storageQuarantineMessageKey) {
+    messages.push(getLocalizedNotice(state.storageQuarantineMessageKey));
+  }
+  if (state.storageNoticeKey) {
+    messages.push(getLocalizedNotice(state.storageNoticeKey, state.storageNoticeArgs));
+  }
+  const hasQuarantine = state.corruptProgressRaw !== null || state.quarantinedProgressRaw !== null;
+  if (hasQuarantine && !state.storageLocked && !state.storageNoticeDismissed) {
+    messages.push(getLocalizedNotice("quarantineAvailable"));
+  }
+
+  els.storageNotice.hidden = messages.length === 0;
+  els.storageNoticeMessage.textContent = messages.join(" ");
+  els.storageNotice.classList.toggle("is-error", state.storageLocked || [
+    "storageWriteError",
+    "backupSaveFailed",
+    "backupInvalid",
+    "importInvalidJson",
+    "importInvalidFormat",
+    "importUnsupportedVersion",
+    "importReadError",
+    "importNoValid",
+    "catalogLoadError",
+    "catalogNotReady"
+  ].includes(state.storageNoticeKey));
+
+  if (els.btnExportQuarantined) els.btnExportQuarantined.hidden = !hasQuarantine;
+  if (els.btnDiscardCorrupt) {
+    els.btnDiscardCorrupt.hidden = !state.storageLocked || state.corruptProgressRaw === null;
+  }
+  if (els.btnExportCurrent) {
+    els.btnExportCurrent.hidden = state.storageNoticeKey !== "storageWriteError";
+  }
+  if (els.btnDismissNotice) {
+    els.btnDismissNotice.hidden = state.storageLocked;
   }
 }
 
-function saveProgress() {
+function showStorageNotice(key, ...args) {
+  state.storageNoticeKey = key;
+  state.storageNoticeArgs = args;
+  state.storageNoticeDismissed = false;
+  renderStorageNotice();
+}
+
+function readProgressBackup() {
+  let raw;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(state.progressMap)));
-    setSyncStatus("saved", false);
+    raw = localStorage.getItem(BACKUP_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+  if (!raw) return null;
+
+  try {
+    const backup = JSON.parse(raw);
+    if (
+      !isRecord(backup) ||
+      backup.version !== 1 ||
+      !isValidProgressObject(backup.progress)
+    ) return null;
+    return backup;
+  } catch {
+    return null;
+  }
+}
+
+function updateRestoreBackupButton() {
+  if (!els.btnRestoreBackup) return;
+  els.btnRestoreBackup.disabled = !readProgressBackup();
+}
+
+function discardCorruptProgress() {
+  if (!state.storageLocked || state.corruptProgressRaw === null) return;
+  if (!state.quarantineStored && !state.corruptRawExported) {
+    showStorageNotice("discardNeedsExport");
+    return;
+  }
+  if (!window.confirm(t().discardCorruptConfirm)) return;
+
+  try {
+    localStorage.removeItem(STORAGE_KEY);
   } catch {
     setSyncStatus("saveError", true);
+    showStorageNotice("storageWriteError");
+    return;
+  }
+
+  state.progressMap = new Map();
+  state.storageLocked = false;
+  state.storageLockMessageKey = "";
+  state.storageQuarantineMessageKey = "";
+  state.storageNoticeKey = "corruptDiscarded";
+  state.storageNoticeArgs = [];
+  state.storageNoticeDismissed = false;
+  setSyncStatus("saved", false);
+  renderAll(false);
+  renderStorageNotice();
+}
+
+function loadProgress() {
+  let raw;
+  try {
+    raw = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    state.storageLocked = true;
+    state.storageLockMessageKey = "storageReadError";
+    state.storageNoticeKey = "storageReadError";
+    return;
+  }
+  try {
+    state.quarantinedProgressRaw = localStorage.getItem(QUARANTINE_STORAGE_KEY);
+    state.quarantineStored = state.quarantinedProgressRaw !== null;
+  } catch {
+    state.quarantinedProgressRaw = null;
+    state.quarantineStored = false;
+  }
+  if (raw === null) {
+    renderStorageNotice();
+    return;
+  }
+
+  try {
+    const obj = JSON.parse(raw);
+    if (!isValidProgressObject(obj)) throw new Error("Invalid progress structure");
+    state.progressMap = new Map(
+      Object.entries(obj).map(([k, v]) => [k, sanitizeProgressEntry(v)])
+    );
+  } catch {
+    state.storageLocked = true;
+    state.storageLockMessageKey = "storageCorrupt";
+    state.corruptProgressRaw = raw;
+    state.progressMap = new Map();
+    try {
+      if (state.quarantinedProgressRaw === null) {
+        localStorage.setItem(QUARANTINE_STORAGE_KEY, raw);
+        state.quarantinedProgressRaw = raw;
+        state.quarantineStored = true;
+      } else {
+        state.quarantineStored = state.quarantinedProgressRaw === raw;
+      }
+    } catch {
+      state.quarantineStored = false;
+    }
+    state.storageQuarantineMessageKey = state.quarantineStored
+      ? "storageCorruptQuarantined"
+      : "storageQuarantineFailed";
+    renderStorageNotice();
+  }
+}
+
+function saveProgress(progressMap = state.progressMap) {
+  if (state.storageLocked) {
+    showStorageNotice("progressChangesBlocked");
+    return false;
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(progressMap)));
+    setSyncStatus("saved", false);
+    if (state.storageNoticeKey === "storageWriteError") {
+      state.storageNoticeKey = "";
+      state.storageNoticeArgs = [];
+      renderStorageNotice();
+    }
+    return true;
+  } catch {
+    setSyncStatus("saveError", true);
+    showStorageNotice("storageWriteError");
+    return false;
   }
 }
 
 function updateEntry(id, patch) {
+  if (state.storageLocked) {
+    showStorageNotice("progressChangesBlocked");
+    return false;
+  }
   const cur = state.progressMap.get(id) || sanitizeProgressEntry(null);
-  state.progressMap.set(id, { ...cur, ...patch, updated_at: new Date().toISOString() });
-  saveProgress();
+  const next = new Map(state.progressMap);
+  next.set(id, { ...cur, ...patch, updated_at: new Date().toISOString() });
+  if (!saveProgress(next)) return false;
+  state.progressMap = next;
+  return true;
 }
 
 
@@ -705,6 +1010,181 @@ function flushPendingNotes() {
   }
 }
 
+function getProgressSnapshot() {
+  const snapshot = new Map(state.progressMap);
+  els.grid?.querySelectorAll(".card[data-id] .card-notes").forEach(textarea => {
+    const id = textarea.closest(".card")?.dataset.id;
+    if (!id) return;
+    const current = snapshot.get(id) || sanitizeProgressEntry(null);
+    if (textarea.value !== current.notas) {
+      snapshot.set(id, { ...current, notas: textarea.value });
+    }
+  });
+  return Object.fromEntries(snapshot);
+}
+
+function downloadTextFile(filename, contents, type = "application/json") {
+  const blob = new Blob([contents], { type: `${type};charset=utf-8` });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportCurrentProgress() {
+  flushPendingNotes();
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    progress: getProgressSnapshot()
+  };
+  downloadTextFile(
+    `${t().exportFilePrefix}-${new Date().toISOString().slice(0, 10)}.json`,
+    JSON.stringify(payload, null, 2)
+  );
+}
+
+function exportQuarantinedProgress() {
+  const raw = state.corruptProgressRaw ?? state.quarantinedProgressRaw;
+  if (raw === null) return;
+  downloadTextFile(
+    `${t().quarantineExportFilePrefix}-${new Date().toISOString().slice(0, 10)}.json`,
+    raw
+  );
+  if (state.corruptProgressRaw !== null && !state.quarantineStored) {
+    state.corruptRawExported = true;
+  }
+}
+
+function createProgressBackup(progress) {
+  const backup = {
+    version: 1,
+    createdAt: new Date().toISOString(),
+    progress
+  };
+  localStorage.setItem(BACKUP_STORAGE_KEY, JSON.stringify(backup));
+}
+
+function restoreProgressBackup() {
+  const backup = readProgressBackup();
+  if (!backup) {
+    showStorageNotice("backupInvalid");
+    return;
+  }
+  if (!window.confirm(t().restoreConfirm)) return;
+
+  const restored = new Map(
+    Object.entries(backup.progress).map(([id, entry]) => [id, sanitizeProgressEntry(entry)])
+  );
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(backup.progress));
+  } catch {
+    setSyncStatus("saveError", true);
+    showStorageNotice("storageWriteError");
+    return;
+  }
+
+  state.progressMap = restored;
+  state.storageLocked = false;
+  state.storageLockMessageKey = "";
+  state.storageQuarantineMessageKey = "";
+  state.storageNoticeKey = "backupRestored";
+  state.storageNoticeArgs = [];
+  setSyncStatus("saved", false);
+  updateRestoreBackupButton();
+  renderAll(false);
+  renderStorageNotice();
+}
+
+function validateImportedProgress(parsed) {
+  if (!isRecord(parsed) || !isRecord(parsed.progress)) {
+    return { error: "importInvalidFormat" };
+  }
+  if (!state.catalogIds.size) return { error: "catalogNotReady" };
+  if (
+    Object.prototype.hasOwnProperty.call(parsed, "version") &&
+    parsed.version !== 1
+  ) {
+    return { error: "importUnsupportedVersion" };
+  }
+
+  const progress = new Map();
+  let unknown = 0;
+  let invalid = 0;
+  for (const [id, entry] of Object.entries(parsed.progress)) {
+    if (!state.catalogIds.has(id)) {
+      unknown++;
+      continue;
+    }
+    if (!isValidProgressEntry(entry)) {
+      invalid++;
+      continue;
+    }
+    progress.set(id, sanitizeProgressEntry(entry));
+  }
+  if (progress.size === 0) {
+    return { error: "importNoValid", unknown, invalid };
+  }
+  return { progress, unknown, invalid };
+}
+
+async function importProgressFile(file) {
+  let contents;
+  try {
+    contents = await file.text();
+  } catch {
+    setSyncStatus("invalidJson", true);
+    showStorageNotice("importReadError");
+    return;
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(contents);
+  } catch {
+    setSyncStatus("invalidJson", true);
+    showStorageNotice("importInvalidJson");
+    return;
+  }
+
+  const result = validateImportedProgress(parsed);
+  if (result.error) {
+    setSyncStatus("invalidJson", true);
+    showStorageNotice(result.error, result.unknown || 0, result.invalid || 0);
+    return;
+  }
+
+  try {
+    createProgressBackup(getProgressSnapshot());
+  } catch {
+    setSyncStatus("saveError", true);
+    showStorageNotice("backupSaveFailed");
+    return;
+  }
+  updateRestoreBackupButton();
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(result.progress)));
+  } catch {
+    setSyncStatus("saveError", true);
+    showStorageNotice("storageWriteError");
+    return;
+  }
+
+  state.progressMap = result.progress;
+  state.storageLocked = false;
+  state.storageLockMessageKey = "";
+  state.storageQuarantineMessageKey = "";
+  state.storageNoticeKey = "importSuccess";
+  state.storageNoticeArgs = [result.progress.size, result.unknown, result.invalid];
+  state.storageNoticeDismissed = false;
+  setSyncStatus("saved", false);
+  renderAll(false);
+  renderStorageNotice();
+}
+
 /* --- CATALOG --- */
 async function loadCatalog() {
   const [catsRes, chRes] = await Promise.all([
@@ -716,6 +1196,7 @@ async function loadCatalog() {
   }
   state.categorias = await catsRes.json();
   state.catalog = await chRes.json();
+  state.catalogIds = new Set(state.catalog.map(challenge => String(challenge.ID)));
 
   state.iconByName.clear();
   state.tipoByCategory.clear();
@@ -822,6 +1303,8 @@ function applyStaticTranslations() {
   if (els.actionsPanel) els.actionsPanel.setAttribute("aria-label", t().actionsMenu);
   setActionsOpen(els.actionsToggle?.getAttribute("aria-expanded") === "true");
   updateFilterCount();
+  updateRestoreBackupButton();
+  renderStorageNotice();
 
   setSyncStatus(state.syncStatus.key, state.syncStatus.isError);
 
@@ -976,13 +1459,14 @@ function renderCategoryList(targetEl, entries) {
   if (!targetEl) return;
   targetEl.innerHTML = entries.map(c => {
     const p = c.total ? Math.round((c.done / c.total) * 100) : 0;
+    const isActive = state.filters.categoria === c.name;
     const icon = state.iconByName.get(normalizeText(c.name));
     const displayName = getCategoryDisplayName(c.name);
     const iconHtml = icon
       ? `<img class="leader-icon" src="${escapeHtml(icon)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
       : "";
     return `
-      <button type="button" class="progress-btn ${state.filters.categoria === c.name ? "is-active" : ""}" data-categoria="${escapeHtml(c.name)}">
+      <button type="button" class="progress-btn ${isActive ? "is-active" : ""}" data-categoria="${escapeHtml(c.name)}" aria-pressed="${isActive}">
         <div class="progress-row-head">
           <span class="leader-label">${iconHtml}${escapeHtml(displayName)}</span>
           <span>${c.done}/${c.total}</span>
@@ -1001,7 +1485,12 @@ function renderProgress() {
   const pct = total ? Math.round((done / total) * 100) : 0;
 
   if (els.globalText) els.globalText.textContent = tr.globalText(done, total, pct);
-  if (els.globalBar) els.globalBar.style.width = `${pct}%`;
+  if (els.globalBar) {
+    els.globalBar.style.width = `${pct}%`;
+    els.globalBar.setAttribute("aria-valuemax", String(total));
+    els.globalBar.setAttribute("aria-valuenow", String(done));
+    els.globalBar.setAttribute("aria-valuetext", tr.globalText(done, total, pct));
+  }
   if (els.sidebarButtonLabel) {
     els.sidebarButtonLabel.textContent = state.filters.categoria
       ? getCategoryDisplayName(state.filters.categoria)
@@ -1021,7 +1510,7 @@ function renderProgress() {
         ? `<img class="leader-icon" src="${escapeHtml(eraIcon)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
         : "";
       return `
-        <button type="button" class="progress-btn ${isActive ? "is-active" : ""}" data-era="${escapeHtml(era)}">
+        <button type="button" class="progress-btn ${isActive ? "is-active" : ""}" data-era="${escapeHtml(era)}" aria-pressed="${isActive}">
           <div class="progress-row-head">
             <span class="leader-label">${eraIconHtml}${escapeHtml(getEraDisplayName(era))}</span>
             <span>${ok}/${group.length}</span>
@@ -1142,7 +1631,7 @@ function renderGrid() {
             ${d.ERA ? (() => { const eIcon = ERA_ICONS[normalizeEraKey(d.ERA)]; return `<span class="badge badge-era">${eIcon ? `<img class="badge-icon" src="${escapeHtml(eIcon)}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ""}${escapeHtml(getEraDisplayName(d.ERA))}</span>`; })() : ""}
             ${originDisplay ? `<span class="badge">${escapeHtml(originDisplay)}</span>` : ""}
             ${d.ESTADO && d.FECHA_COMPLETADO ? `<span class="badge badge-date" title="${escapeHtml(tr.completedOn(d.FECHA_COMPLETADO))}">✓ ${escapeHtml(d.FECHA_COMPLETADO)}</span>` : ""}
-            <button type="button" class="badge btn-meta ${d.ES_META ? "meta is-active" : ""}">${escapeHtml(d.ES_META ? tr.metaOn : tr.metaOff)}</button>
+            <button type="button" class="badge btn-meta ${d.ES_META ? "meta is-active" : ""}" aria-pressed="${d.ES_META}">${escapeHtml(d.ES_META ? tr.metaOn : tr.metaOff)}</button>
             ${detailsButton}
           </div>
           ${detailsHtml}
@@ -1193,7 +1682,8 @@ function savePlanConfig(cfg) {
   try {
     localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(cfg));
   } catch {
-    // Ignora fallo de cuota
+    setSyncStatus("saveError", true);
+    showStorageNotice("storageWriteError");
   }
 }
 
@@ -1547,7 +2037,12 @@ function bindEvents() {
 
   els.sortSelect?.addEventListener("change", () => {
     state.sortBy = els.sortSelect.value;
-    try { localStorage.setItem(SORT_STORAGE_KEY, state.sortBy); } catch {}
+    try {
+      localStorage.setItem(SORT_STORAGE_KEY, state.sortBy);
+    } catch {
+      setSyncStatus("saveError", true);
+      showStorageNotice("storageWriteError");
+    }
     renderAll(true);
   });
 
@@ -1595,7 +2090,12 @@ function bindEvents() {
       const nextLang = btn.dataset.lang === "en" ? "en" : "es";
       if (nextLang === state.lang) return;
       state.lang = nextLang;
-      try { localStorage.setItem(LANG_STORAGE_KEY, state.lang); } catch {}
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, state.lang);
+      } catch {
+        setSyncStatus("saveError", true);
+        showStorageNotice("storageWriteError");
+      }
       applyStaticTranslations();
       renderAll(false);
       setActionsOpen(false);
@@ -1672,7 +2172,10 @@ function bindEvents() {
     const id = btn.closest(".card")?.dataset.id;
     if (!id) return;
     const cur = state.progressMap.get(id) || {};
-    updateEntry(id, { es_meta: !cur.es_meta });
+    if (!updateEntry(id, { es_meta: !cur.es_meta })) {
+      renderGrid();
+      return;
+    }
     renderGrid();
   });
 
@@ -1693,6 +2196,11 @@ function bindEvents() {
     if (!e.target.classList.contains("card-notes")) return;
     const id = e.target.closest(".card")?.dataset.id;
     if (!id) return;
+    if (state.storageLocked) {
+      e.target.value = state.progressMap.get(id)?.notas || "";
+      showStorageNotice("progressChangesBlocked");
+      return;
+    }
     const notas = e.target.value;
     clearTimeout(notesTimers.get(id));
     notesTimers.set(id, setTimeout(() => {
@@ -1711,35 +2219,26 @@ function bindEvents() {
   });
 
   els.btnExport?.addEventListener("click", () => {
-    flushPendingNotes();
-    const payload = {
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      progress: Object.fromEntries(state.progressMap)
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${t().exportFilePrefix}-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    exportCurrentProgress();
+  });
+
+  els.btnRestoreBackup?.addEventListener("click", restoreProgressBackup);
+  els.btnExportQuarantined?.addEventListener("click", exportQuarantinedProgress);
+  els.btnExportCurrent?.addEventListener("click", exportCurrentProgress);
+  els.btnDiscardCorrupt?.addEventListener("click", discardCorruptProgress);
+  els.btnDismissNotice?.addEventListener("click", () => {
+    if (state.storageLocked) return;
+    state.storageNoticeKey = "";
+    state.storageNoticeArgs = [];
+    state.storageNoticeDismissed = true;
+    renderStorageNotice();
   });
 
   els.inputImport?.addEventListener("change", async e => {
     const file = e.target.files?.[0];
     if (!file) return;
     try {
-      const parsed = JSON.parse(await file.text());
-      const source = parsed?.progress && typeof parsed.progress === "object" ? parsed.progress : null;
-      if (!source) throw new Error("Formato inválido");
-      state.progressMap = new Map(
-        Object.entries(source).map(([k, v]) => [k, sanitizeProgressEntry(v)])
-      );
-      saveProgress();
-      renderAll(false);
-    } catch {
-      setSyncStatus("invalidJson", true);
+      await importProgressFile(file);
     } finally {
       e.target.value = "";
     }
@@ -1747,7 +2246,13 @@ function bindEvents() {
 
   /* --- KEYBOARD SHORTCUTS --- */
   document.addEventListener("keydown", e => {
-    if (els.planModal?.open) return;
+    if (els.planModal?.open) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        els.planModal.close();
+      }
+      return;
+    }
 
     if (e.key === "Escape") {
       if (els.sidebar?.classList.contains("is-open")) {
@@ -1853,6 +2358,7 @@ function bindEvents() {
       }, 1500);
     } catch {
       setSyncStatus("saveError", true);
+      showStorageNotice("clipboardError");
     }
   });
 
@@ -1861,11 +2367,15 @@ function bindEvents() {
     if (!chk) return;
     const id = chk.dataset.planId;
     const checked = chk.checked;
-    chk.closest(".plan-item")?.classList.toggle("is-done", checked);
-    updateEntry(id, {
+    if (!updateEntry(id, {
       estado: checked,
       fecha_completado: checked ? new Date().toISOString().slice(0, 10) : ""
-    });
+    })) {
+      chk.checked = !checked;
+      chk.closest(".plan-item")?.classList.toggle("is-done", !checked);
+      return;
+    }
+    chk.closest(".plan-item")?.classList.toggle("is-done", checked);
     renderProgress();
     renderGrid();
   });
@@ -1893,6 +2403,7 @@ async function init() {
       els.resultsCount.textContent = `${t().missingJsonHint} (${state.initError})`;
     }
     if (els.paginationBar) els.paginationBar.hidden = true;
+    showStorageNotice("catalogLoadError");
   }
 }
 

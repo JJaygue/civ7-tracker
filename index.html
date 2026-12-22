@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0f17" />
   <title>Civ VII · Desafíos</title>
-  <link rel="stylesheet" href="./styles.css?v=20261221b" />
+  <link rel="stylesheet" href="./styles.css?v=20261222a" />
 </head>
 <body>
   <header class="topbar">
@@ -28,7 +28,7 @@
           <strong id="global-progress-text">0 / 0 (0%)</strong>
         </div>
         <div class="progress-track progress-track--lg">
-          <div id="global-progress-bar" class="progress-fill progress-fill--gold" style="width: 0%"></div>
+          <div id="global-progress-bar" class="progress-fill progress-fill--gold" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0 / 0 (0%)" data-i18n-aria="globalProgress" aria-label="Progreso global" style="width: 0%"></div>
         </div>
       </div>
 
@@ -60,6 +60,7 @@
             </button>
           </div>
           <button type="button" class="btn btn-secondary" id="btn-export" data-i18n="exportBtn">Exportar JSON</button>
+          <button type="button" class="btn btn-secondary" id="btn-restore-backup" data-i18n="restoreBackup" disabled>Restaurar copia</button>
           <label class="btn btn-primary" for="input-import">
             <span data-i18n="importBtn">Importar JSON</span>
             <input id="input-import" type="file" accept="application/json,.json" hidden />
@@ -69,6 +70,16 @@
     </div>
   </header>
 
+  <div class="storage-notice" id="storage-notice" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <p id="storage-notice-message"></p>
+    <div class="storage-notice-actions">
+      <button type="button" class="btn btn-secondary" id="btn-export-quarantined" data-i18n="exportQuarantined" hidden>Exportar datos en cuarentena</button>
+      <button type="button" class="btn btn-secondary" id="btn-export-current" data-i18n="exportCurrent" hidden>Exportar progreso actual</button>
+      <button type="button" class="btn btn-secondary" id="btn-discard-corrupt" data-i18n="discardCorrupt" hidden>Iniciar sin progreso</button>
+      <button type="button" class="btn btn-secondary" id="btn-dismiss-storage-notice" data-i18n-aria="dismissNotice" aria-label="Cerrar aviso" title="Cerrar aviso">✕</button>
+    </div>
+  </div>
+
   <button type="button" class="sidebar-backdrop" id="sidebar-backdrop" data-i18n-aria="closeSidebar" aria-label="Cerrar navegación" tabindex="-1" hidden></button>
 
   <main class="layout">
@@ -77,29 +88,31 @@
         <h2 data-i18n="sidebarTitle">Explorar desafíos</h2>
         <button type="button" class="btn btn-secondary btn-icon" id="btn-close-sidebar" data-i18n-aria="closeLabel" data-i18n-title="closeLabel" aria-label="Cerrar" title="Cerrar">✕</button>
       </div>
-      <details class="sidebar-details panel" open>
-        <summary class="panel-summary">
-          <span data-i18n="eraTitle">Progreso por era</span>
-          <span class="summary-hint" data-i18n="filterHint">Filtrar</span>
-        </summary>
-        <div id="era-progress-list" class="progress-list"></div>
-      </details>
+      <nav id="sidebar-navigation" data-i18n-aria="sidebarNavigation" aria-label="Navegación por desafíos">
+        <details class="sidebar-details panel" open>
+          <summary class="panel-summary">
+            <span data-i18n="eraTitle">Progreso por era</span>
+            <span class="summary-hint" data-i18n="filterHint">Filtrar</span>
+          </summary>
+          <div id="era-progress-list" class="progress-list"></div>
+        </details>
 
-      <details class="sidebar-details panel" open>
-        <summary class="panel-summary">
-          <span data-i18n="foundationTitle">Fundación</span>
-          <span class="summary-hint" data-i18n="pathHint">Ruta</span>
-        </summary>
-        <div id="foundation-progress-list" class="progress-list"></div>
-      </details>
+        <details class="sidebar-details panel" open>
+          <summary class="panel-summary">
+            <span data-i18n="foundationTitle">Fundación</span>
+            <span class="summary-hint" data-i18n="pathHint">Ruta</span>
+          </summary>
+          <div id="foundation-progress-list" class="progress-list"></div>
+        </details>
 
-      <details class="sidebar-details panel" open>
-        <summary class="panel-summary">
-          <span data-i18n="leadersTitle">Líderes</span>
-          <span class="summary-hint" data-i18n="iconsHint">Iconos</span>
-        </summary>
-        <div id="leader-progress-list" class="progress-list progress-list--scroll"></div>
-      </details>
+        <details class="sidebar-details panel" open>
+          <summary class="panel-summary">
+            <span data-i18n="leadersTitle">Líderes</span>
+            <span class="summary-hint" data-i18n="iconsHint">Iconos</span>
+          </summary>
+          <div id="leader-progress-list" class="progress-list progress-list--scroll"></div>
+        </details>
+      </nav>
     </aside>
 
     <section class="content" data-i18n-aria="catalogAria" aria-label="Catálogo de desafíos">
@@ -271,6 +284,6 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=20261221b" defer></script>
+  <script src="./app.js?v=20261222a" defer></script>
 </body>
 </html>
