@@ -714,6 +714,13 @@ select {
   min-width: 0;
 }
 
+.card-id-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 .card-toggle {
   display: inline-flex;
   align-items: center;
@@ -755,6 +762,10 @@ select {
   line-height: 1.3;
 }
 
+.card-title-official {
+  color: var(--gold);
+}
+
 .card.is-done .card-title {
   color: #bbf7d0;
 }
@@ -780,6 +791,12 @@ select {
   background: var(--ok-soft);
   color: var(--ok);
   border-color: rgba(52, 211, 153, 0.35);
+}
+
+.badge-xp {
+  color: var(--gold);
+  border-color: rgba(227, 190, 104, 0.4);
+  white-space: nowrap;
 }
 
 .btn-meta {

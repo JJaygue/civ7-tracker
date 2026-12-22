@@ -7,7 +7,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "EXPLORA 100 CASILLAS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Explore 100 tiles"
+    "REQUISITO_EN": "Explore 100 tiles",
+    "TITULO_EN": "Hic Sunt Dracones"
   },
   {
     "ID": "TUT-002",
@@ -17,7 +18,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "FUNDA TU PRIMER PUEBLO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Found your first Town"
+    "REQUISITO_EN": "Found your first Town",
+    "TITULO_EN": "This Land is My Land"
   },
   {
     "ID": "TUT-003",
@@ -27,7 +29,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "CONVIERTE UN PUEBLO EN CIUDAD",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Convert a Town into a City"
+    "REQUISITO_EN": "Convert a Town into a City",
+    "TITULO_EN": "Urban Upgrade"
   },
   {
     "ID": "TUT-004",
@@ -37,7 +40,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "SUPERA EN 1 EL LÍMITE DE ASENTAMIENTOS",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Exceed the Settlement Limit by 1"
+    "REQUISITO_EN": "Exceed the Settlement Limit by 1",
+    "TITULO_EN": "Outpacing Capacity"
   },
   {
     "ID": "TUT-005",
@@ -47,7 +51,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "INICIA AL MENOS 1 ACCION DIPLOMATICA CON CADA RIVAL",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Start at least 1 Diplomatic Action with every rival"
+    "REQUISITO_EN": "Start at least 1 Diplomatic Action with every rival",
+    "TITULO_EN": "Envoys En Voyage"
   },
   {
     "ID": "TUT-006",
@@ -57,7 +62,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "ASIGNA UN ESPECIALISTA A UN DISTRITO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Assign a Specialist to a District"
+    "REQUISITO_EN": "Assign a Specialist to a District",
+    "TITULO_EN": "Highly Specialized"
   },
   {
     "ID": "TUT-007",
@@ -67,7 +73,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "INVESTIGA UN DOMINIO EN PRINCIPIO O TECNOLOGIA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Research a Civic or Technology Mastery"
+    "REQUISITO_EN": "Research a Civic or Technology Mastery",
+    "TITULO_EN": "Master of the Arts"
   },
   {
     "ID": "TUT-008",
@@ -77,7 +84,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "CARGA UN COMANDANTE CON 4 UNIDADES",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Pack a Commander with 4 units"
+    "REQUISITO_EN": "Pack a Commander with 4 units",
+    "TITULO_EN": "Full House"
   },
   {
     "ID": "TUT-009",
@@ -87,7 +95,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "GANA 100PX PARA UN COMANDANTE DE EJÉRCITO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Earn 100 XP for an Army Commander"
+    "REQUISITO_EN": "Earn 100 XP for an Army Commander",
+    "TITULO_EN": "Battle-Hardened"
   },
   {
     "ID": "TUT-010",
@@ -97,7 +106,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "TEN EN SUZERANIA A UNA POTENCIA INDEPENDIENTE",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Become Suzerain of an Independent Power"
+    "REQUISITO_EN": "Become Suzerain of an Independent Power",
+    "TITULO_EN": "Benevolent"
   },
   {
     "ID": "TUT-011",
@@ -107,7 +117,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DISPERSA A UNA POTENCIA INDEPENDIENTE",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Disperse an Independent Power"
+    "REQUISITO_EN": "Disperse an Independent Power",
+    "TITULO_EN": "Barbaric"
   },
   {
     "ID": "TUT-012",
@@ -117,7 +128,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "REFUERZA A UN COMANDANTE",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Reinforce a Commander"
+    "REQUISITO_EN": "Reinforce a Commander",
+    "TITULO_EN": "Feed the Machine"
   },
   {
     "ID": "TUT-013",
@@ -127,7 +139,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "CONSTRUYE UN BARRIO EXCLUSIVO",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Construct a Unique Quarter"
+    "REQUISITO_EN": "Construct a Unique Quarter",
+    "TITULO_EN": "Quaint Quarter"
   },
   {
     "ID": "TUT-014",
@@ -137,7 +150,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "TEN UNA POBLACION TOTAL DE 50 EN LA ANTIGUEDAD",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Reach a total Population of 50 in the Antiquity Age"
+    "REQUISITO_EN": "Reach a total Population of 50 in the Antiquity Age",
+    "TITULO_EN": "Booming"
   },
   {
     "ID": "TUT-015",
@@ -147,7 +161,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "DECLARA UNA GUERRA",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Declare a war"
+    "REQUISITO_EN": "Declare a war",
+    "TITULO_EN": "Policy With Other Means"
   },
   {
     "ID": "TUT-016",
@@ -197,7 +212,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "COMPLETA TODOS LOS DEMAS DESAFIOS DEL TUTORIAL",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Complete all other Tutorial challenges"
+    "REQUISITO_EN": "Complete all other Tutorial challenges",
+    "TITULO_EN": "The True Civilization Starts Here"
   },
   {
     "ID": "MAR-001",
@@ -608,9 +624,10 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA TODOS LOS DESAFIOS DEL JUEGO BASE",
+    "REQUISITO": "COMPLETA TODOS LOS DESAFÍOS DE MARAVILLAS DEL JUEGO BASE",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Complete all base game challenges"
+    "REQUISITO_EN": "Complete all base game Wonder challenges",
+    "TITULO_EN": "Wondrous"
   },
   {
     "ID": "MAR-033",
@@ -1148,7 +1165,8 @@
     "ORIGEN": "BASE",
     "REQUISITO": "LOGRA TODOS LOS DESAFIOS DE CIVILIZACION DEL JUEGO BASE",
     "DESCRIPCION": "",
-    "REQUISITO_EN": "Complete all base game Civilization challenges"
+    "REQUISITO_EN": "Complete all base game Civilization challenges",
+    "TITULO_EN": "Victorious"
   },
   {
     "ID": "CIV-033",

@@ -549,6 +549,20 @@ function getChallengeTitle(challenge) {
   );
 }
 
+function getOfficialChallengeTitle(challenge) {
+  if (!challenge) return "";
+  const field = state.lang === "en" ? "TITULO_EN" : "TITULO";
+  return pickLocalizedValue(challenge[field]);
+}
+
+function getChallengeRequirement(challenge) {
+  if (!challenge) return "";
+  if (state.lang === "en") {
+    return pickLocalizedValue(challenge.REQUISITO_EN || challenge.REQUIREMENT_EN || challenge.REQUISITO);
+  }
+  return pickLocalizedValue(challenge.REQUISITO_ES || challenge.REQUISITO);
+}
+
 function getChallengeDescription(challenge) {
   if (!challenge) return "";
   if (state.lang === "en") {
@@ -861,6 +875,8 @@ function getFiltered() {
         d.SUBCATEGORIA,
         getSubcategoryDisplayName(d),
         d.REQUISITO,
+        d.TITULO,
+        d.TITULO_EN,
         d.DESCRIPCION,
         getChallengeTitle(d),
         getChallengeDescription(d),
@@ -1057,9 +1073,13 @@ function renderGrid() {
       const subDisplay = getSubcategoryDisplayName(d);
       const showSub = allowsSubcategory(d.CATEGORIA) && Boolean(subDisplay);
       const catDisplay = getCategoryDisplayName(d.CATEGORIA, d);
-      const titleDisplay = getChallengeTitle(d);
-      const descDisplay = getChallengeDescription(d);
-      const showDesc = Boolean(descDisplay) && normalizeText(descDisplay) !== normalizeText(titleDisplay);
+      const officialTitle = getOfficialChallengeTitle(d);
+      const titleDisplay = officialTitle || getChallengeTitle(d);
+      const descDisplay = officialTitle ? getChallengeRequirement(d) : getChallengeDescription(d);
+      const showDesc = Boolean(descDisplay) && (Boolean(officialTitle) || normalizeText(descDisplay) !== normalizeText(titleDisplay));
+      const xpBadge = typeof d.XP === "number" && Number.isFinite(d.XP)
+        ? `<span class="badge badge-xp">${escapeHtml(`${d.XP} XP`)}</span>`
+        : "";
       const originDisplay = getOriginDisplayName(d.ORIGEN);
       const catIcon = state.iconByName.get(catKey);
       const civIcon = showSub || catKey === "civilizacion" || catKey === "maravillas" ? resolveCivIcon(d) : "";
@@ -1081,8 +1101,11 @@ function renderGrid() {
                 <input class="card-check" type="checkbox" ${d.ESTADO ? "checked" : ""} aria-label="${escapeHtml(toggleText)}" />
               </label>
               <div class="card-heading">
-                <div class="card-id">${escapeHtml(d.ID)} · ${escapeHtml(catDisplay)}</div>
-                <h2 class="card-title">${escapeHtml(titleDisplay)}</h2>
+                <div class="card-id-row">
+                  <div class="card-id">${escapeHtml(d.ID)} · ${escapeHtml(catDisplay)}</div>
+                  ${xpBadge}
+                </div>
+                <h2 class="card-title ${officialTitle ? "card-title-official" : ""}">${escapeHtml(titleDisplay)}</h2>
                 ${showDesc ? `<p class="card-desc">${escapeHtml(descDisplay)}</p>` : ""}
               </div>
             </div>
