@@ -65,6 +65,38 @@ const I18N = {
     planBtnShort: "Plan",
     exportBtn: "Exportar JSON",
     importBtn: "Importar JSON",
+    syncMenuLabel: "Cuenta",
+    syncMenuAria: "Cuenta y sincronización",
+    syncSignIn: "Iniciar sesión con Google",
+    syncSignOut: "Cerrar sesión",
+    syncDeleteCloud: "Borrar mis datos de la nube",
+    syncNow: "Sincronizar ahora",
+    syncLocal: "Solo en este dispositivo",
+    syncLoading: "Conectando con Firebase…",
+    syncSignedIn: "Cuenta conectada; revisando el progreso…",
+    syncSaving: "Guardando en la nube…",
+    syncDone: "Sincronizado",
+    syncOffline: "Sin conexión; el progreso sigue guardado localmente.",
+    syncError: "No se pudo sincronizar. El progreso local se conserva.",
+    syncStorageBlocked: "Sincronización automática bloqueada: resuelve primero el aviso de almacenamiento.",
+    syncConflictTitle: "Elegir qué progreso usar",
+    syncConflictBody: "No se combinará ni sobrescribirá ningún progreso hasta que elijas una opción.",
+    syncMerge: "Combinar",
+    syncUseCloud: "Usar nube",
+    syncUploadLocal: "Subir local",
+    syncCancel: "Ahora no",
+    syncAccountChanged: "Cambió la cuenta de Firebase. El progreso no se transferirá sin tu elección.",
+    syncSignOutTitle: "Cerrar sesión",
+    syncSignOutBody: "¿Qué quieres hacer con el progreso guardado en este dispositivo?",
+    syncKeepLocal: "Mantener en este dispositivo",
+    syncClearLocal: "Borrar datos locales de este dispositivo",
+    syncDeleteTitle: "Borrar datos de la nube",
+    syncDeleteBody: "Se eliminará de Firestore el progreso de esta cuenta. El progreso local no se borrará.",
+    syncConfirmDelete: "Borrar datos de la nube",
+    syncLoginBlocked: "El navegador puede bloquear la ventana de Google. Abre esta página en Chrome o Safari.",
+    syncLoginNetwork: "No hay conexión con Google/Firebase. Comprueba tu conexión e inténtalo de nuevo.",
+    syncLoginDomain: "Este dominio no está autorizado en Firebase Authentication.",
+    syncLoginError: "No se pudo iniciar sesión con Google. El progreso local no se ha modificado.",
     quarantineExportFilePrefix: "civ7-progreso-cuarentena",
     restoreBackup: "Restaurar copia",
     restoreConfirm: "¿Restaurar la copia de progreso anterior? El progreso actual será reemplazado.",
@@ -213,6 +245,38 @@ const I18N = {
     planBtnShort: "Plan",
     exportBtn: "Export JSON",
     importBtn: "Import JSON",
+    syncMenuLabel: "Account",
+    syncMenuAria: "Account and sync",
+    syncSignIn: "Sign in with Google",
+    syncSignOut: "Sign out",
+    syncDeleteCloud: "Delete my cloud data",
+    syncNow: "Sync now",
+    syncLocal: "This device only",
+    syncLoading: "Connecting to Firebase…",
+    syncSignedIn: "Account connected; checking progress…",
+    syncSaving: "Saving to the cloud…",
+    syncDone: "Synced",
+    syncOffline: "Offline; progress remains saved locally.",
+    syncError: "Could not sync. Local progress is preserved.",
+    syncStorageBlocked: "Automatic sync is blocked until the storage warning is resolved.",
+    syncConflictTitle: "Choose which progress to use",
+    syncConflictBody: "No progress will be merged or overwritten until you choose an option.",
+    syncMerge: "Merge",
+    syncUseCloud: "Use cloud",
+    syncUploadLocal: "Upload local",
+    syncCancel: "Not now",
+    syncAccountChanged: "The Firebase account changed. Progress will not transfer without your choice.",
+    syncSignOutTitle: "Sign out",
+    syncSignOutBody: "What should happen to the progress saved on this device?",
+    syncKeepLocal: "Keep on this device",
+    syncClearLocal: "Clear this device's local data",
+    syncDeleteTitle: "Delete cloud data",
+    syncDeleteBody: "This account's progress will be deleted from Firestore. Local progress will remain.",
+    syncConfirmDelete: "Delete cloud data",
+    syncLoginBlocked: "Google may block this popup. Open this page in Chrome or Safari.",
+    syncLoginNetwork: "Cannot connect to Google/Firebase. Check your connection and try again.",
+    syncLoginDomain: "This domain is not authorized in Firebase Authentication.",
+    syncLoginError: "Could not sign in with Google. Local progress was not changed.",
     quarantineExportFilePrefix: "civ7-progress-quarantine",
     restoreBackup: "Restore backup",
     restoreConfirm: "Restore the previous progress snapshot? Current progress will be replaced.",
@@ -449,6 +513,23 @@ const desktopMedia = window.matchMedia("(min-width: 1025px)");
 let bodyOverflowBeforeDrawer = "";
 let rootOverflowBeforeDrawer = "";
 let drawerReturnFocus = null;
+let catalogReadyResolve;
+let catalogReadySettled = false;
+let applyingCloudState = false;
+const catalogReady = new Promise(resolve => {
+  catalogReadyResolve = resolve;
+});
+
+function settleCatalogReady(ready) {
+  if (catalogReadySettled) return;
+  catalogReadySettled = true;
+  catalogReadyResolve(ready);
+}
+
+function notifySyncChange(eventName, source = "local") {
+  if (typeof window.dispatchEvent !== "function" || typeof CustomEvent !== "function") return;
+  window.dispatchEvent(new CustomEvent(eventName, { detail: { source } }));
+}
 
 function t() {
   return I18N[state.lang] || I18N.es;
@@ -577,9 +658,16 @@ function normalizeText(str) {
 
 function normalizeAssetPath(raw) {
   if (!raw) return "";
-  const clean = String(raw).trim().replace(/\\/g, "/");
-  if (/^(https?:)?\/\//i.test(clean)) return clean;
-  return clean.startsWith("./") ? clean : `./${clean.replace(/^\/+/, "")}`;
+  const clean = String(raw).trim();
+  if (
+    !clean.startsWith("./assets/") ||
+    clean.includes("\\") ||
+    /[?#]/.test(clean) ||
+    /%(?:2e|2f|5c)/i.test(clean)
+  ) return "";
+  const parts = clean.slice(2).split("/");
+  if (parts.some(part => !part || part === "." || part === "..")) return "";
+  return clean;
 }
 
 function escapeHtml(str) {
@@ -901,6 +989,7 @@ function discardCorruptProgress() {
   }
 
   state.progressMap = new Map();
+  state.corruptProgressRaw = null;
   state.storageLocked = false;
   state.storageLockMessageKey = "";
   state.storageQuarantineMessageKey = "";
@@ -910,6 +999,7 @@ function discardCorruptProgress() {
   setSyncStatus("saved", false);
   renderAll(false);
   renderStorageNotice();
+  notifySyncChange("civ7:local-progress-change");
 }
 
 function loadProgress() {
@@ -994,6 +1084,7 @@ function updateEntry(id, patch) {
   next.set(id, { ...cur, ...patch, updated_at: new Date().toISOString() });
   if (!saveProgress(next)) return false;
   state.progressMap = next;
+  notifySyncChange("civ7:local-progress-change");
   return true;
 }
 
@@ -1087,6 +1178,7 @@ function restoreProgressBackup() {
   }
 
   state.progressMap = restored;
+  state.corruptProgressRaw = null;
   state.storageLocked = false;
   state.storageLockMessageKey = "";
   state.storageQuarantineMessageKey = "";
@@ -1096,6 +1188,7 @@ function restoreProgressBackup() {
   updateRestoreBackupButton();
   renderAll(false);
   renderStorageNotice();
+  notifySyncChange("civ7:local-progress-change");
 }
 
 function validateImportedProgress(parsed) {
@@ -1174,6 +1267,7 @@ async function importProgressFile(file) {
   }
 
   state.progressMap = result.progress;
+  state.corruptProgressRaw = null;
   state.storageLocked = false;
   state.storageLockMessageKey = "";
   state.storageQuarantineMessageKey = "";
@@ -1183,6 +1277,7 @@ async function importProgressFile(file) {
   setSyncStatus("saved", false);
   renderAll(false);
   renderStorageNotice();
+  notifySyncChange("civ7:local-progress-change");
 }
 
 /* --- CATALOG --- */
@@ -1678,9 +1773,10 @@ function loadSavedPlanConfig() {
   }
 }
 
-function savePlanConfig(cfg) {
+function savePlanConfig(cfg, source = applyingCloudState ? "cloud" : "local") {
   try {
     localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(cfg));
+    notifySyncChange("civ7:local-plan-change", source);
   } catch {
     setSyncStatus("saveError", true);
     showStorageNotice("storageWriteError");
@@ -2381,6 +2477,158 @@ function bindEvents() {
   });
 }
 
+function isValidSyncPlanner(value) {
+  if (value === null) return true;
+  if (!isRecord(value)) return false;
+  const keys = ["leader", "era", "civAnt", "civExp", "civMod", "onlyMeta", "includeMilestones"];
+  if (Object.keys(value).length !== keys.length || keys.some(key => !Object.prototype.hasOwnProperty.call(value, key))) {
+    return false;
+  }
+  if (["leader", "civAnt", "civExp", "civMod"].some(key =>
+    typeof value[key] !== "string" || value[key].length > 100
+  )) return false;
+  return ["", "ANTIGÜEDAD", "EXPLORACIÓN", "MODERNA"].includes(value.era) &&
+    typeof value.onlyMeta === "boolean" &&
+    typeof value.includeMilestones === "boolean";
+}
+
+function getSyncLocalSnapshot() {
+  flushPendingNotes();
+  return {
+    progress: getProgressSnapshot(),
+    planner: loadSavedPlanConfig()
+  };
+}
+
+function applyCloudSnapshot(snapshot) {
+  if (state.storageLocked || state.corruptProgressRaw !== null) {
+    return { ok: false, error: "storage-locked" };
+  }
+  if (!isRecord(snapshot) || !isValidProgressObject(snapshot.progress) || !isValidSyncPlanner(snapshot.planner)) {
+    return { ok: false, error: "invalid-snapshot" };
+  }
+
+  const cleanProgress = {};
+  for (const [id, entry] of Object.entries(snapshot.progress)) {
+    if (!state.catalogIds.has(id) || !isValidProgressEntry(entry)) {
+      return { ok: false, error: "invalid-progress" };
+    }
+    Object.defineProperty(cleanProgress, id, {
+      value: sanitizeProgressEntry(entry),
+      enumerable: true,
+      configurable: true,
+      writable: true
+    });
+  }
+
+  let previousProgress;
+  let previousPlanner;
+  try {
+    previousProgress = localStorage.getItem(STORAGE_KEY);
+    previousPlanner = localStorage.getItem(PLAN_STORAGE_KEY);
+    createProgressBackup(getProgressSnapshot());
+  } catch {
+    return { ok: false, error: "backup-failed" };
+  }
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanProgress));
+    if (snapshot.planner === null) {
+      localStorage.removeItem(PLAN_STORAGE_KEY);
+    } else {
+      localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(snapshot.planner));
+    }
+  } catch {
+    try {
+      if (previousProgress === null) localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, previousProgress);
+      if (previousPlanner === null) localStorage.removeItem(PLAN_STORAGE_KEY);
+      else localStorage.setItem(PLAN_STORAGE_KEY, previousPlanner);
+    } catch {
+      state.storageLocked = true;
+      state.storageLockMessageKey = "storageWriteError";
+    }
+    showStorageNotice("storageWriteError");
+    return { ok: false, error: "write-failed" };
+  }
+
+  state.progressMap = new Map(
+    Object.entries(cleanProgress).map(([id, entry]) => [id, entry])
+  );
+  state.corruptProgressRaw = null;
+  state.storageLocked = false;
+  state.storageLockMessageKey = "";
+  state.storageQuarantineMessageKey = "";
+  state.storageNoticeKey = "";
+  state.storageNoticeArgs = [];
+  state.storageNoticeDismissed = false;
+  updateRestoreBackupButton();
+  applyingCloudState = true;
+  try {
+    renderAll(false);
+    if (els.planModal?.open) {
+      populateRunSelectors();
+      renderRunGroups();
+    }
+  } finally {
+    applyingCloudState = false;
+  }
+  renderStorageNotice();
+  notifySyncChange("civ7:local-progress-change", "cloud");
+  notifySyncChange("civ7:local-plan-change", "cloud");
+  return { ok: true };
+}
+
+function clearLocalProgressForSharedDevice() {
+  const keys = [STORAGE_KEY, BACKUP_STORAGE_KEY, QUARANTINE_STORAGE_KEY, PLAN_STORAGE_KEY];
+  const previous = new Map();
+  try {
+    keys.forEach(key => previous.set(key, localStorage.getItem(key)));
+    keys.forEach(key => localStorage.removeItem(key));
+  } catch {
+    try {
+      for (const [key, value] of previous) {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      }
+    } catch {
+      state.storageLocked = true;
+      state.storageLockMessageKey = "storageWriteError";
+    }
+    showStorageNotice("storageWriteError");
+    return { ok: false };
+  }
+  state.progressMap = new Map();
+  state.corruptProgressRaw = null;
+  state.quarantinedProgressRaw = null;
+  state.quarantineStored = false;
+  state.corruptRawExported = false;
+  state.storageLocked = false;
+  state.storageLockMessageKey = "";
+  state.storageQuarantineMessageKey = "";
+  state.storageNoticeKey = "";
+  state.storageNoticeArgs = [];
+  state.storageNoticeDismissed = false;
+  if (state.catalogIds.size) renderAll(false);
+  renderStorageNotice();
+  notifySyncChange("civ7:local-progress-change");
+  notifySyncChange("civ7:local-plan-change");
+  return { ok: true };
+}
+
+window.Civ7TrackerSyncBridge = Object.freeze({
+  waitForCatalog: () => catalogReady,
+  getCatalogIds: () => [...state.catalogIds],
+  getLocalSnapshot: getSyncLocalSnapshot,
+  getStorageSafety: () => ({
+    locked: state.storageLocked || state.corruptProgressRaw !== null,
+    quarantined: state.corruptProgressRaw !== null || state.quarantinedProgressRaw !== null
+  }),
+  applyCloudSnapshot,
+  clearLocalProgress: clearLocalProgressForSharedDevice
+});
+notifySyncChange("civ7:sync-bridge-ready", "app");
+
 /* --- INIT --- */
 async function init() {
   if (els.paginationBar) els.paginationBar.hidden = true;
@@ -2395,6 +2643,7 @@ async function init() {
     state.initError = "";
     setSyncStatus("ready", false);
     renderAll(true);
+    settleCatalogReady(true);
   } catch (err) {
     console.error("Error en init():", err);
     state.initError = err?.message || String(err);
@@ -2404,6 +2653,7 @@ async function init() {
     }
     if (els.paginationBar) els.paginationBar.hidden = true;
     showStorageNotice("catalogLoadError");
+    settleCatalogReady(false);
   }
 }
 

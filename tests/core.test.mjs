@@ -4,6 +4,12 @@ import path from "node:path";
 import test, { after } from "node:test";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import {
+  getSyncAccountGuard,
+  mergeCloudAndLocalState,
+  sanitizeCloudPayload,
+  syncStatesEqual
+} from "../sync-core.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ERA_VALUES = new Set(["ANTIGÜEDAD", "EXPLORACIÓN", "MODERNA", "TODAS"]);
@@ -57,6 +63,7 @@ globalThis.__civ7Test = {
   saveProgress,
   importProgressFile,
   restoreProgressBackup,
+  normalizeAssetPath,
   isEraOrLater,
   buildRunGroups
 };`,
@@ -242,6 +249,125 @@ test("Run Planner era logic preserves inclusive ALL behavior and filters Ada by 
   assert.ok(plannerCounts[0] >= plannerCounts[1]);
   assert.ok(plannerCounts[1] >= plannerCounts[2]);
   summary.adaRunPlannerCounts = plannerCounts;
+});
+
+test("cloud payload sanitizer rejects unsafe shapes and filters invalid progress records", () => {
+  const updatedAt = "2026-12-22T12:00:00.000Z";
+  const cleanEntry = {
+    estado: true,
+    fecha_completado: "2026-12-22",
+    es_meta: false,
+    notas: "local note",
+    updated_at: updatedAt
+  };
+  const result = sanitizeCloudPayload({
+    version: 1,
+    updatedAt,
+    progress: {
+      "KNOWN-001": cleanEntry,
+      "UNKNOWN-001": cleanEntry,
+      "KNOWN-002": { estado: "true" }
+    },
+    planner: null
+  }, new Set(["KNOWN-001", "KNOWN-002"]));
+
+  assert.equal(result.valid, true);
+  assert.deepEqual(Object.keys(result.value.progress), ["KNOWN-001"]);
+  assert.equal(result.unknown, 1);
+  assert.equal(result.invalid, 1);
+  assert.equal(result.value.planner, null);
+
+  const planner = {
+    leader: "Ada Lovelace",
+    era: "ANTIGÜEDAD",
+    civAnt: "Egypt",
+    civExp: "",
+    civMod: "",
+    onlyMeta: false,
+    includeMilestones: true
+  };
+  const validPlanner = sanitizeCloudPayload({
+    version: 1,
+    updatedAt,
+    progress: {},
+    planner
+  }, new Set());
+  assert.equal(validPlanner.valid, true);
+  assert.deepEqual(validPlanner.value.planner, planner);
+
+  assert.equal(sanitizeCloudPayload({
+    version: 1,
+    updatedAt,
+    progress: {},
+    planner: null,
+    email: "private@example.test"
+  }, new Set()).error, "fields");
+  assert.equal(sanitizeCloudPayload({
+    version: 2,
+    updatedAt,
+    progress: {},
+    planner: null
+  }, new Set()).error, "version");
+  assert.equal(sanitizeCloudPayload({
+    version: 1,
+    updatedAt,
+    progress: {},
+    planner: { leader: "Ada Lovelace" }
+  }, new Set()).error, "planner");
+});
+
+test("cloud/local merge is deterministic and guards account changes", () => {
+  const ids = new Set(["KNOWN-001", "KNOWN-002"]);
+  const local = {
+    progress: {
+      "KNOWN-001": {
+        estado: true,
+        fecha_completado: "",
+        es_meta: false,
+        notas: "local newer",
+        updated_at: "2026-12-22T12:00:00.000Z"
+      }
+    },
+    planner: null
+  };
+  const cloud = {
+    progress: {
+      "KNOWN-001": {
+        estado: false,
+        fecha_completado: "",
+        es_meta: false,
+        notas: "cloud older",
+        updated_at: "2026-12-21T12:00:00.000Z"
+      },
+      "KNOWN-002": {
+        estado: true,
+        fecha_completado: "",
+        es_meta: false,
+        notas: "",
+        updated_at: "2026-12-22T12:00:00.000Z"
+      }
+    },
+    planner: null
+  };
+
+  const merged = mergeCloudAndLocalState(local, cloud, ids);
+  assert.equal(merged.progress["KNOWN-001"].notas, "local newer");
+  assert.equal(merged.progress["KNOWN-002"].estado, true);
+  assert.deepEqual(Object.keys(mergeCloudAndLocalState(local, cloud, ids, "local").progress), ["KNOWN-001"]);
+  assert.deepEqual(Object.keys(mergeCloudAndLocalState(local, cloud, ids, "cloud").progress).sort(), ["KNOWN-001", "KNOWN-002"]);
+  assert.equal(syncStatesEqual(merged, mergeCloudAndLocalState(cloud, local, ids), ids), true);
+
+  assert.deepEqual(getSyncAccountGuard("uid-a", "uid-a"), { allowed: true, reason: "same-account" });
+  assert.deepEqual(getSyncAccountGuard("uid-b", "uid-a"), { allowed: false, reason: "account-changed" });
+  assert.deepEqual(getSyncAccountGuard("uid-a", ""), { allowed: false, reason: "first-account" });
+});
+
+test("local icon normalizer rejects remote and traversal URLs", () => {
+  const { api } = createAppHarness();
+  assert.equal(api.normalizeAssetPath("./assets/icons/antiquity.png"), "./assets/icons/antiquity.png");
+  assert.equal(api.normalizeAssetPath("https://example.test/icon.png"), "");
+  assert.equal(api.normalizeAssetPath("javascript:alert(1)"), "");
+  assert.equal(api.normalizeAssetPath("../assets/icons/antiquity.png"), "");
 });
 
 after(() => {

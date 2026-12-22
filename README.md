@@ -11,7 +11,7 @@
 
 ![Civ VII Tracker - run-planner](docs/run-planner.png)
 
-Aplicación web estática (sin backend ni dependencias externas) para llevar el seguimiento de desafíos, hitos, maravillas, líderes y civilizaciones de **Civilization VII**.
+Aplicación web estática para llevar el seguimiento de desafíos, hitos, maravillas, líderes y civilizaciones de **Civilization VII**. Funciona primero en modo local; la sincronización opcional carga Firebase desde el CDN oficial únicamente cuando se inicia sesión.
 
 Todo el progreso se guarda automáticamente en el navegador (`localStorage`). La importación valida los datos, ignora IDs que no existan en el catálogo y guarda una copia recuperable del progreso anterior antes de reemplazarlo.
 
@@ -31,6 +31,18 @@ Todo el progreso se guarda automáticamente en el navegador (`localStorage`). La
   - Iconos, descripciones, checks sincronizados con el progreso global y botón **Copiar** en formato checklist Markdown.
 - **Exportar / Importar JSON con respaldo recuperable:** antes de reemplazar el progreso, la app guarda una copia en `localStorage` que puede recuperarse con **Restaurar copia** (pide confirmación). Se aceptan copias antiguas sin campo de versión; los IDs desconocidos o registros inválidos se omiten y se resumen en pantalla.
 - **Protección de datos locales:** si el progreso guardado está corrupto, la app conserva el valor original, intenta guardar una copia en cuarentena y bloquea escrituras automáticas hasta que el usuario lo exporte o decida iniciar sin progreso. Los errores de almacenamiento se muestran también en móvil.
+- **Sincronización opcional:** inicio de sesión con Google y sincronización de progreso/planner mediante Cloud Firestore. Antes de unir cuentas o estados distintos, la app exige elegir entre combinar, usar la nube o subir el estado local. No se envían correo, nombre ni foto.
+
+## Sincronización opcional con Firebase
+
+La aplicación sigue funcionando sin una cuenta ni conexión. Para habilitar la sincronización en Firebase:
+
+1. En Firebase Authentication, activa el proveedor **Google** y autoriza el dominio de GitHub Pages (y el dominio local usado para pruebas).
+2. Crea una base de datos de **Cloud Firestore** y publica las reglas de [`firestore.rules`](./firestore.rules).
+3. Sirve la aplicación por HTTPS o desde un servidor local. Los módulos de Firebase 13.5.1 se cargan desde `www.gstatic.com` solo al iniciar sesión.
+4. Inicia sesión y resuelve explícitamente cualquier diferencia entre el progreso local y el de la cuenta.
+
+Firestore guarda únicamente `version`, `updatedAt`, `progress` y `planner` en `users/{uid}`. El correo, nombre, foto y otros datos del perfil no se guardan en la base de datos. El inicio de sesión está limitado por las reglas al propio UID; no se permiten consultas de lista.
 
 ## Estructura del proyecto
 
@@ -43,6 +55,9 @@ Todo el progreso se guarda automáticamente en el navegador (`localStorage`). La
 - `scripts/check-icons.mjs` — Valida rutas de iconos de categorías, civilizaciones y desafíos con coincidencia case-sensitive.
 - `tests/core.test.mjs` — Pruebas nativas de esquema, persistencia y Run Planner (`node:test`, sin dependencias externas).
 - `app.js` — Lógica de estado, filtros, i18n y Plan de partida.
+- `sync.js` / `sync-core.mjs` — Sincronización Firebase opcional y saneamiento/fusión de datos.
+- `firebase-config.js` — Configuración pública de Firebase para la app.
+- `firestore.rules` — Reglas de acceso al documento de progreso por UID.
 - `index.html` — Estructura semántica y modal del Plan de partida.
 - `styles.css` — Diseño responsive y tema oscuro.
 
@@ -58,6 +73,8 @@ npx serve .
 
 ```powershell
 node --check app.js
+node --check sync.js
+node --check firebase-config.js
 node ./scripts/check-icons.mjs
 node --test tests/core.test.mjs
 ```

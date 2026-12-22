@@ -122,6 +122,26 @@ html, body {
   min-height: 44px;
 }
 
+.cloud-sync-alert {
+  position: fixed;
+  z-index: 90;
+  left: max(0.75rem, env(safe-area-inset-left));
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(227, 190, 104, 0.55);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.cloud-sync-alert.is-error {
+  border-color: rgba(248, 113, 113, 0.7);
+}
+
 .brand-wrap {
   display: flex;
   align-items: center;
@@ -219,6 +239,55 @@ html, body {
   display: contents;
 }
 
+.sync-account-menu {
+  position: relative;
+}
+
+.sync-account-toggle {
+  list-style: none;
+}
+
+.sync-account-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.sync-account-toggle::marker {
+  content: "";
+}
+
+.sync-account-panel {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  display: none;
+  width: min(320px, calc(100vw - 1rem));
+  padding: 0.75rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.sync-account-menu[open] .sync-account-panel {
+  display: flex;
+}
+
+.cloud-sync-status {
+  margin: 0;
+  min-height: 2rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.sync-account-panel .btn,
+.sync-account-menu > .sync-account-toggle {
+  min-height: 44px;
+}
+
 @media (min-width: 1025px) {
   .header-actions-panel .lang-switch {
     order: 0;
@@ -231,6 +300,9 @@ html, body {
   }
   .header-actions-panel > label {
     order: 3;
+  }
+  .sync-account-menu {
+    order: 4;
   }
 }
 
@@ -972,6 +1044,45 @@ select {
   backdrop-filter: blur(4px);
 }
 
+.sync-dialog {
+  width: min(480px, calc(100vw - 2rem));
+  max-height: min(82dvh, 640px);
+  padding: 1.25rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.sync-dialog::backdrop {
+  background: rgba(5, 8, 14, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.sync-dialog h2 {
+  margin: 0 0 0.55rem;
+  color: var(--gold);
+  font-size: 1.08rem;
+}
+
+.sync-dialog p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.sync-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.sync-dialog-actions .btn {
+  min-height: 44px;
+}
+
 .plan-modal-head {
   display: flex;
   align-items: center;
@@ -1201,6 +1312,25 @@ select {
   .header-actions-panel .lang-btn {
     min-height: 44px;
   }
+  .sync-account-menu {
+    width: 100%;
+  }
+  .sync-account-toggle {
+    width: 100%;
+    min-height: 44px;
+  }
+  .sync-account-panel {
+    position: static;
+    width: 100%;
+    padding: 0.65rem 0 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .cloud-sync-status {
+    padding: 0.2rem 0;
+  }
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1336,6 +1466,12 @@ select {
   .plan-field select,
   .checkbox-inline {
     min-height: 44px;
+  }
+  .sync-dialog-actions {
+    flex-direction: column;
+  }
+  .sync-dialog-actions .btn {
+    width: 100%;
   }
   .pagination-bar .btn {
     min-height: 44px;

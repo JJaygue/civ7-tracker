@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary" />
   <title>Civ VII · Desafíos</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=20261222a" />
+  <link rel="stylesheet" href="./styles.css?v=20261222b" />
 </head>
 <body>
   <header class="topbar">
@@ -74,6 +74,19 @@
             <span data-i18n="importBtn">Importar JSON</span>
             <input id="input-import" type="file" accept="application/json,.json" hidden />
           </label>
+          <details class="sync-account-menu" id="sync-account-menu">
+            <summary class="btn btn-secondary sync-account-toggle" id="sync-account-toggle" aria-controls="sync-account-panel" aria-expanded="false" data-i18n-aria="syncMenuAria" aria-label="Cuenta y sincronización">
+              <span aria-hidden="true">☁</span>
+              <span data-i18n="syncMenuLabel">Cuenta</span>
+            </summary>
+            <div class="sync-account-panel" id="sync-account-panel">
+              <p id="cloud-sync-status" class="cloud-sync-status" role="status" aria-live="polite" aria-atomic="true">Solo en este dispositivo</p>
+              <button type="button" class="btn btn-primary" id="btn-cloud-sign-in" data-i18n="syncSignIn">Iniciar sesión con Google</button>
+              <button type="button" class="btn btn-secondary" id="btn-cloud-sync-now" data-i18n="syncNow" hidden>Sincronizar ahora</button>
+              <button type="button" class="btn btn-secondary" id="btn-cloud-sign-out" data-i18n="syncSignOut" hidden>Cerrar sesión</button>
+              <button type="button" class="btn btn-secondary" id="btn-cloud-delete" data-i18n="syncDeleteCloud" hidden>Borrar mis datos de la nube</button>
+            </div>
+          </details>
         </div>
       </div>
     </div>
@@ -88,6 +101,7 @@
       <button type="button" class="btn btn-secondary" id="btn-dismiss-storage-notice" data-i18n-aria="dismissNotice" aria-label="Cerrar aviso" title="Cerrar aviso">✕</button>
     </div>
   </div>
+  <div id="cloud-sync-alert" class="cloud-sync-alert" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
   <button type="button" class="sidebar-backdrop" id="sidebar-backdrop" data-i18n-aria="closeSidebar" aria-label="Cerrar navegación" tabindex="-1" hidden></button>
 
@@ -293,6 +307,37 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=20261222a" defer></script>
+  <dialog id="sync-conflict-dialog" class="sync-dialog" aria-labelledby="sync-conflict-title" aria-describedby="sync-conflict-body">
+    <h2 id="sync-conflict-title" data-i18n="syncConflictTitle">Elegir qué progreso usar</h2>
+    <p id="sync-conflict-body" data-i18n="syncConflictBody">No se combinará ni sobrescribirá ningún progreso hasta que elijas una opción.</p>
+    <div class="sync-dialog-actions">
+      <button type="button" class="btn btn-primary" id="btn-sync-merge" data-i18n="syncMerge">Combinar</button>
+      <button type="button" class="btn btn-secondary" id="btn-sync-use-cloud" data-i18n="syncUseCloud">Usar nube</button>
+      <button type="button" class="btn btn-secondary" id="btn-sync-upload-local" data-i18n="syncUploadLocal">Subir local</button>
+      <button type="button" class="btn btn-secondary" id="btn-sync-conflict-cancel" data-i18n="syncCancel">Ahora no</button>
+    </div>
+  </dialog>
+
+  <dialog id="sync-signout-dialog" class="sync-dialog" aria-labelledby="sync-signout-title" aria-describedby="sync-signout-body">
+    <h2 id="sync-signout-title" data-i18n="syncSignOutTitle">Cerrar sesión</h2>
+    <p id="sync-signout-body" data-i18n="syncSignOutBody">¿Qué quieres hacer con el progreso guardado en este dispositivo?</p>
+    <div class="sync-dialog-actions">
+      <button type="button" class="btn btn-primary" id="btn-signout-keep-local" data-i18n="syncKeepLocal">Mantener en este dispositivo</button>
+      <button type="button" class="btn btn-secondary" id="btn-signout-clear-local" data-i18n="syncClearLocal">Borrar datos locales de este dispositivo</button>
+      <button type="button" class="btn btn-secondary" id="btn-signout-cancel" data-i18n="syncCancel">Ahora no</button>
+    </div>
+  </dialog>
+
+  <dialog id="sync-delete-dialog" class="sync-dialog" aria-labelledby="sync-delete-title" aria-describedby="sync-delete-body">
+    <h2 id="sync-delete-title" data-i18n="syncDeleteTitle">Borrar datos de la nube</h2>
+    <p id="sync-delete-body" data-i18n="syncDeleteBody">Se eliminará de Firestore el progreso de esta cuenta. El progreso local no se borrará.</p>
+    <div class="sync-dialog-actions">
+      <button type="button" class="btn btn-primary" id="btn-confirm-cloud-delete" data-i18n="syncConfirmDelete">Borrar datos de la nube</button>
+      <button type="button" class="btn btn-secondary" id="btn-cancel-cloud-delete" data-i18n="syncCancel">Ahora no</button>
+    </div>
+  </dialog>
+
+  <script src="./app.js?v=20261222b" defer></script>
+  <script type="module" src="./sync.js?v=20261222b"></script>
 </body>
 </html>
