@@ -18850,7 +18850,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Como José Rizal, completa una misión en la Antigüedad para completar una magna obra.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library",
     "TITULO": "Gran obra"
@@ -18861,7 +18861,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Como José Rizal, completa una misión en la Antigüedad para deponer a un líder despótico.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "Disyuntiva política"
@@ -18872,7 +18872,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Como José Rizal, completa una misión en la Era de los Descubrimientos que satisfaga la curiosidad de los eruditos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "El bibliófilo"
@@ -18883,7 +18883,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Como José Rizal, completa una misión en la Era de los Descubrimientos que siga una estrella hasta nuevas tierras.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "Una estrella estática"
@@ -18894,7 +18894,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Como José Rizal, completa una misión en la Edad Moderna para contemplar el mar.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "La visión del poeta"
@@ -18905,7 +18905,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Como José Rizal, completa una misión en la Edad Moderna para dar respuesta a la diversidad.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "El corazón de su pueblo"
@@ -19557,7 +19557,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Como Lafayette, completa una misión en la Antigüedad para estar en primera línea.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library",
     "TITULO": "Un mañana nuevo"
@@ -19568,7 +19568,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Como Lafayette, completa una misión en la Antigüedad para reunir un círculo interno.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "La naturaleza del gobierno"
@@ -19579,7 +19579,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Como Lafayette, completa una misión en la Era de los Descubrimientos para escuchar lo que tienen que decir los artesanos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "La vida como arte"
@@ -19590,7 +19590,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Como Lafayette, completa una misión en la Era de los Descubrimientos que provoque un intercambio de conocimientos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "Divinidad y razón"
@@ -19601,7 +19601,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Como Lafayette, completa una misión en la Edad Moderna que ilustre la resistencia del hombre.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "Héroe del viejo mundo"
@@ -19612,7 +19612,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Como Lafayette, completa una misión en la Edad Moderna para trabajar por la liberación.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "Héroe del nuevo mundo"
@@ -20264,7 +20264,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Como Lakshmibai, completa una misión en la Antigüedad para impresionar a un asesino.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library",
     "TITULO": "Una visión exigente"
@@ -20275,7 +20275,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Como Lakshmibai, completa una misión en la Antigüedad para que los soldados monten bestias.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "Responder a la llamada"
@@ -20286,7 +20286,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Como Lakshmibai, completa una misión en la Era de los Descubrimientos para propagar un nuevo credo.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "Derecho divino"
@@ -20297,7 +20297,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Como Lakshmibai, completa una misión en la Era de los Descubrimientos para consolidar una defensa imponente.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "Visitantes indeseados"
@@ -20308,7 +20308,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Como Lakshmibai, completa una misión en la Edad Moderna para demostrar tu legitimidad a través de la historia.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "Ahora y siempre"
@@ -20319,7 +20319,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Como Lakshmibai, completa una misión en la Edad Moderna para acabar de una vez por todas con nuestros enemigos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "Una línea en la arena"
@@ -20971,7 +20971,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - CONSEJERO",
+    "REQUISITO": "Como Maquiavelo, completa una misión en la Antigüedad que decida la suerte de un consejero.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Advisor",
     "TITULO": "El diplomático"
@@ -20982,7 +20982,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - LECTURA",
+    "REQUISITO": "Como Maquiavelo, completa una misión en la Antigüedad para elegir un tema de lectura.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Reading",
     "TITULO": "El erudito"
@@ -20993,7 +20993,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - JUVENTUD",
+    "REQUISITO": "Como Maquiavelo, completa una misión en la Era de los Descubrimientos para seguir la sabiduría de un erudito.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Youth",
     "TITULO": "Apertura de fronteras"
@@ -21004,7 +21004,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - INTERES",
+    "REQUISITO": "Como Maquiavelo, completa una misión en la Era de los Descubrimientos para inflamar las ambiciones de la juventud.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Interest",
     "TITULO": "El ardor de la juventud"
@@ -21015,7 +21015,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - ERUDITO",
+    "REQUISITO": "Como Maquiavelo, completa una misión en la Edad Moderna que fomente el propio interés.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Scholar",
     "TITULO": "Realpolitik"
@@ -21026,7 +21026,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - PRAGMATISMO",
+    "REQUISITO": "Como Maquiavelo, completa una misión en la Edad Moderna para abrazar el pragmatismo.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Pragmatism",
     "TITULO": "Pragmatismo inclemente"
@@ -21678,7 +21678,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - SUPERSTICION",
+    "REQUISITO": "Como Napoleón (Emperador), completa una misión en la Antigüedad para abandonar la superstición.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Superstition",
     "TITULO": "Independencia"
@@ -21689,7 +21689,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Como Napoleón (Emperador), completa una misión en la Antigüedad que haga arder el mundo.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "Independientes"
@@ -21700,7 +21700,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Como Napoleón (Emperador), completa una misión en la Era de los Descubrimientos para escuchar los cantos de los sacerdotes.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "Una misa para las masas"
@@ -21711,7 +21711,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Como Napoleón (Emperador), completa una misión en la Era de los Descubrimientos para usar los cañones como argumento de negociación.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "El pequeño cabo"
@@ -21722,7 +21722,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Como Napoleón (Emperador), completa una misión en la Edad Moderna para construir un símbolo de autoridad.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "El 18 de Brumario"
@@ -21733,7 +21733,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Como Napoleón (Emperador), completa una misión en la Edad Moderna para hacer que el mundo te escuche.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "El 11 de Frimario"
@@ -27334,7 +27334,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Como Yi Sun-sin, completa una misión en la Antigüedad para dar con un capitán ejemplar.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library",
     "TITULO": "El valor de un almirante"
@@ -27345,7 +27345,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Como Yi Sun-sin, completa una misión en la Antigüedad para cartografiar un litoral traicionero.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "La cola del tigre"
@@ -27356,7 +27356,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Como Yi Sun-sin, completa una misión en la Era de los Descubrimientos para dar caza a tu presa.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "A cada braza, un premio"
@@ -27367,7 +27367,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Como Yi Sun-sin, completa una misión en la Era de los Descubrimientos para aprehender nuevas perspectivas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "La curiosidad no conoce límites"
@@ -27378,7 +27378,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Como Yi Sun-sin, completa una misión en la Edad Moderna para demostrar tu dominio del firmamento.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "Del mar al cielo"
@@ -27389,7 +27389,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Como Yi Sun-sin, completa una misión en la Edad Moderna para expandir los confines del saber.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "Una frontera insondable"
@@ -28041,7 +28041,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Como Toyotomi Hideyoshi, completa una misión en la Antigüedad para construir algo maravilloso.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library",
     "TITULO": "La conquista de la cultura"
@@ -28052,7 +28052,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Como Toyotomi Hideyoshi, completa una misión en la Antigüedad para demostrar la letalidad de tus soldados.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "Contra la marea"
@@ -28063,7 +28063,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Como Toyotomi Hideyoshi, completa una misión en la Era de los Descubrimientos para atacar una amenaza inminente.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "La guerra del drama, el drama de la guerra"
@@ -28074,7 +28074,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Como Toyotomi Hideyoshi, completa una misión en la Era de los Descubrimientos para obtener recursos de tierras lejanas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "La hoja envainada"
@@ -28085,7 +28085,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Como Toyotomi Hideyoshi, completa una misión en la Edad Moderna para llevar maravillas a un asentamiento conquistado distante.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "Kabuki político"
@@ -28096,7 +28096,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Como Toyotomi Hideyoshi, completa una misión en la Edad Moderna para preparar una cantidad apocalíptica de bombardero.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "El cielo oscurecido"
