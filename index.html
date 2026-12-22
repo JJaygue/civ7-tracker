@@ -33,38 +33,50 @@
       </div>
 
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Idioma / Language">
-          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" title="Español">
-            <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
-              <rect width="24" height="16" fill="#AA151B"/>
-              <rect y="4" width="24" height="8" fill="#F1BF00"/>
-            </svg>
-            <span>ES</span>
-          </button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">
-            <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
-              <rect width="24" height="16" fill="#012169"/>
-              <path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFF" stroke-width="3.2"/>
-              <path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.6"/>
-              <path d="M12,0 V16 M0,8 H24" stroke="#FFF" stroke-width="5.2"/>
-              <path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3"/>
-            </svg>
-            <span>EN</span>
-          </button>
+        <button type="button" class="btn btn-secondary header-drawer-toggle" id="btn-open-sidebar" aria-controls="sidebar-panel" aria-expanded="false" data-i18n-aria="openSidebar" data-i18n-title="openSidebar" aria-label="Abrir navegación" title="Abrir navegación">
+          <span aria-hidden="true">☰</span>
+          <span class="header-button-label" id="sidebar-button-label" data-i18n="sidebarButton">Explorar</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-game-plan" data-i18n-aria="planBtn" aria-label="Plan de partida"><span class="plan-btn-full" data-i18n="planBtn">Plan de partida</span><span class="plan-btn-short" data-i18n="planBtnShort">Plan</span></button>
+        <button type="button" class="btn btn-secondary actions-menu-toggle" id="btn-toggle-actions" aria-controls="header-actions-panel" aria-expanded="false" data-i18n-aria="openActions" data-i18n-title="openActions" aria-label="Abrir acciones" title="Abrir acciones">⋮</button>
+        <div class="header-actions-panel" id="header-actions-panel" data-i18n-aria="actionsMenu" aria-label="Acciones" hidden>
+          <div class="lang-switch" role="group" data-i18n-aria="languageLabel" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" title="Español">
+              <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" fill="#AA151B"/>
+                <rect y="4" width="24" height="8" fill="#F1BF00"/>
+              </svg>
+              <span>ES</span>
+            </button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">
+              <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" fill="#012169"/>
+                <path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFF" stroke-width="3.2"/>
+                <path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.6"/>
+                <path d="M12,0 V16 M0,8 H24" stroke="#FFF" stroke-width="5.2"/>
+                <path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3"/>
+              </svg>
+              <span>EN</span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-export" data-i18n="exportBtn">Exportar JSON</button>
+          <label class="btn btn-primary" for="input-import">
+            <span data-i18n="importBtn">Importar JSON</span>
+            <input id="input-import" type="file" accept="application/json,.json" hidden />
+          </label>
         </div>
-
-        <button type="button" class="btn btn-secondary" id="btn-game-plan" data-i18n="planBtn">Plan de partida</button>
-        <button type="button" class="btn btn-secondary" id="btn-export" data-i18n="exportBtn">Exportar JSON</button>
-        <label class="btn btn-primary" for="input-import">
-          <span data-i18n="importBtn">Importar JSON</span>
-          <input id="input-import" type="file" accept="application/json,.json" hidden />
-        </label>
       </div>
     </div>
   </header>
 
+  <button type="button" class="sidebar-backdrop" id="sidebar-backdrop" data-i18n-aria="closeSidebar" aria-label="Cerrar navegación" tabindex="-1" hidden></button>
+
   <main class="layout">
-    <aside class="sidebar" data-i18n-aria="sidebarAria" aria-label="Resumen de progreso">
+    <aside class="sidebar" id="sidebar-panel" data-i18n-aria="sidebarAria" aria-label="Resumen de progreso">
+      <div class="sidebar-drawer-head">
+        <h2 data-i18n="sidebarTitle">Explorar desafíos</h2>
+        <button type="button" class="btn btn-secondary btn-icon" id="btn-close-sidebar" data-i18n-aria="closeLabel" data-i18n-title="closeLabel" aria-label="Cerrar" title="Cerrar">✕</button>
+      </div>
       <details class="sidebar-details panel" open>
         <summary class="panel-summary">
           <span data-i18n="eraTitle">Progreso por era</span>
@@ -105,10 +117,14 @@
                 <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
               </svg>
             </button>
+            <button type="button" class="btn btn-secondary filters-toggle" id="btn-toggle-filters" aria-controls="filter-controls" aria-expanded="false">
+              <span data-i18n="filtersBtn">Filtros</span>
+              <span class="filter-count" id="filter-count" aria-live="polite">0</span>
+            </button>
             <button type="button" class="btn btn-secondary" id="btn-reset-filters" data-i18n="resetBtn">Limpiar</button>
           </div>
 
-          <div class="search-row-controls">
+          <div class="search-row-controls" id="filter-controls" hidden>
             <div class="segmented-group" role="group" data-i18n-aria="eraLabel" aria-label="Era">
               <button type="button" class="seg-btn era-btn" data-era="ANTIGÜEDAD" aria-pressed="false" title="Antigüedad" aria-label="Antigüedad">
                 <img class="seg-icon" src="./assets/icons/antiquity.png" alt="" loading="lazy" onerror="this.style.display='none'" />

@@ -43,9 +43,20 @@ const I18N = {
     modeBadge: "LOCAL",
     globalProgress: "Progreso global",
     sidebarAria: "Resumen de progreso",
+    sidebarTitle: "Explorar desafíos",
+    sidebarButton: "Explorar",
+    openSidebar: "Abrir navegación",
+    closeSidebar: "Cerrar navegación",
+    openActions: "Abrir acciones",
+    closeActions: "Cerrar acciones",
+    actionsMenu: "Acciones",
+    languageLabel: "Idioma / Language",
+    filtersBtn: "Filtros",
+    filterCountLabel: count => `${count} filtros activos`,
     catalogAria: "Catálogo de desafíos",
     toolbarAria: "Buscador y filtros rápidos",
     planBtn: "Plan de partida",
+    planBtnShort: "Plan",
     exportBtn: "Exportar JSON",
     importBtn: "Importar JSON",
     exportFilePrefix: "civ7-progreso",
@@ -94,6 +105,8 @@ const I18N = {
     untitled: "Sin título",
     uncategorized: "Sin categoría",
     notesPlaceholder: "Notas o estrategia...",
+    notesAdd: "+ Nota",
+    notesEdit: "Editar nota",
     toggleLabel: id => `Marcar o desmarcar ${id}`,
     completedOn: date => `Completado el ${date}`,
     metaOn: "★ META",
@@ -139,9 +152,20 @@ const I18N = {
     modeBadge: "LOCAL",
     globalProgress: "Global progress",
     sidebarAria: "Progress summary",
+    sidebarTitle: "Explore challenges",
+    sidebarButton: "Browse",
+    openSidebar: "Open navigation",
+    closeSidebar: "Close navigation",
+    openActions: "Open actions",
+    closeActions: "Close actions",
+    actionsMenu: "Actions",
+    languageLabel: "Language",
+    filtersBtn: "Filters",
+    filterCountLabel: count => `${count} active filters`,
     catalogAria: "Challenges catalog",
     toolbarAria: "Search and quick filters",
     planBtn: "Run Planner",
+    planBtnShort: "Plan",
     exportBtn: "Export JSON",
     importBtn: "Import JSON",
     exportFilePrefix: "civ7-progress",
@@ -190,6 +214,8 @@ const I18N = {
     untitled: "Untitled",
     uncategorized: "Uncategorized",
     notesPlaceholder: "Notes or strategy...",
+    notesAdd: "+ Note",
+    notesEdit: "Edit note",
     toggleLabel: id => `Toggle ${id}`,
     completedOn: date => `Completed on ${date}`,
     metaOn: "★ TARGET",
@@ -278,6 +304,7 @@ const els = {
   foundationList: document.getElementById("foundation-progress-list"),
   leaderList: document.getElementById("leader-progress-list"),
   filtersForm: document.getElementById("filters-form"),
+  searchRowMain: document.querySelector(".search-row-main"),
   search: document.getElementById("search-input"),
   sortSelect: document.getElementById("sort-select"),
   btnFilterMeta: document.getElementById("btn-filter-meta"),
@@ -290,6 +317,16 @@ const els = {
   btnShowAll: document.getElementById("btn-show-all"),
   btnExport: document.getElementById("btn-export"),
   inputImport: document.getElementById("input-import"),
+  actionsToggle: document.getElementById("btn-toggle-actions"),
+  actionsPanel: document.getElementById("header-actions-panel"),
+  sidebarToggle: document.getElementById("btn-open-sidebar"),
+  sidebarClose: document.getElementById("btn-close-sidebar"),
+  sidebarBackdrop: document.getElementById("sidebar-backdrop"),
+  sidebar: document.getElementById("sidebar-panel"),
+  sidebarButtonLabel: document.getElementById("sidebar-button-label"),
+  filtersToggle: document.getElementById("btn-toggle-filters"),
+  filterCount: document.getElementById("filter-count"),
+  filterControls: document.getElementById("filter-controls"),
   btnGamePlan: document.getElementById("btn-game-plan"),
   planModal: document.getElementById("game-plan-modal"),
   btnClosePlan: document.getElementById("btn-close-plan"),
@@ -307,8 +344,101 @@ const els = {
   sidebarDetails: [...document.querySelectorAll(".sidebar-details")]
 };
 
+const desktopMedia = window.matchMedia("(min-width: 1025px)");
+let bodyOverflowBeforeDrawer = "";
+let rootOverflowBeforeDrawer = "";
+let drawerReturnFocus = null;
+
 function t() {
   return I18N[state.lang] || I18N.es;
+}
+
+function setSidebarOpen(open, restoreFocus = true) {
+  if (!els.sidebar || !els.sidebarToggle || (open && desktopMedia.matches)) return;
+  const isOpen = els.sidebar.classList.contains("is-open");
+  if (open === isOpen) return;
+
+  if (open) {
+    drawerReturnFocus = document.activeElement;
+    bodyOverflowBeforeDrawer = document.body.style.overflow;
+    rootOverflowBeforeDrawer = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    els.sidebar.classList.add("is-open");
+    els.sidebar.setAttribute("role", "dialog");
+    els.sidebar.setAttribute("aria-modal", "true");
+    if (els.sidebarBackdrop) els.sidebarBackdrop.hidden = false;
+    els.sidebarToggle.setAttribute("aria-expanded", "true");
+    els.sidebarClose?.focus();
+    return;
+  }
+
+  els.sidebar.classList.remove("is-open");
+  els.sidebar.removeAttribute("role");
+  els.sidebar.removeAttribute("aria-modal");
+  if (els.sidebarBackdrop) els.sidebarBackdrop.hidden = true;
+  els.sidebarToggle.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = bodyOverflowBeforeDrawer;
+  document.documentElement.style.overflow = rootOverflowBeforeDrawer;
+  if (restoreFocus) (drawerReturnFocus || els.sidebarToggle).focus();
+  drawerReturnFocus = null;
+}
+
+function setActionsOpen(open, restoreFocus = false) {
+  if (!els.actionsPanel || !els.actionsToggle) return;
+  if (desktopMedia.matches) {
+    els.actionsPanel.hidden = false;
+    els.actionsToggle.setAttribute("aria-expanded", "false");
+    els.actionsToggle.setAttribute("aria-label", t().openActions);
+    els.actionsToggle.title = t().openActions;
+    return;
+  }
+  els.actionsPanel.hidden = !open;
+  els.actionsToggle.setAttribute("aria-expanded", String(open));
+  els.actionsToggle.setAttribute("aria-label", open ? t().closeActions : t().openActions);
+  els.actionsToggle.title = open ? t().closeActions : t().openActions;
+  if (restoreFocus && !open) els.actionsToggle.focus();
+}
+
+function syncResponsiveControls() {
+  const isDesktop = desktopMedia.matches;
+  setSidebarOpen(false, false);
+  setActionsOpen(false);
+  if (els.actionsPanel) els.actionsPanel.hidden = !isDesktop;
+  if (els.filtersToggle) {
+    els.filtersToggle.hidden = isDesktop;
+    els.filtersToggle.setAttribute("aria-expanded", String(isDesktop));
+  }
+  if (els.filterControls) els.filterControls.hidden = !isDesktop;
+  const resetTarget = isDesktop ? els.searchRowMain : els.filterControls;
+  if (resetTarget && els.btnReset?.parentElement !== resetTarget) {
+    resetTarget.append(els.btnReset);
+  }
+  if (isDesktop && els.sidebar) {
+    els.sidebar.removeAttribute("role");
+    els.sidebar.removeAttribute("aria-modal");
+  }
+  if (els.sidebarToggle) {
+    els.sidebarToggle.setAttribute("aria-expanded", "false");
+    els.sidebarToggle.setAttribute("aria-label", t().openSidebar);
+    els.sidebarToggle.title = t().openSidebar;
+  }
+}
+
+function updateFilterCount() {
+  if (!els.filterCount) return;
+  const filters = state.filters;
+  const count = [
+    filters.search.trim(),
+    filters.categoria,
+    filters.era,
+    filters.origen,
+    filters.estado,
+    filters.soloMeta,
+    state.sortBy !== "id"
+  ].filter(Boolean).length;
+  els.filterCount.textContent = String(count);
+  els.filterCount.setAttribute("aria-label", t().filterCountLabel(count));
 }
 
 function normalizeText(str) {
@@ -660,6 +790,15 @@ function applyStaticTranslations() {
     btn.setAttribute("aria-pressed", String(active));
   });
 
+  if (els.sidebarToggle) {
+    els.sidebarToggle.setAttribute("aria-label", t().openSidebar);
+    els.sidebarToggle.title = t().openSidebar;
+  }
+  if (els.sidebarBackdrop) els.sidebarBackdrop.setAttribute("aria-label", t().closeSidebar);
+  if (els.actionsPanel) els.actionsPanel.setAttribute("aria-label", t().actionsMenu);
+  setActionsOpen(els.actionsToggle?.getAttribute("aria-expanded") === "true");
+  updateFilterCount();
+
   setSyncStatus(state.syncStatus.key, state.syncStatus.isError);
 
   if (state.initError && els.resultsCount) {
@@ -802,6 +941,7 @@ function renderActiveFilterChips() {
   els.activeFilters.innerHTML = chips
     .map(c => `<button type="button" class="filter-chip" data-clear="${escapeHtml(c.key)}" aria-label="${escapeHtml(tr.removeFilterLabel(c.label))}">${escapeHtml(c.label)} <span aria-hidden="true">×</span></button>`)
     .join("");
+  updateFilterCount();
 }
 
 function renderCategoryList(targetEl, entries) {
@@ -834,6 +974,11 @@ function renderProgress() {
 
   if (els.globalText) els.globalText.textContent = tr.globalText(done, total, pct);
   if (els.globalBar) els.globalBar.style.width = `${pct}%`;
+  if (els.sidebarButtonLabel) {
+    els.sidebarButtonLabel.textContent = state.filters.categoria
+      ? getCategoryDisplayName(state.filters.categoria)
+      : tr.sidebarButton;
+  }
 
   const activeEraNorm = state.filters.era ? normalizeEraKey(state.filters.era) : "";
   if (els.eraList) {
@@ -920,6 +1065,9 @@ function renderGrid() {
       const civIcon = showSub || catKey === "civilizacion" || catKey === "maravillas" ? resolveCivIcon(d) : "";
       const ownIcon = normalizeAssetPath(d.ICONO);
       const chosenIcon = ownIcon || civIcon || catIcon;
+      const notes = String(d.NOTAS || "");
+      const hasNotes = Boolean(notes.trim());
+      const notesId = `notes-${escapeHtml(d.ID)}`;
       const iconHtml = chosenIcon
         ? `<img class="card-icon" src="${escapeHtml(chosenIcon)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
         : "";
@@ -947,7 +1095,10 @@ function renderGrid() {
             ${d.ESTADO && d.FECHA_COMPLETADO ? `<span class="badge badge-date" title="${escapeHtml(tr.completedOn(d.FECHA_COMPLETADO))}">✓ ${escapeHtml(d.FECHA_COMPLETADO)}</span>` : ""}
             <button type="button" class="badge btn-meta ${d.ES_META ? "meta is-active" : ""}">${escapeHtml(d.ES_META ? tr.metaOn : tr.metaOff)}</button>
           </div>
-          <textarea class="card-notes" placeholder="${escapeHtml(tr.notesPlaceholder)}">${escapeHtml(d.NOTAS)}</textarea>
+          <div class="notes-editor ${hasNotes ? "" : "is-collapsed"}">
+            <button type="button" class="btn btn-secondary notes-toggle" aria-controls="${notesId}" aria-expanded="${hasNotes}">${escapeHtml(hasNotes ? tr.notesEdit : tr.notesAdd)}</button>
+            <textarea class="card-notes" id="${notesId}" placeholder="${escapeHtml(tr.notesPlaceholder)}">${escapeHtml(notes)}</textarea>
+          </div>
         </article>
       `;
     }).join("");
@@ -1274,7 +1425,9 @@ function renderRunGroups() {
 
           return `
             <li class="plan-item">
-              <input type="checkbox" data-plan-id="${escapeHtml(ch.ID)}" />
+              <label class="plan-item-check">
+                <input type="checkbox" data-plan-id="${escapeHtml(ch.ID)}" aria-label="${escapeHtml(t().toggleLabel(ch.ID))}" />
+              </label>
               ${iconHtml}
               <div class="plan-item-body">
                 <div class="plan-item-head">
@@ -1301,6 +1454,37 @@ function renderRunGroups() {
 /* --- EVENTS --- */
 function bindEvents() {
   els.filtersForm?.addEventListener("submit", e => e.preventDefault());
+
+  const onViewportChange = () => syncResponsiveControls();
+  if (desktopMedia.addEventListener) {
+    desktopMedia.addEventListener("change", onViewportChange);
+  } else {
+    desktopMedia.addListener(onViewportChange);
+  }
+
+  els.sidebarToggle?.addEventListener("click", () => {
+    setSidebarOpen(!els.sidebar?.classList.contains("is-open"));
+  });
+  els.sidebarClose?.addEventListener("click", () => setSidebarOpen(false));
+  els.sidebarBackdrop?.addEventListener("click", () => setSidebarOpen(false));
+  els.actionsToggle?.addEventListener("click", () => {
+    setActionsOpen(els.actionsPanel?.hidden);
+  });
+  els.filtersToggle?.addEventListener("click", () => {
+    const expanded = els.filtersToggle.getAttribute("aria-expanded") !== "true";
+    if (els.filterControls) els.filterControls.hidden = !expanded;
+    els.filtersToggle.setAttribute("aria-expanded", String(expanded));
+  });
+  document.addEventListener("pointerdown", e => {
+    if (
+      els.actionsPanel &&
+      !els.actionsPanel.hidden &&
+      !els.actionsPanel.contains(e.target) &&
+      !els.actionsToggle?.contains(e.target)
+    ) {
+      setActionsOpen(false);
+    }
+  });
 
   els.search?.addEventListener("input", () => {
     clearTimeout(searchTimer);
@@ -1363,6 +1547,7 @@ function bindEvents() {
       try { localStorage.setItem(LANG_STORAGE_KEY, state.lang); } catch {}
       applyStaticTranslations();
       renderAll(false);
+      setActionsOpen(false);
       if (els.planModal?.open) {
         populateRunSelectors();
         renderRunGroups();
@@ -1376,6 +1561,7 @@ function bindEvents() {
     const next = b.dataset.era;
     state.filters.era = normalizeEraKey(state.filters.era) === normalizeEraKey(next) ? "" : next;
     renderAll(true);
+    if (!desktopMedia.matches) setSidebarOpen(false);
   });
 
   const onCategoryClick = e => {
@@ -1383,6 +1569,7 @@ function bindEvents() {
     if (!b) return;
     state.filters.categoria = state.filters.categoria === b.dataset.categoria ? "" : b.dataset.categoria;
     renderAll(true);
+    if (!desktopMedia.matches) setSidebarOpen(false);
   };
   els.foundationList?.addEventListener("click", onCategoryClick);
   els.leaderList?.addEventListener("click", onCategoryClick);
@@ -1402,6 +1589,18 @@ function bindEvents() {
   });
 
   els.grid?.addEventListener("click", e => {
+    const notesButton = e.target.closest(".notes-toggle");
+    if (notesButton) {
+      const editor = notesButton.closest(".notes-editor");
+      const textarea = editor?.querySelector(".card-notes");
+      if (!editor || !textarea) return;
+      const expanded = editor.classList.toggle("is-collapsed") === false;
+      notesButton.setAttribute("aria-expanded", String(expanded));
+      notesButton.textContent = expanded ? t().notesEdit : t().notesAdd;
+      if (expanded) textarea.focus();
+      return;
+    }
+
     const btn = e.target.closest(".btn-meta");
     if (!btn) return;
     const id = btn.closest(".card")?.dataset.id;
@@ -1483,6 +1682,34 @@ function bindEvents() {
   /* --- KEYBOARD SHORTCUTS --- */
   document.addEventListener("keydown", e => {
     if (els.planModal?.open) return;
+
+    if (e.key === "Escape") {
+      if (els.sidebar?.classList.contains("is-open")) {
+        e.preventDefault();
+        setSidebarOpen(false);
+        return;
+      }
+      if (els.actionsPanel && !els.actionsPanel.hidden) {
+        e.preventDefault();
+        setActionsOpen(false, true);
+        return;
+      }
+    }
+
+    if (e.key === "Tab" && els.sidebar?.classList.contains("is-open")) {
+      const focusable = [...els.sidebar.querySelectorAll(
+        'button:not([disabled]), summary, input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )].filter(el => el.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
+    }
 
     const target = e.target;
     const isTyping = Boolean(
@@ -1580,12 +1807,11 @@ function bindEvents() {
 
 /* --- INIT --- */
 async function init() {
-  const isMobile = window.matchMedia("(max-width: 640px)").matches;
-  els.sidebarDetails.forEach(d => { d.open = !isMobile; });
   if (els.paginationBar) els.paginationBar.hidden = true;
 
   loadProgress();
   applyStaticTranslations();
+  syncResponsiveControls();
   bindEvents();
 
   try {
