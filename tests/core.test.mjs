@@ -127,6 +127,7 @@ test("data JSON schema, IDs, categories, and paired eras are consistent", () => 
   assert.ok(civMeta, "CIV-032 meta challenge must remain in the catalog");
   assert.equal(wonderMeta.ERA, "TODAS");
   assert.equal(civMeta.ERA, "TODAS");
+  assert.equal(ids.size, 2575);
 
   const getUniqueBySubcategory = (categoryId, excludedId) => {
     const records = challenges.filter(challenge =>
@@ -159,6 +160,65 @@ test("data JSON schema, IDs, categories, and paired eras are consistent", () => 
   };
 });
 
+test("Spanish content is not left in sustained uppercase", () => {
+  const fields = ["TITULO", "REQUISITO", "DESCRIPCION", "SUBCATEGORIA_ES"];
+  const allowedAcronyms = new Set(["DLC", "XP", "PX", "PIB", "GDP", "ID"]);
+  for (const challenge of challenges) {
+    for (const field of fields) {
+      const value = challenge[field];
+      if (typeof value !== "string" || !value.trim() || allowedAcronyms.has(value.trim())) continue;
+      const letters = [...value].filter(character => /\p{L}/u.test(character));
+      assert.ok(
+        !letters.length || !letters.every(character => character === character.toLocaleUpperCase("es")),
+        `${challenge.ID} ${field} is still uppercase: ${value}`
+      );
+    }
+  }
+});
+
+test("Civilization English fields do not fall back to Spanish", () => {
+  const spanishInEnglish = /\b(?:como|el|la|los|las|de|del|triunfo(?:s)?|mayor(?:es)?|menor(?:es)?|logra|completa|civilizaci[oó]n|desaf[ií]o(?:s)?|durante|mismo|apogeo|culturales|diplom[aá]tic[oa]s|econ[oó]mic[oa]s|cient[ií]fic[oa]s|militarista(?:s)?|expansionista(?:s)?)\b/i;
+  const civilizations = challenges.filter(challenge => challenge.ID.startsWith("CIV-"));
+  for (const challenge of civilizations) {
+    assert.ok(challenge.REQUISITO_EN.trim(), `${challenge.ID} is missing its English requirement`);
+    for (const field of ["TITULO_EN", "REQUISITO_EN", "DESCRIPCION_EN"]) {
+      assert.doesNotMatch(
+        challenge[field] || "",
+        spanishInEnglish,
+        `${challenge.ID} ${field} contains Spanish text`
+      );
+    }
+  }
+  assert.equal(
+    challenges.find(challenge => challenge.ID === "CIV-045").REQUISITO_EN,
+    "Goryeo - 4 Major Cultural or Diplomatic"
+  );
+  assert.equal(
+    challenges.find(challenge => challenge.ID === "CIV-046").REQUISITO_EN,
+    "Joseon - 4 Minor Cultural or Expansionist"
+  );
+});
+
+test("Civilization detail controls are consistent across languages", () => {
+  const { api } = createAppHarness();
+  api.state.catalog = challenges.filter(challenge => ["CIV-044", "CIV-045"].includes(challenge.ID));
+  api.state.filters.search = "";
+  api.els.grid = { innerHTML: "" };
+  api.els.resultsCount = null;
+  api.els.paginationBar = { hidden: false };
+  api.els.btnLoadMore = { textContent: "" };
+
+  api.state.lang = "es";
+  api.renderGrid();
+  assert.equal((api.els.grid.innerHTML.match(/class="details-toggle"/g) || []).length, 2);
+
+  api.state.lang = "en";
+  api.renderGrid();
+  assert.equal((api.els.grid.innerHTML.match(/class="details-toggle"/g) || []).length, 0);
+  assert.match(api.els.grid.innerHTML, /Republic of Pirates - 4 Major Economic or Militaristic/);
+  assert.match(api.els.grid.innerHTML, /Goryeo - 4 Major Cultural or Diplomatic/);
+});
+
 test("Tutorial cards show the localized requirement and search matches it", () => {
   const { api } = createAppHarness();
   const tutorial = challenges.find(challenge => challenge.ID === "TUT-001");
@@ -172,7 +232,7 @@ test("Tutorial cards show the localized requirement and search matches it", () =
 
   api.renderGrid();
   assert.match(api.els.grid.innerHTML, /<h2 class="card-title card-title-official">Hic Sunt Dracones<\/h2>/);
-  assert.match(api.els.grid.innerHTML, /<p class="card-requirement">EXPLORA 100 CASILLAS<\/p>/);
+  assert.match(api.els.grid.innerHTML, /<p class="card-requirement">Explora 100 casillas\.<\/p>/);
   assert.match(api.els.grid.innerHTML, /class="badge badge-xp">10 XP<\/span>/);
   assert.doesNotMatch(api.els.grid.innerHTML, /card-detail|details-toggle/);
 
@@ -218,6 +278,34 @@ test("Leader Triumph cards show the localized title and objective", () => {
   const searchResults = api.getFiltered();
   assert.equal(searchResults.length, 1);
   assert.equal(searchResults[0].ID, "LID-EDW-003");
+});
+
+test("Leader cards omit the redundant Spanish Triumph requirement", () => {
+  const { api } = createAppHarness();
+  const triumph = challenges.find(challenge => challenge.ID === "LID-ALE-017");
+  api.state.catalog = [triumph];
+  api.state.filters.search = "";
+  api.els.grid = { innerHTML: "" };
+  api.els.resultsCount = null;
+  api.els.paginationBar = { hidden: false };
+  api.els.btnLoadMore = { textContent: "" };
+
+  api.state.lang = "es";
+  api.renderGrid();
+  assert.match(api.els.grid.innerHTML, /<h2 class="card-title card-title-official">El mundo no es suficiente<\/h2>/);
+  assert.match(api.els.grid.innerHTML, /<p class="card-requirement">\(Primero en\) conquistar y mantener 6 asentamientos en tierras lejanas\.<\/p>/);
+  assert.doesNotMatch(api.els.grid.innerHTML, /Como Alejandro, logra el Triunfo|card-detail|details-toggle/);
+
+  api.state.lang = "en";
+  api.renderGrid();
+  assert.match(api.els.grid.innerHTML, /<h2 class="card-title card-title-official">Non Sufficit Orbis<\/h2>/);
+  assert.match(api.els.grid.innerHTML, /<p class="card-requirement">\(First to\) Conquer and hold 6 Settlements in Distant Lands\.<\/p>/);
+
+  api.state.catalog = [{ ...triumph, REQUISITO_EN: "Legacy Path" }];
+  api.state.lang = "es";
+  api.renderGrid();
+  assert.doesNotMatch(api.els.grid.innerHTML, /Como Alejandro, logra el Triunfo/);
+  assert.match(api.els.grid.innerHTML, /card-detail-text">\((?:Primero en)\) conquistar y mantener 6 asentamientos en tierras lejanas\./);
 });
 
 test("real app.js import, backup, restore, and quarantine protect progress", async () => {

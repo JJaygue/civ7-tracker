@@ -5,7 +5,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "EXPLORA 100 CASILLAS",
+    "REQUISITO": "Explora 100 casillas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Explore 100 tiles.",
     "TITULO_EN": "Hic Sunt Dracones",
@@ -18,7 +18,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "FUNDA TU PRIMER PUEBLO",
+    "REQUISITO": "Funda tu primer pueblo.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Settle your first Town.",
     "TITULO_EN": "This Land is My Land",
@@ -31,7 +31,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONVIERTE UN PUEBLO EN CIUDAD",
+    "REQUISITO": "Mejora un pueblo para convertirlo en ciudad.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Upgrade a Town into a City.",
     "TITULO_EN": "Urban Upgrade",
@@ -44,7 +44,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "SUPERA EN 1 EL LÍMITE DE ASENTAMIENTOS",
+    "REQUISITO": "Supera en uno tu límite máximo de asentamientos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exceed your maximum Settlement Cap by one.",
     "TITULO_EN": "Outpacing Capacity",
@@ -57,7 +57,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "INICIA AL MENOS 1 ACCION DIPLOMATICA CON CADA RIVAL",
+    "REQUISITO": "Inicia al menos una acción diplomática con cada civilización de la partida.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Initiate at least one Diplomatic Action with every civilization in the match.",
     "TITULO_EN": "Envoys En Voyage",
@@ -70,7 +70,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "ASIGNA UN ESPECIALISTA A UN DISTRITO",
+    "REQUISITO": "Asigna un especialista a un distrito.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Assign a Specialist to a District.",
     "TITULO_EN": "Highly Specialized",
@@ -83,7 +83,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "INVESTIGA UN DOMINIO EN PRINCIPIO O TECNOLOGIA",
+    "REQUISITO": "Investiga una maestría en Principios o Tecnología.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Research a Mastery in Civics or Technology.",
     "TITULO_EN": "Master of the Arts",
@@ -96,7 +96,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CARGA UN COMANDANTE CON 4 UNIDADES",
+    "REQUISITO": "Pon cuatro unidades bajo el mando de un comandante.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Put four Units under a Commander's control.",
     "TITULO_EN": "Full House",
@@ -109,7 +109,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "GANA 100PX PARA UN COMANDANTE DE EJÉRCITO",
+    "REQUISITO": "Gana 100 PX con un comandante.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Earn 100 XP with a Commander.",
     "TITULO_EN": "Battle-Hardened",
@@ -122,7 +122,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "TEN EN SUZERANIA A UNA POTENCIA INDEPENDIENTE",
+    "REQUISITO": "Conviértete en suzerano de una potencia independiente.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Become suzerain of an Independent Power.",
     "TITULO_EN": "Benevolent",
@@ -135,7 +135,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DISPERSA A UNA POTENCIA INDEPENDIENTE",
+    "REQUISITO": "Dispersa una potencia independiente.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Disperse an Independent Power.",
     "TITULO_EN": "Barbaric",
@@ -148,7 +148,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "REFUERZA A UN COMANDANTE",
+    "REQUISITO": "Refuerza a un comandante.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Reinforce a Commander.",
     "TITULO_EN": "Feed the Machine",
@@ -161,7 +161,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONSTRUYE UN BARRIO EXCLUSIVO",
+    "REQUISITO": "Construye un barrio exclusivo.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Build a Unique Quarter.",
     "TITULO_EN": "Quaint Quarter",
@@ -174,7 +174,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "TEN UNA POBLACION TOTAL DE 50 EN LA ANTIGUEDAD",
+    "REQUISITO": "Ten una población total de 50 en la Era de la Antigüedad.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Have a total Population of 50 in the Antiquity Age.",
     "TITULO_EN": "Booming",
@@ -187,7 +187,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DECLARA UNA GUERRA",
+    "REQUISITO": "Declara una guerra.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Declare a War.",
     "TITULO_EN": "Policy With Other Means",
@@ -200,7 +200,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "LOGRA UN TRIUNFO MENOR EN CADA ERA",
+    "REQUISITO": "Logra un triunfo menor en cada Era.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Earn a Minor Triumph in every Age"
   },
@@ -210,7 +210,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "LOGRA UN TRIUNFO MAYOR EN CADA ERA",
+    "REQUISITO": "Logra un triunfo mayor en cada Era.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Earn a Major Triumph in every Age"
   },
@@ -220,7 +220,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "TEN 3 TRADICIONES ASIGNADAS AL GOBIERNO",
+    "REQUISITO": "Asigna 3 tradiciones a tu gobierno.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Slot 3 Traditions into your Government"
   },
@@ -230,7 +230,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "EFECTUA UNA TRANSICION DE ERA ESCOGIENDO AL MENOS 1 DEDICACION CONSEGUIDA EN LA ERA ANTERIOR",
+    "REQUISITO": "Completa una transición de Era y elige al menos una dedicación conseguida en la Era anterior.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete an Age Transition choosing at least 1 Legacy earned in the previous Age"
   },
@@ -240,7 +240,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA TODOS LOS DEMAS DESAFIOS DEL TUTORIAL",
+    "REQUISITO": "Completa todos los demás desafíos del tutorial.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete all the other tutorial challenges.",
     "TITULO_EN": "The True Civilization Starts Here",
@@ -718,7 +718,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA TODOS LOS DESAFÍOS DE MARAVILLAS DEL JUEGO BASE",
+    "REQUISITO": "Completa todos los desafíos de maravillas del juego base.",
     "REQUISITO_EN": "Complete every base game Wonder-build challenge.",
     "TITULO_EN": "Wondrous",
     "XP": 100
@@ -912,7 +912,9 @@
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
     "REQUISITO": "Como Goryeo, completa Buseoksa.",
-    "TITULO": "Buseoksa"
+    "TITULO": "Buseoksa",
+    "TITULO_EN": "Buseoksa",
+    "REQUISITO_EN": "Goryeo - Buseoksa"
   },
   {
     "ID": "MAR-046",
@@ -923,7 +925,9 @@
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
     "REQUISITO": "Como Choson, completa Hwaseong.",
-    "TITULO": "Hwaseong"
+    "TITULO": "Hwaseong",
+    "TITULO_EN": "Hwaseong",
+    "REQUISITO_EN": "Joseon - Hwaseong"
   },
   {
     "ID": "CIV-001",
@@ -1303,7 +1307,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "LOGRA TODOS LOS DESAFIOS DE CIVILIZACION DEL JUEGO BASE",
+    "REQUISITO": "Completa todos los desafíos de Civilización del juego base.",
     "REQUISITO_EN": "Complete all base game Civilization challenges",
     "TITULO_EN": "Victorious"
   },
@@ -1460,7 +1464,8 @@
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
     "REQUISITO": "Como Goryeo, logra 4 Triunfos mayores culturales o diplomáticos durante un mismo apogeo.",
-    "TITULO": "4 Triunfos mayores de Goryeo"
+    "TITULO": "4 Triunfos mayores de Goryeo",
+    "REQUISITO_EN": "Goryeo - 4 Major Cultural or Diplomatic"
   },
   {
     "ID": "CIV-046",
@@ -1471,7 +1476,8 @@
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
     "REQUISITO": "Como Choson, logra 4 Triunfos menores culturales o expansionistas durante un mismo apogeo.",
-    "TITULO": "4 Triunfos menores de Choson"
+    "TITULO": "4 Triunfos menores de Choson",
+    "REQUISITO_EN": "Joseon - 4 Minor Cultural or Expansionist"
   },
   {
     "ID": "HIT-001",
@@ -1479,7 +1485,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 ERAS",
+    "REQUISITO": "5 eras",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Ages"
   },
@@ -1489,7 +1495,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 ERAS",
+    "REQUISITO": "10 eras",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Ages"
   },
@@ -1499,7 +1505,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 ERAS",
+    "REQUISITO": "15 eras",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Ages"
   },
@@ -1509,7 +1515,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "100 TURNOS",
+    "REQUISITO": "100 turnos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "100 Turns"
   },
@@ -1519,7 +1525,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "300 TURNOS",
+    "REQUISITO": "300 turnos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "300 Turns"
   },
@@ -1529,7 +1535,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "500 TURNOS",
+    "REQUISITO": "500 turnos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "500 Turns"
   },
@@ -1539,7 +1545,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "700 TURNOS",
+    "REQUISITO": "700 turnos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "700 Turns"
   },
@@ -1549,7 +1555,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "900 TURNOS",
+    "REQUISITO": "900 turnos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "900 Turns"
   },
@@ -1559,7 +1565,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "1100 TURNOS",
+    "REQUISITO": "1100 turnos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "1100 Turns"
   },
@@ -1569,7 +1575,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "1300 TURNOS",
+    "REQUISITO": "1300 turnos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "1300 Turns"
   },
@@ -1579,7 +1585,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "1500 TURNOS",
+    "REQUISITO": "1500 turnos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "1500 Turns"
   },
@@ -1589,7 +1595,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "1700 TURNOS",
+    "REQUISITO": "1700 turnos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "1700 Turns"
   },
@@ -1599,7 +1605,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "1900 TURNOS",
+    "REQUISITO": "1900 turnos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "1900 Turns"
   },
@@ -1609,7 +1615,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 TRIUNFO MAYOR DIPLOMATICO",
+    "REQUISITO": "5 triunfos mayores diplomáticos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Major Diplomatic Triumphs"
   },
@@ -1619,7 +1625,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 TRIUNFO MAYOR DIPLOMATICO",
+    "REQUISITO": "10 triunfos mayores diplomáticos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Major Diplomatic Triumphs"
   },
@@ -1629,7 +1635,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 TRIUNFO MAYOR DIPLOMATICO",
+    "REQUISITO": "15 triunfos mayores diplomáticos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Major Diplomatic Triumphs"
   },
@@ -1639,7 +1645,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 TRIUNFO MAYOR DIPLOMATICO",
+    "REQUISITO": "20 triunfos mayores diplomáticos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Major Diplomatic Triumphs"
   },
@@ -1649,7 +1655,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 TRIUNFO MAYOR DIPLOMATICO",
+    "REQUISITO": "25 triunfos mayores diplomáticos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Major Diplomatic Triumphs"
   },
@@ -1659,7 +1665,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "30 TRIUNFO MAYOR DIPLOMATICO",
+    "REQUISITO": "30 triunfos mayores diplomáticos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "30 Major Diplomatic Triumphs"
   },
@@ -1669,7 +1675,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 TRIUNFO MAYOR EXPANSIONISTA",
+    "REQUISITO": "5 triunfos mayores expansionistas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Major Expansionist Triumphs"
   },
@@ -1679,7 +1685,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 TRIUNFO MAYOR EXPANSIONISTA",
+    "REQUISITO": "10 triunfos mayores expansionistas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Major Expansionist Triumphs"
   },
@@ -1689,7 +1695,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 TRIUNFO MAYOR EXPANSIONISTA",
+    "REQUISITO": "15 triunfos mayores expansionistas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Major Expansionist Triumphs"
   },
@@ -1699,7 +1705,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 TRIUNFO MAYOR EXPANSIONISTA",
+    "REQUISITO": "20 triunfos mayores expansionistas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Major Expansionist Triumphs"
   },
@@ -1709,7 +1715,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 TRIUNFO MAYOR EXPANSIONISTA",
+    "REQUISITO": "25 triunfos mayores expansionistas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Major Expansionist Triumphs"
   },
@@ -1719,7 +1725,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "30 TRIUNFO MAYOR EXPANSIONISTA",
+    "REQUISITO": "30 triunfos mayores expansionistas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "30 Major Expansionist Triumphs"
   },
@@ -1729,7 +1735,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 TRIUNFO MAYOR MILITAR",
+    "REQUISITO": "5 triunfos mayores militaristas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Major Militaristic Triumphs"
   },
@@ -1739,7 +1745,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 TRIUNFO MAYOR MILITAR",
+    "REQUISITO": "10 triunfos mayores militaristas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Major Militaristic Triumphs"
   },
@@ -1749,7 +1755,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 TRIUNFO MAYOR MILITAR",
+    "REQUISITO": "15 triunfos mayores militaristas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Major Militaristic Triumphs"
   },
@@ -1759,7 +1765,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 TRIUNFO MAYOR MILITAR",
+    "REQUISITO": "20 triunfos mayores militaristas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Major Militaristic Triumphs"
   },
@@ -1769,7 +1775,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 TRIUNFO MAYOR MILITAR",
+    "REQUISITO": "25 triunfos mayores militaristas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Major Militaristic Triumphs"
   },
@@ -1779,7 +1785,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "30 TRIUNFO MAYOR MILITAR",
+    "REQUISITO": "30 triunfos mayores militaristas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "30 Major Militaristic Triumphs"
   },
@@ -1789,7 +1795,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 TRIUNFO MAYOR CULTURAL",
+    "REQUISITO": "5 triunfos mayores culturales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Major Cultural Triumphs"
   },
@@ -1799,7 +1805,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 TRIUNFO MAYOR CULTURAL",
+    "REQUISITO": "10 triunfos mayores culturales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Major Cultural Triumphs"
   },
@@ -1809,7 +1815,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 TRIUNFO MAYOR CULTURAL",
+    "REQUISITO": "15 triunfos mayores culturales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Major Cultural Triumphs"
   },
@@ -1819,7 +1825,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 TRIUNFO MAYOR CULTURAL",
+    "REQUISITO": "20 triunfos mayores culturales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Major Cultural Triumphs"
   },
@@ -1829,7 +1835,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 TRIUNFO MAYOR CULTURAL",
+    "REQUISITO": "25 triunfos mayores culturales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Major Cultural Triumphs"
   },
@@ -1839,7 +1845,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "30 TRIUNFO MAYOR CULTURAL",
+    "REQUISITO": "30 triunfos mayores culturales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "30 Major Cultural Triumphs"
   },
@@ -1849,7 +1855,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 TRIUNFO MAYOR CIENTIFICO",
+    "REQUISITO": "5 triunfos mayores científicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Major Scientific Triumphs"
   },
@@ -1859,7 +1865,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 TRIUNFO MAYOR CIENTIFICO",
+    "REQUISITO": "10 triunfos mayores científicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Major Scientific Triumphs"
   },
@@ -1869,7 +1875,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 TRIUNFO MAYOR CIENTIFICO",
+    "REQUISITO": "15 triunfos mayores científicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Major Scientific Triumphs"
   },
@@ -1879,7 +1885,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 TRIUNFO MAYOR CIENTIFICO",
+    "REQUISITO": "20 triunfos mayores científicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Major Scientific Triumphs"
   },
@@ -1889,7 +1895,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 TRIUNFO MAYOR CIENTIFICO",
+    "REQUISITO": "25 triunfos mayores científicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Major Scientific Triumphs"
   },
@@ -1899,7 +1905,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "30 TRIUNFO MAYOR CIENTIFICO",
+    "REQUISITO": "30 triunfos mayores científicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "30 Major Scientific Triumphs"
   },
@@ -1909,7 +1915,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 TRIUNFO MAYOR ECONOMICO",
+    "REQUISITO": "5 triunfos mayores económicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Major Economic Triumphs"
   },
@@ -1919,7 +1925,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 TRIUNFO MAYOR ECONOMICO",
+    "REQUISITO": "10 triunfos mayores económicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Major Economic Triumphs"
   },
@@ -1929,7 +1935,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 TRIUNFO MAYOR ECONOMICO",
+    "REQUISITO": "15 triunfos mayores económicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Major Economic Triumphs"
   },
@@ -1939,7 +1945,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 TRIUNFO MAYOR ECONOMICO",
+    "REQUISITO": "20 triunfos mayores económicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Major Economic Triumphs"
   },
@@ -1949,7 +1955,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 TRIUNFO MAYOR ECONOMICO",
+    "REQUISITO": "25 triunfos mayores económicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Major Economic Triumphs"
   },
@@ -1959,7 +1965,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "30 TRIUNFO MAYOR ECONOMICO",
+    "REQUISITO": "30 triunfos mayores económicos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "30 Major Economic Triumphs"
   },
@@ -1969,7 +1975,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRE 5 MARAVILLAS NATURALES",
+    "REQUISITO": "Descubre 5 maravillas naturales.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Discover 5 Natural Wonders"
   },
@@ -1979,7 +1985,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRE 10 MARAVILLAS NATURALES",
+    "REQUISITO": "Descubre 10 maravillas naturales.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Discover 10 Natural Wonders"
   },
@@ -1989,7 +1995,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRE 15 MARAVILLAS NATURALES",
+    "REQUISITO": "Descubre 15 maravillas naturales.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Discover 15 Natural Wonders"
   },
@@ -1999,7 +2005,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRE 20 MARAVILLAS NATURALES",
+    "REQUISITO": "Descubre 20 maravillas naturales.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Discover 20 Natural Wonders"
   },
@@ -2009,7 +2015,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRE 25 MARAVILLAS NATURALES",
+    "REQUISITO": "Descubre 25 maravillas naturales.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Discover 25 Natural Wonders"
   },
@@ -2019,7 +2025,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRE 30 MARAVILLAS NATURALES",
+    "REQUISITO": "Descubre 30 maravillas naturales.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Discover 30 Natural Wonders"
   },
@@ -2029,7 +2035,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRE 35 MARAVILLAS NATURALES",
+    "REQUISITO": "Descubre 35 maravillas naturales.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Discover 35 Natural Wonders"
   },
@@ -2039,7 +2045,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRE 40 MARAVILLAS NATURALES",
+    "REQUISITO": "Descubre 40 maravillas naturales.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Discover 40 Natural Wonders"
   },
@@ -2049,7 +2055,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRE 45 MARAVILLAS NATURALES",
+    "REQUISITO": "Descubre 45 maravillas naturales.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Discover 45 Natural Wonders"
   },
@@ -2059,7 +2065,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRE 50 MARAVILLAS NATURALES",
+    "REQUISITO": "Descubre 50 maravillas naturales.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Discover 50 Natural Wonders"
   },
@@ -2069,7 +2075,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA 10 DESCUBRIMIENTOS",
+    "REQUISITO": "Completa 10 descubrimientos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete 10 Discoveries"
   },
@@ -2079,7 +2085,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA 20 DESCUBRIMIENTOS",
+    "REQUISITO": "Completa 20 descubrimientos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete 20 Discoveries"
   },
@@ -2089,7 +2095,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA 30 DESCUBRIMIENTOS",
+    "REQUISITO": "Completa 30 descubrimientos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete 30 Discoveries"
   },
@@ -2099,7 +2105,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA 40 DESCUBRIMIENTOS",
+    "REQUISITO": "Completa 40 descubrimientos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete 40 Discoveries"
   },
@@ -2109,7 +2115,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA 50 DESCUBRIMIENTOS",
+    "REQUISITO": "Completa 50 descubrimientos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete 50 Discoveries"
   },
@@ -2119,7 +2125,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA 60 DESCUBRIMIENTOS",
+    "REQUISITO": "Completa 60 descubrimientos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete 60 Discoveries"
   },
@@ -2129,7 +2135,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA 80 DESCUBRIMIENTOS",
+    "REQUISITO": "Completa 80 descubrimientos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete 80 Discoveries"
   },
@@ -2139,7 +2145,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA 90 DESCUBRIMIENTOS",
+    "REQUISITO": "Completa 90 descubrimientos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete 90 Discoveries"
   },
@@ -2149,7 +2155,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA 100 DESCUBRIMIENTOS",
+    "REQUISITO": "Completa 100 descubrimientos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete 100 Discoveries"
   },
@@ -2159,7 +2165,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONSTRUYE 10 MARAVILLAS",
+    "REQUISITO": "Construye 10 maravillas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Construct 10 Wonders"
   },
@@ -2169,7 +2175,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONSTRUYE 20 MARAVILLAS",
+    "REQUISITO": "Construye 20 maravillas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Construct 20 Wonders"
   },
@@ -2179,7 +2185,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONSTRUYE 30 MARAVILLAS",
+    "REQUISITO": "Construye 30 maravillas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Construct 30 Wonders"
   },
@@ -2189,7 +2195,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONSTRUYE 40 MARAVILLAS",
+    "REQUISITO": "Construye 40 maravillas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Construct 40 Wonders"
   },
@@ -2199,7 +2205,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONSTRUYE 50 MARAVILLAS",
+    "REQUISITO": "Construye 50 maravillas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Construct 50 Wonders"
   },
@@ -2209,7 +2215,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONSTRUYE 60 MARAVILLAS",
+    "REQUISITO": "Construye 60 maravillas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Construct 60 Wonders"
   },
@@ -2219,7 +2225,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONSTRUYE 70 MARAVILLAS",
+    "REQUISITO": "Construye 70 maravillas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Construct 70 Wonders"
   },
@@ -2229,7 +2235,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONSTRUYE 80 MARAVILLAS",
+    "REQUISITO": "Construye 80 maravillas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Construct 80 Wonders"
   },
@@ -2239,7 +2245,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONSTRUYE 90 MARAVILLAS",
+    "REQUISITO": "Construye 90 maravillas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Construct 90 Wonders"
   },
@@ -2249,7 +2255,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CONSTRUYE 100 MARAVILLAS",
+    "REQUISITO": "Construye 100 maravillas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Construct 100 Wonders"
   },
@@ -2259,7 +2265,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 LIDERES 1 TRIUNFO MAYOR",
+    "REQUISITO": "5 líderes con 1 triunfo mayor",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Leaders with 1 Major Triumph"
   },
@@ -2269,7 +2275,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 LIDERES 1 TRIUNFO MAYOR",
+    "REQUISITO": "10 líderes con 1 triunfo mayor",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Leaders with 1 Major Triumph"
   },
@@ -2279,7 +2285,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 LIDERES 1 TRIUNFO MAYOR",
+    "REQUISITO": "15 líderes con 1 triunfo mayor",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Leaders with 1 Major Triumph"
   },
@@ -2289,7 +2295,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 CIVS 1 TRIUNFO MAYOR",
+    "REQUISITO": "5 civilizaciones con 1 triunfo mayor",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Civilizations with 1 Major Triumph"
   },
@@ -2299,7 +2305,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 CIVS 1 TRIUNFO MAYOR",
+    "REQUISITO": "10 civilizaciones con 1 triunfo mayor",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Civilizations with 1 Major Triumph"
   },
@@ -2309,7 +2315,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 CIVS 1 TRIUNFO MAYOR",
+    "REQUISITO": "15 civilizaciones con 1 triunfo mayor",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Civilizations with 1 Major Triumph"
   },
@@ -2319,7 +2325,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 CIVS 1 TRIUNFO MAYOR",
+    "REQUISITO": "20 civilizaciones con 1 triunfo mayor",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Civilizations with 1 Major Triumph"
   },
@@ -2329,7 +2335,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 CIVS 1 TRIUNFO MAYOR",
+    "REQUISITO": "25 civilizaciones con 1 triunfo mayor",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Civilizations with 1 Major Triumph"
   },
@@ -2339,7 +2345,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 PUNTOS DE ATRIBUTOS",
+    "REQUISITO": "5 puntos de atributos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Attribute Points"
   },
@@ -2349,7 +2355,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 PUNTOS DE ATRIBUTOS",
+    "REQUISITO": "10 puntos de atributos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Attribute Points"
   },
@@ -2359,7 +2365,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 PUNTOS DE ATRIBUTOS",
+    "REQUISITO": "15 puntos de atributos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Attribute Points"
   },
@@ -2369,7 +2375,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 PUNTOS DE ATRIBUTOS",
+    "REQUISITO": "20 puntos de atributos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Attribute Points"
   },
@@ -2379,7 +2385,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 PUNTOS DE ATRIBUTOS",
+    "REQUISITO": "25 puntos de atributos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Attribute Points"
   },
@@ -2389,7 +2395,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "30 PUNTOS DE ATRIBUTOS",
+    "REQUISITO": "30 puntos de atributos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "30 Attribute Points"
   },
@@ -2399,7 +2405,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "35 PUNTOS DE ATRIBUTOS",
+    "REQUISITO": "35 puntos de atributos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "35 Attribute Points"
   },
@@ -2409,7 +2415,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "40 PUNTOS DE ATRIBUTOS",
+    "REQUISITO": "40 puntos de atributos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "40 Attribute Points"
   },
@@ -2419,7 +2425,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "45 PUNTOS DE ATRIBUTOS",
+    "REQUISITO": "45 puntos de atributos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "45 Attribute Points"
   },
@@ -2429,7 +2435,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "50 PUNTOS DE ATRIBUTOS",
+    "REQUISITO": "50 puntos de atributos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "50 Attribute Points"
   },
@@ -2439,7 +2445,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 ASCENSOS DE COMANDANTES",
+    "REQUISITO": "10 ascensos de comandantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Commander Promotions"
   },
@@ -2449,7 +2455,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 ASCENSOS DE COMANDANTES",
+    "REQUISITO": "20 ascensos de comandantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Commander Promotions"
   },
@@ -2459,7 +2465,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "30 ASCENSOS DE COMANDANTES",
+    "REQUISITO": "30 ascensos de comandantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "30 Commander Promotions"
   },
@@ -2469,7 +2475,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "40 ASCENSOS DE COMANDANTES",
+    "REQUISITO": "40 ascensos de comandantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "40 Commander Promotions"
   },
@@ -2479,7 +2485,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "50 ASCENSOS DE COMANDANTES",
+    "REQUISITO": "50 ascensos de comandantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "50 Commander Promotions"
   },
@@ -2489,7 +2495,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "60 ASCENSOS DE COMANDANTES",
+    "REQUISITO": "60 ascensos de comandantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "60 Commander Promotions"
   },
@@ -2499,7 +2505,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "70 ASCENSOS DE COMANDANTES",
+    "REQUISITO": "70 ascensos de comandantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "70 Commander Promotions"
   },
@@ -2509,7 +2515,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "80 ASCENSOS DE COMANDANTES",
+    "REQUISITO": "80 ascensos de comandantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "80 Commander Promotions"
   },
@@ -2519,7 +2525,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "90 ASCENSOS DE COMANDANTES",
+    "REQUISITO": "90 ascensos de comandantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "90 Commander Promotions"
   },
@@ -2529,7 +2535,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "100 ASCENSOS DE COMANDANTES",
+    "REQUISITO": "100 ascensos de comandantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "100 Commander Promotions"
   },
@@ -2539,7 +2545,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 CELEBRACIONES",
+    "REQUISITO": "5 celebraciones",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Celebrations"
   },
@@ -2549,7 +2555,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 CELEBRACIONES",
+    "REQUISITO": "10 celebraciones",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Celebrations"
   },
@@ -2559,7 +2565,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 CELEBRACIONES",
+    "REQUISITO": "15 celebraciones",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Celebrations"
   },
@@ -2569,7 +2575,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 CELEBRACIONES",
+    "REQUISITO": "20 celebraciones",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Celebrations"
   },
@@ -2579,7 +2585,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 CELEBRACIONES",
+    "REQUISITO": "25 celebraciones",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Celebrations"
   },
@@ -2589,7 +2595,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "30 CELEBRACIONES",
+    "REQUISITO": "30 celebraciones",
     "DESCRIPCION": "",
     "REQUISITO_EN": "30 Celebrations"
   },
@@ -2599,7 +2605,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "35 CELEBRACIONES",
+    "REQUISITO": "35 celebraciones",
     "DESCRIPCION": "",
     "REQUISITO_EN": "35 Celebrations"
   },
@@ -2609,7 +2615,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "40 CELEBRACIONES",
+    "REQUISITO": "40 celebraciones",
     "DESCRIPCION": "",
     "REQUISITO_EN": "40 Celebrations"
   },
@@ -2619,7 +2625,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "45 CELEBRACIONES",
+    "REQUISITO": "45 celebraciones",
     "DESCRIPCION": "",
     "REQUISITO_EN": "45 Celebrations"
   },
@@ -2629,7 +2635,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "50 CELEBRACIONES",
+    "REQUISITO": "50 celebraciones",
     "DESCRIPCION": "",
     "REQUISITO_EN": "50 Celebrations"
   },
@@ -2639,7 +2645,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 RUTAS COMERCIALES",
+    "REQUISITO": "10 rutas comerciales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Trade Routes"
   },
@@ -2649,7 +2655,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 RUTAS COMERCIALES",
+    "REQUISITO": "20 rutas comerciales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Trade Routes"
   },
@@ -2659,7 +2665,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "30 RUTAS COMERCIALES",
+    "REQUISITO": "30 rutas comerciales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "30 Trade Routes"
   },
@@ -2669,7 +2675,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "40 RUTAS COMERCIALES",
+    "REQUISITO": "40 rutas comerciales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "40 Trade Routes"
   },
@@ -2679,7 +2685,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "50 RUTAS COMERCIALES",
+    "REQUISITO": "50 rutas comerciales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "50 Trade Routes"
   },
@@ -2689,7 +2695,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "60 RUTAS COMERCIALES",
+    "REQUISITO": "60 rutas comerciales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "60 Trade Routes"
   },
@@ -2699,7 +2705,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "70 RUTAS COMERCIALES",
+    "REQUISITO": "70 rutas comerciales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "70 Trade Routes"
   },
@@ -2709,7 +2715,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "80 RUTAS COMERCIALES",
+    "REQUISITO": "80 rutas comerciales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "80 Trade Routes"
   },
@@ -2719,7 +2725,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "90 RUTAS COMERCIALES",
+    "REQUISITO": "90 rutas comerciales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "90 Trade Routes"
   },
@@ -2729,7 +2735,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "100 RUTAS COMERCIALES",
+    "REQUISITO": "100 rutas comerciales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "100 Trade Routes"
   },
@@ -2739,7 +2745,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 ASENTAMIENTOS",
+    "REQUISITO": "10 asentamientos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Settlements"
   },
@@ -2749,7 +2755,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 ASENTAMIENTOS",
+    "REQUISITO": "20 asentamientos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Settlements"
   },
@@ -2759,7 +2765,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "30 ASENTAMIENTOS",
+    "REQUISITO": "30 asentamientos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "30 Settlements"
   },
@@ -2769,7 +2775,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 TECNOLOGIAS",
+    "REQUISITO": "25 tecnologías",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Technologies"
   },
@@ -2779,7 +2785,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "50 TECNOLOGIAS",
+    "REQUISITO": "50 tecnologías",
     "DESCRIPCION": "",
     "REQUISITO_EN": "50 Technologies"
   },
@@ -2789,7 +2795,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "75 TECNOLOGIAS",
+    "REQUISITO": "75 tecnologías",
     "DESCRIPCION": "",
     "REQUISITO_EN": "75 Technologies"
   },
@@ -2799,7 +2805,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "100 TECNOLOGIAS",
+    "REQUISITO": "100 tecnologías",
     "DESCRIPCION": "",
     "REQUISITO_EN": "100 Technologies"
   },
@@ -2809,7 +2815,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "125 TECNOLOGIAS",
+    "REQUISITO": "125 tecnologías",
     "DESCRIPCION": "",
     "REQUISITO_EN": "125 Technologies"
   },
@@ -2819,7 +2825,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "150 TECNOLOGIAS",
+    "REQUISITO": "150 tecnologías",
     "DESCRIPCION": "",
     "REQUISITO_EN": "150 Technologies"
   },
@@ -2829,7 +2835,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "175 TECNOLOGIAS",
+    "REQUISITO": "175 tecnologías",
     "DESCRIPCION": "",
     "REQUISITO_EN": "175 Technologies"
   },
@@ -2839,7 +2845,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "200 TECNOLOGIAS",
+    "REQUISITO": "200 tecnologías",
     "DESCRIPCION": "",
     "REQUISITO_EN": "200 Technologies"
   },
@@ -2849,7 +2855,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "225 TECNOLOGIAS",
+    "REQUISITO": "225 tecnologías",
     "DESCRIPCION": "",
     "REQUISITO_EN": "225 Technologies"
   },
@@ -2859,7 +2865,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "250 TECNOLOGIAS",
+    "REQUISITO": "250 tecnologías",
     "DESCRIPCION": "",
     "REQUISITO_EN": "250 Technologies"
   },
@@ -2869,7 +2875,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 PRINCIPIOS",
+    "REQUISITO": "25 principios",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Civics"
   },
@@ -2879,7 +2885,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "50 PRINCIPIOS",
+    "REQUISITO": "50 principios",
     "DESCRIPCION": "",
     "REQUISITO_EN": "50 Civics"
   },
@@ -2889,7 +2895,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "75 PRINCIPIOS",
+    "REQUISITO": "75 principios",
     "DESCRIPCION": "",
     "REQUISITO_EN": "75 Civics"
   },
@@ -2899,7 +2905,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "100 PRINCIPIOS",
+    "REQUISITO": "100 principios",
     "DESCRIPCION": "",
     "REQUISITO_EN": "100 Civics"
   },
@@ -2909,7 +2915,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "125 PRINCIPIOS",
+    "REQUISITO": "125 principios",
     "DESCRIPCION": "",
     "REQUISITO_EN": "125 Civics"
   },
@@ -2919,7 +2925,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "150 PRINCIPIOS",
+    "REQUISITO": "150 principios",
     "DESCRIPCION": "",
     "REQUISITO_EN": "150 Civics"
   },
@@ -2929,7 +2935,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "175 PRINCIPIOS",
+    "REQUISITO": "175 principios",
     "DESCRIPCION": "",
     "REQUISITO_EN": "175 Civics"
   },
@@ -2939,7 +2945,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "200 PRINCIPIOS",
+    "REQUISITO": "200 principios",
     "DESCRIPCION": "",
     "REQUISITO_EN": "200 Civics"
   },
@@ -2949,7 +2955,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "225 PRINCIPIOS",
+    "REQUISITO": "225 principios",
     "DESCRIPCION": "",
     "REQUISITO_EN": "225 Civics"
   },
@@ -2959,7 +2965,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "250 PRINCIPIOS",
+    "REQUISITO": "250 principios",
     "DESCRIPCION": "",
     "REQUISITO_EN": "250 Civics"
   },
@@ -2969,7 +2975,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "25 ACCIONES DIPLOMATICAS",
+    "REQUISITO": "25 acciones diplomáticas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "25 Diplomatic Actions"
   },
@@ -2979,7 +2985,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "50 ACCIONES DIPLOMATICAS",
+    "REQUISITO": "50 acciones diplomáticas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "50 Diplomatic Actions"
   },
@@ -2989,7 +2995,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "75 ACCIONES DIPLOMATICAS",
+    "REQUISITO": "75 acciones diplomáticas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "75 Diplomatic Actions"
   },
@@ -2999,7 +3005,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "100 ACCIONES DIPLOMATICAS",
+    "REQUISITO": "100 acciones diplomáticas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "100 Diplomatic Actions"
   },
@@ -3009,7 +3015,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "125 ACCIONES DIPLOMATICAS",
+    "REQUISITO": "125 acciones diplomáticas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "125 Diplomatic Actions"
   },
@@ -3019,7 +3025,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "150 ACCIONES DIPLOMATICAS",
+    "REQUISITO": "150 acciones diplomáticas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "150 Diplomatic Actions"
   },
@@ -3029,7 +3035,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "175 ACCIONES DIPLOMATICAS",
+    "REQUISITO": "175 acciones diplomáticas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "175 Diplomatic Actions"
   },
@@ -3039,7 +3045,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "200 ACCIONES DIPLOMATICAS",
+    "REQUISITO": "200 acciones diplomáticas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "200 Diplomatic Actions"
   },
@@ -3049,7 +3055,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "225 ACCIONES DIPLOMATICAS",
+    "REQUISITO": "225 acciones diplomáticas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "225 Diplomatic Actions"
   },
@@ -3059,7 +3065,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "250 ACCIONES DIPLOMATICAS",
+    "REQUISITO": "250 acciones diplomáticas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "250 Diplomatic Actions"
   },
@@ -3069,7 +3075,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "50 RECOMPENSAS NARRATIVAS",
+    "REQUISITO": "50 recompensas narrativas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "50 Narrative Rewards"
   },
@@ -3079,7 +3085,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "100 RECOMPENSAS NARRATIVAS",
+    "REQUISITO": "100 recompensas narrativas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "100 Narrative Rewards"
   },
@@ -3089,7 +3095,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "150 RECOMPENSAS NARRATIVAS",
+    "REQUISITO": "150 recompensas narrativas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "150 Narrative Rewards"
   },
@@ -3099,7 +3105,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 VICTORIAS",
+    "REQUISITO": "5 victorias",
     "DESCRIPCION": "",
     "REQUISITO_EN": "5 Victories"
   },
@@ -3109,7 +3115,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "10 VICTORIAS",
+    "REQUISITO": "10 victorias",
     "DESCRIPCION": "",
     "REQUISITO_EN": "10 Victories"
   },
@@ -3119,7 +3125,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "15 VICTORIAS",
+    "REQUISITO": "15 victorias",
     "DESCRIPCION": "",
     "REQUISITO_EN": "15 Victories"
   },
@@ -3129,7 +3135,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "20 VICTORIAS",
+    "REQUISITO": "20 victorias",
     "DESCRIPCION": "",
     "REQUISITO_EN": "20 Victories"
   },
@@ -3139,7 +3145,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMANDANTE CON INFANTE, DISTANCIA, CABALLERIA, ASEDIO Y CIVIL",
+    "REQUISITO": "Comandante con unidades de infantería, a distancia, caballería, asedio y civil",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Commander packed with Infantry, Ranged, Cavalry, Siege, and Civilian units",
     "XP": 25
@@ -3150,7 +3156,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMANDANTE BASTIONES",
+    "REQUISITO": "Comandante: completa el árbol Bastión.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Commander: Complete Bastion tree",
     "XP": 25
@@ -3161,7 +3167,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMANDANTE ASALTOS",
+    "REQUISITO": "Comandante: completa el árbol Asalto.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Commander: Complete Assault tree",
     "XP": 25
@@ -3172,7 +3178,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMANDANTE LOGÍSTICA",
+    "REQUISITO": "Comandante: completa el árbol Logística.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Commander: Complete Logistics tree",
     "XP": 25
@@ -3183,7 +3189,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMANDANTE MANIOBRAS",
+    "REQUISITO": "Comandante: completa el árbol de Maniobras.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Commander: Complete Maneuver tree",
     "XP": 25
@@ -3194,7 +3200,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMANDANTE LIDERAZGO",
+    "REQUISITO": "Comandante: completa el árbol Liderazgo.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Commander: Complete Leadership tree",
     "XP": 25
@@ -3205,7 +3211,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMANDANTE 3 ARBOLES",
+    "REQUISITO": "Comandante con 3 árboles de promoción completos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Commander with 3 completed promotion trees",
     "XP": 25
@@ -3216,7 +3222,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "3 COMANDANTES 2 ARBOLES",
+    "REQUISITO": "3 comandantes con 2 árboles de promoción completos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "3 Commanders with 2 completed promotion trees",
     "XP": 25
@@ -3227,7 +3233,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "ATAQUE CCC 3 UNIDADES",
+    "REQUISITO": "Ataque coordinado cuerpo a cuerpo con 3 unidades.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Coordinated Melee Attack with 3 units",
     "XP": 25
@@ -3238,7 +3244,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "ATAQUE DC 5 UNIDADES",
+    "REQUISITO": "Ataque a distancia concentrado con 5 unidades.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Focus Fire Ranged Attack with 5 units",
     "XP": 25
@@ -3249,7 +3255,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMANDANTE REFORZADO 3 VECES EN GUERRA",
+    "REQUISITO": "Refuerza a un comandante 3 veces durante una guerra.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Reinforce a Commander 3 times during a war",
     "XP": 25
@@ -3260,7 +3266,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "PUEBLO ADYACENTE A VOLCAN Y 10 POBLACION",
+    "REQUISITO": "Pueblo junto a un volcán con 10 de población.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Town adjacent to a Volcano with 10 Population",
     "XP": 25
@@ -3271,7 +3277,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "CIUDAD CON 37 DISTRITOS",
+    "REQUISITO": "Ciudad con 37 distritos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "City with 37 Districts",
     "XP": 25
@@ -3282,7 +3288,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "IMPERIO CON MAS DE 100 POBLACION",
+    "REQUISITO": "Imperio con una población superior a 100.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Empire with over 100 Population",
     "XP": 25
@@ -3293,7 +3299,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "SUZERANO EN CADA ERA",
+    "REQUISITO": "Sé suzerano de una ciudad-estado en cada Era.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Suzerain of a City-State in every Age",
     "XP": 25
@@ -3304,7 +3310,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "SUZERANIA A 5 CIUDADES-ESTADO",
+    "REQUISITO": "Sé suzerano de 5 ciudades-estado.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Suzerain of 5 City-States",
     "XP": 25
@@ -3315,7 +3321,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 RECURSOS COMERCIALES",
+    "REQUISITO": "Mantén 5 recursos obtenidos mediante comercio.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Hold 5 traded Resources",
     "XP": 25
@@ -3326,7 +3332,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "5 RECURSOS MISMO TIPO",
+    "REQUISITO": "Mantén 5 recursos del mismo tipo.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Hold 5 Resources of the same type",
     "XP": 25
@@ -3337,7 +3343,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "ARBOL CULTURAL",
+    "REQUISITO": "Completa el árbol de atributos culturales.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete the Cultural Attribute tree",
     "XP": 25
@@ -3348,7 +3354,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "ARBOL DIPLOMATICO",
+    "REQUISITO": "Completa el árbol de atributos diplomáticos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete the Diplomatic Attribute tree",
     "XP": 25
@@ -3359,7 +3365,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "ARBOL ECONOMICO",
+    "REQUISITO": "Completa el árbol de atributos económicos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete the Economic Attribute tree",
     "XP": 25
@@ -3370,7 +3376,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "ARBOL MILITAR",
+    "REQUISITO": "Completa el árbol de atributos militaristas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete the Militaristic Attribute tree",
     "XP": 25
@@ -3381,7 +3387,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "ARBOL CIENTIFICO",
+    "REQUISITO": "Completa el árbol de atributos científicos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete the Scientific Attribute tree",
     "XP": 25
@@ -3392,7 +3398,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "ARBOL EXPANSIONISTA",
+    "REQUISITO": "Completa el árbol de atributos expansionistas.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete the Expansionist Attribute tree",
     "XP": 25
@@ -3403,7 +3409,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "1 ATRIBUTO EN CADA ARBOL",
+    "REQUISITO": "Desbloquea 1 atributo en cada árbol.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Unlock 1 Attribute in every tree",
     "XP": 25
@@ -3414,7 +3420,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "2 ARBOLES COMPLETOS",
+    "REQUISITO": "Completa 2 árboles de atributos.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete 2 Attribute trees",
     "XP": 25
@@ -3425,7 +3431,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "TERMINA UNA PARTIDA CON CADA LIDER DEL JUEGO BASE",
+    "REQUISITO": "Termina una partida con cada líder del juego base.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Finish a game with every base game Leader",
     "XP": 100
@@ -3436,7 +3442,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA UNA PARTIDA 4 MAYORES ANTIGUEDAD, 4 DESCUBRIMIENTOS Y 4 MENORES MODERNA",
+    "REQUISITO": "Completa una partida con 4 triunfos mayores en Antigüedad, 4 en Exploración y 4 triunfos menores en la Era Moderna.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete a game with 4 Major in Antiquity, 4 in Exploration, and 4 Minor in Modern"
   },
@@ -3446,7 +3452,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "ALCANZA EL NIVEL 10 CON CUALQUIER LIDER",
+    "REQUISITO": "Alcanza el nivel 10 con cualquier líder.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Reach Level 10 with any Leader"
   },
@@ -3456,7 +3462,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "ALCANZA EL NIVEL 10 CON 5 LIDERES",
+    "REQUISITO": "Alcanza el nivel 10 con 5 líderes.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Reach Level 10 with 5 Leaders",
     "XP": 50
@@ -3467,7 +3473,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "LOGRA TODOS LOS TRIUNFOS MENORES DE LA EDAD MODERNA",
+    "REQUISITO": "Obtén todos los triunfos menores de la Era Moderna.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Earn all Minor Triumphs in the Modern Age"
   },
@@ -3477,7 +3483,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "LOGRA TODOS LOS TRIUNFOS MAYORES DE LA EDAD DESCUBRIMIENTOS",
+    "REQUISITO": "Obtén todos los triunfos mayores de la Era de Exploración.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Earn all Major Triumphs in the Exploration Age"
   },
@@ -3487,7 +3493,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "LOGRA TODOS LOS TRIUNFOS MENORES DE LA EDAD DESCUBRIMIENTOS",
+    "REQUISITO": "Obtén todos los triunfos menores de la Era de Exploración.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Earn all Minor Triumphs in the Exploration Age"
   },
@@ -3497,7 +3503,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "LOGRA TODOS LOS TRIUNFOS MAYORES DE LA ANTIGUEDAD",
+    "REQUISITO": "Obtén todos los triunfos mayores de la Era de la Antigüedad.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Earn all Major Triumphs in the Antiquity Age"
   },
@@ -3507,7 +3513,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "LOGRA TODOS LOS TRIUNFOS MENORES DE LA ANTIGUEDAD",
+    "REQUISITO": "Obtén todos los triunfos menores de la Era de la Antigüedad.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Earn all Minor Triumphs in the Antiquity Age"
   },
@@ -3517,7 +3523,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "LOGRA 4 MAYORES ANTIGUEDAD EN DEIDAD",
+    "REQUISITO": "Obtén 4 triunfos mayores en la Era de la Antigüedad en dificultad Deidad.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Earn 4 Major Triumphs in Antiquity on Deity"
   },
@@ -3527,7 +3533,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "LOGRA 4 MAYORES DESCUBRIMIENTOS EN DEIDAD",
+    "REQUISITO": "Obtén 4 triunfos mayores en la Era de Exploración en dificultad Deidad.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Earn 4 Major Triumphs in Exploration on Deity"
   },
@@ -3537,7 +3543,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "LOGRA 4 MENORES MODERNA EN DEIDAD",
+    "REQUISITO": "Obtén 4 triunfos menores en la Era Moderna en dificultad Deidad.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Earn 4 Minor Triumphs in Modern on Deity"
   },
@@ -3547,7 +3553,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "VICTORIA DESCUBRIMIENTOS",
+    "REQUISITO": "Victoria en la Era de Exploración.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration Age Victory"
   },
@@ -3557,7 +3563,7 @@
     "SUBCATEGORIA": "",
     "ERA": "TODAS",
     "ORIGEN": "BASE",
-    "REQUISITO": "COMPLETA TODOS LOS DEMÁS DESAFIOS DEL JUEGO BASE EN LA RUTA FUNDACIÓN",
+    "REQUISITO": "Completa todos los demás desafíos del juego base en la Ruta Fundación.",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Complete all other base game challenges in the Foundation Path",
     "XP": 100
@@ -4933,7 +4939,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - CONQUISTAR A LOS DIOSES",
+    "REQUISITO": "Antigüedad - Conquistar a los dioses",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Conquer the Gods",
     "TITULO": "Conquistar a los dioses"
@@ -4944,7 +4950,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - HONRAR A LAS MUSAS",
+    "REQUISITO": "Antigüedad - Honrar a las musas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Honor the Muses",
     "TITULO": "Honrar a las musas"
@@ -4955,7 +4961,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - CUMPLIR EL MANDATO DEL DESTINO",
+    "REQUISITO": "Exploración - Cumplir el mandato del destino",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Fulfill Destiny's Mandate",
     "TITULO": "Cumplir el mandato del destino"
@@ -4966,7 +4972,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - INSPIRAR ASOMBRO Y LEALTAD",
+    "REQUISITO": "Exploración - Inspirar asombro y lealtad",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Inspire Awe and Loyalty",
     "TITULO": "Inspirar asombro y lealtad"
@@ -4977,7 +4983,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - RECLAMAR EL HORIZONTE",
+    "REQUISITO": "Modernidad - Reclamar el horizonte",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Claim the Horizon",
     "TITULO": "Reclamar el horizonte"
@@ -4988,7 +4994,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - DAR VIDA A LAS LEYENDAS",
+    "REQUISITO": "Modernidad - Dar vida a las leyendas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Bring Legends to Life",
     "TITULO": "Dar vida a las leyendas"
@@ -5676,7 +5682,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - ARMAS DE FILO",
+    "REQUISITO": "Antigüedad - Armas de filo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Bladed Weapons",
     "TITULO": "Armas de filo"
@@ -5687,7 +5693,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - PRIORIDAD A LA MONEDA",
+    "REQUISITO": "Antigüedad - Prioridad a la moneda",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Priority to Coinage",
     "TITULO": "Prioridad a la moneda"
@@ -5698,7 +5704,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - ESGRIMIENDO HIERRO Y ACERO",
+    "REQUISITO": "Exploración - Esgrimiendo hierro y acero",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Wielding Iron and Steel",
     "TITULO": "Esgrimiendo hierro y acero"
@@ -5709,7 +5715,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - IMPORTAR ORO DESDE MUY LEJOS",
+    "REQUISITO": "Exploración - Importar oro desde muy lejos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Import Gold from Afar",
     "TITULO": "Importar oro desde muy lejos"
@@ -5720,7 +5726,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - LATIDOS DE UNA GUERRA",
+    "REQUISITO": "Modernidad - Latidos de una guerra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Heartbeat of War",
     "TITULO": "Latidos de una guerra"
@@ -5731,7 +5737,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - FACILITE EL FLUIR DEL LUJO",
+    "REQUISITO": "Modernidad - Facilite el fluir del lujo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Ease the Flow of Luxury",
     "TITULO": "Facilite el fluir del lujo"
@@ -6419,7 +6425,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - DHAMMARAJA",
+    "REQUISITO": "Antigüedad - Dhammaraja",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Dhammaraja",
     "TITULO": "Dhammaraja"
@@ -6430,7 +6436,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - DEVARAJA",
+    "REQUISITO": "Antigüedad - Devaraja",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Devaraja",
     "TITULO": "Devaraja"
@@ -6441,7 +6447,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - DESARROLLAR LUGARES",
+    "REQUISITO": "Exploración - Desarrollar lugares",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Develop Sites",
     "TITULO": "Desarrollar lugares"
@@ -6452,7 +6458,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - REFUGIO PARA ESTUDIOSOS",
+    "REQUISITO": "Exploración - Refugio para estudiosos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Haven for Scholars",
     "TITULO": "Refugio para estudiosos"
@@ -6463,7 +6469,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - AFERRARTE A LA ESPADA",
+    "REQUISITO": "Modernidad - Aferrarte a la espada",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Hold Fast to the Sword",
     "TITULO": "Aferrarte a la espada"
@@ -6474,7 +6480,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - LIBERAR LA ESPADA",
+    "REQUISITO": "Modernidad - Liberar la espada",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Release the Sword",
     "TITULO": "Liberar la espada"
@@ -7162,7 +7168,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - SOLDADOS EN ORACION",
+    "REQUISITO": "Antigüedad - Soldados en oración",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Soldiers in Prayer",
     "TITULO": "Soldados en oración"
@@ -7173,7 +7179,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - ATENCIÓN DEL MUNDO ENTERO",
+    "REQUISITO": "Antigüedad - Atención del mundo entero",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Attention of the Entire World",
     "TITULO": "Atención del mundo entero"
@@ -7184,7 +7190,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - PROPORCIONAR GUÍA ESPIRITUAL",
+    "REQUISITO": "Exploración - Proporcionar guía espiritual",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Provide Spiritual Guidance",
     "TITULO": "Proporcionar guía espiritual"
@@ -7195,7 +7201,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - INSTRUIR AL PUEBLO",
+    "REQUISITO": "Exploración - Instruir al pueblo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Instruct the People",
     "TITULO": "Instruir al pueblo"
@@ -7206,7 +7212,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONVERTIRTE EN EL REY DIOS",
+    "REQUISITO": "Modernidad - Convertirte en el rey dios",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Become the God-King",
     "TITULO": "Convertirte en el rey dios"
@@ -7217,10 +7223,10 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO GUÍE EL FUTURO",
+    "REQUISITO": "Modernidad - Que el conocimiento guíe el futuro",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Let Knowledge Guide the Future",
-    "TITULO": "Conocimiento guíe el futuro"
+    "TITULO": "Que el conocimiento guíe el futuro"
   },
   {
     "ID": "LID-ASC-057",
@@ -7905,7 +7911,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - OTORGA PODER A LOS ARTESANOS",
+    "REQUISITO": "Antigüedad - Otorga poder a los artesanos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Empower the Artisans",
     "TITULO": "Otorga poder a los artesanos"
@@ -7916,7 +7922,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - SOL INVICTUS",
+    "REQUISITO": "Antigüedad - Sol Invictus",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Sol Invictus",
     "TITULO": "Sol Invictus"
@@ -7927,7 +7933,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - ASCENDER A LOS TEMPLOS",
+    "REQUISITO": "Exploración - Ascender a los templos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Ascend to the Temples",
     "TITULO": "Ascender a los templos"
@@ -7938,10 +7944,10 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - INSPIRE LEALTAD A LOS SOLDADOS",
+    "REQUISITO": "Exploración - Inspirar lealtad a los soldados",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Inspire Loyalty in Soldiers",
-    "TITULO": "Inspire lealtad a los soldados"
+    "TITULO": "Inspirar lealtad a los soldados"
   },
   {
     "ID": "LID-AUG-055",
@@ -7949,7 +7955,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - INSPIRACION AL REINO",
+    "REQUISITO": "Modernidad - Inspiración al reino",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Inspiration to the Realm",
     "TITULO": "Inspiración al reino"
@@ -7960,7 +7966,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - ENCARNAR AL PRIMER CIUDADANO",
+    "REQUISITO": "Modernidad - Encarnar al primer ciudadano",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Embody the First Citizen",
     "TITULO": "Encarnar al primer ciudadano"
@@ -8648,7 +8654,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - EXPONER INVENTOS",
+    "REQUISITO": "Antigüedad - Exponer inventos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Showcase Inventions",
     "TITULO": "Exponer inventos"
@@ -8659,7 +8665,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - COMPARTIR HISTORIAS CON EL PUEBLO",
+    "REQUISITO": "Antigüedad - Compartir historias con el pueblo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Share Stories with the People",
     "TITULO": "Compartir historias con el pueblo"
@@ -8670,7 +8676,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - ORGANIZAR CONFERENCIAS CIENTIFICAS",
+    "REQUISITO": "Exploración - Organizar conferencias científicas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Host Scientific Conferences",
     "TITULO": "Organizar conferencias científicas"
@@ -8681,7 +8687,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - DIPLOMACIA AL ORTO LADO DEL MAR",
+    "REQUISITO": "Exploración - Diplomacia al orto lado del mar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Diplomacy Across the Sea",
     "TITULO": "Diplomacia al otro lado del mar"
@@ -8692,7 +8698,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - OTORGAR PRIORIDAD A LA ERUDICION",
+    "REQUISITO": "Modernidad - Otorgar prioridad a la erudición",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Prioritize Scholarship",
     "TITULO": "Otorgar prioridad a la erudición"
@@ -8703,7 +8709,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - CONVENCER CON LA ORATORIA",
+    "REQUISITO": "Modernidad - Convencer con la oratoria",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Persuade Through Oratory",
     "TITULO": "Convencer con la oratoria"
@@ -9391,7 +9397,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - ARQUITECTURA PALACIAL",
+    "REQUISITO": "Antigüedad - Arquitectura palacial",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Palatial Architecture",
     "TITULO": "Arquitectura palacial"
@@ -9402,7 +9408,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - VALORES GENERACIONALES",
+    "REQUISITO": "Antigüedad - Valores generacionales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Generational Values",
     "TITULO": "Valores generacionales"
@@ -9413,7 +9419,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - ORGANIZAR LA EDUCACION",
+    "REQUISITO": "Exploración - Organizar la educacion",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Organize Education",
     "TITULO": "Organizar la educación"
@@ -9424,7 +9430,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - MISIONES AL EXTRANJERO",
+    "REQUISITO": "Exploración - Misiones al extranjero",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Missions Abroad",
     "TITULO": "Misiones al extranjero"
@@ -9435,7 +9441,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - REFUERZO DE LA SOCIEDAD POR LA BELLEZA",
+    "REQUISITO": "Modernidad - Refuerzo de la sociedad por la belleza",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Strengthen Society Through Beauty",
     "TITULO": "Refuerzo de la sociedad por la belleza"
@@ -9446,7 +9452,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Modernidad - Conocimiento bajo tierra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground"
   },
@@ -10133,7 +10139,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - RESPETAR LA AUTORIDAD",
+    "REQUISITO": "Antigüedad - Respetar la autoridad",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Respect Authority",
     "TITULO": "Respetar la autoridad"
@@ -10144,7 +10150,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - CAMINAR ENTRE EL PUEBLO",
+    "REQUISITO": "Antigüedad - Caminar entre el pueblo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Walk Among the People",
     "TITULO": "Caminar entre el pueblo"
@@ -10155,7 +10161,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - DOMINAR LOS VIAJES MARITIMOS",
+    "REQUISITO": "Exploración - Dominar los viajes marítimos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Master Sea Voyages",
     "TITULO": "Dominar los viajes marítimos"
@@ -10166,7 +10172,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - BANQUETE LEGENDARIO",
+    "REQUISITO": "Exploración - Banquete legendario",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Legendary Feast",
     "TITULO": "Banquete legendario"
@@ -10177,7 +10183,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - HACER ARDER EL MUNDO",
+    "REQUISITO": "Modernidad - Hacer arder el mundo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Set the World Ablaze",
     "TITULO": "Hacer arder el mundo"
@@ -10188,7 +10194,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - ILUMINAR EL IMPERIO",
+    "REQUISITO": "Modernidad - Iluminar el imperio",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Enlighten the Empire",
     "TITULO": "Iluminar el imperio"
@@ -10876,7 +10882,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - PRECEDENTES COMERCIALES",
+    "REQUISITO": "Antigüedad - Precedentes comerciales",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Trade Precedents",
     "TITULO": "Precedentes comerciales"
@@ -10887,7 +10893,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - QUIEN PUEDE ACCEDER A LOS CODICES",
+    "REQUISITO": "Antigüedad - Quien puede acceder a los códices",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Who May Access the Codices",
     "TITULO": "Quién puede acceder a los códices"
@@ -10898,7 +10904,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - LLEVAR GENTE AL OTRO LADO",
+    "REQUISITO": "Exploración - Llevar gente al otro lado",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Bring People Across",
     "TITULO": "Llevar gente al otro lado"
@@ -10909,7 +10915,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - ORDEN DIVINO",
+    "REQUISITO": "Exploración - Orden divino",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Divine Order",
     "TITULO": "Orden divino"
@@ -10920,7 +10926,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - DIFUNDIR EL PENSAMIENTO CONFUCIANO",
+    "REQUISITO": "Modernidad - Difundir el pensamiento confuciano",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Spread Confucian Thought",
     "TITULO": "Difundir el pensamiento confuciano"
@@ -10931,7 +10937,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - LECCIONES DEL PASADO",
+    "REQUISITO": "Modernidad - Lecciones del pasado",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Lessons of the Past",
     "TITULO": "Lecciones del pasado"
@@ -11619,7 +11625,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - ACCEDER AL MAR",
+    "REQUISITO": "Antigüedad - Acceder al mar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Access the Sea",
     "TITULO": "Acceder al mar"
@@ -11630,7 +11636,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - DESAVENENCIA",
+    "REQUISITO": "Antigüedad - Desavenencia",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Discord",
     "TITULO": "Desavenencia"
@@ -11641,7 +11647,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - MECHA DE LA REVOLUCION",
+    "REQUISITO": "Exploración - Mecha de la revolución",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Fuse of Revolution",
     "TITULO": "Mecha de la revolución"
@@ -11652,7 +11658,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS -  CODIGO PIRATA",
+    "REQUISITO": "Exploración - Código pirata",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Pirate Code",
     "TITULO": "Código pirata"
@@ -11663,7 +11669,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - IMPONER LA LEY DEL MAR",
+    "REQUISITO": "Modernidad - Imponer la ley del mar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Enforce the Law of the Sea",
     "TITULO": "Imponer la ley del mar"
@@ -11674,7 +11680,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - AMENAZA BAJO LAS AGUAS",
+    "REQUISITO": "Modernidad - Amenaza bajo las aguas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Menace Beneath the Waves",
     "TITULO": "Amenaza bajo las aguas"
@@ -12362,7 +12368,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - ANIMAR LA ORQUESTA",
+    "REQUISITO": "Antigüedad - Animar la orquesta",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Rally the Orchestra",
     "TITULO": "Animar la orquesta"
@@ -12373,10 +12379,10 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - INSTRUIR EL PUEBLO",
+    "REQUISITO": "Antigüedad - Instruir al pueblo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Instruct the People",
-    "TITULO": "Instruir el pueblo"
+    "TITULO": "Instruir al pueblo"
   },
   {
     "ID": "LID-FEB-053",
@@ -12384,7 +12390,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - HOSTIGAR AL ENEMIGO",
+    "REQUISITO": "Exploración - Hostigar al enemigo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Harass the Enemy",
     "TITULO": "Hostigar al enemigo"
@@ -12395,7 +12401,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - RACIONALISMO",
+    "REQUISITO": "Exploración - Racionalismo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Rationalism",
     "TITULO": "Racionalismo"
@@ -12406,7 +12412,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Modernidad - Viajar a las estrellas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars"
   },
@@ -12416,7 +12422,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Modernidad - Conocimiento bajo tierra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground"
   },
@@ -13103,7 +13109,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - COMPONER SINFONIAS",
+    "REQUISITO": "Antigüedad - Componer sinfonias",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Compose Symphonies",
     "TITULO": "Componer sinfonías"
@@ -13114,7 +13120,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - DESTREZA DE LOS SOLDADOS",
+    "REQUISITO": "Antigüedad - Destreza de los soldados",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Skill of the Soldiers",
     "TITULO": "Destreza de los soldados"
@@ -13125,7 +13131,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - SENTIDO TACTICO",
+    "REQUISITO": "Exploración - Sentido tactico",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Tactical Sense",
     "TITULO": "Sentido táctico"
@@ -13136,10 +13142,10 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - PODER SABIDURIA",
+    "REQUISITO": "Exploración - Poder y sabiduría",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Power and Wisdom",
-    "TITULO": "Poder sabiduría"
+    "TITULO": "Poder y sabiduría"
   },
   {
     "ID": "LID-FEO-055",
@@ -13147,7 +13153,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - ORQUESTAR LA VICTORIA",
+    "REQUISITO": "Modernidad - Orquestar la victoria",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Orchestrate Victory",
     "TITULO": "Orquestar la victoria"
@@ -13158,7 +13164,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - INSPIRAR",
+    "REQUISITO": "Modernidad - Inspirar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Inspire",
     "TITULO": "Inspirar"
@@ -13846,7 +13852,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - CELEBRAR",
+    "REQUISITO": "Antigüedad - Celebrar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Celebrate",
     "TITULO": "Celebrar"
@@ -13857,7 +13863,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - BATALLAS",
+    "REQUISITO": "Antigüedad - Batallas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Battles",
     "TITULO": "Batallas"
@@ -13868,7 +13874,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - RECAUDAR",
+    "REQUISITO": "Exploración - Recaudar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Collect Tribute",
     "TITULO": "Recaudar"
@@ -13879,7 +13885,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - DESTRUCCION",
+    "REQUISITO": "Exploración - Destruccion",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Destruction",
     "TITULO": "Destrucción"
@@ -13890,7 +13896,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - MANUFACTURAR",
+    "REQUISITO": "Modernidad - Manufacturar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Manufacture",
     "TITULO": "Manufacturar"
@@ -13901,7 +13907,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VICTORIA",
+    "REQUISITO": "Modernidad - Victoria",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Victory",
     "TITULO": "Victoria"
@@ -14589,7 +14595,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - AMIGO INTIMO",
+    "REQUISITO": "Antigüedad - Amigo intimo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Close Friend",
     "TITULO": "Amigo íntimo"
@@ -14600,7 +14606,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - HALLAR LEYENDAS",
+    "REQUISITO": "Antigüedad - Hallar leyendas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Find Legends",
     "TITULO": "Hallar leyendas"
@@ -14611,7 +14617,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - OBSESION AMISTOSA",
+    "REQUISITO": "Exploración - Obsesion amistosa",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Friendly Obsession",
     "TITULO": "Obsesión amistosa"
@@ -14622,7 +14628,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - LIBERAR LOS DIOSES",
+    "REQUISITO": "Exploración - Liberar los dioses",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Unleash the Gods",
     "TITULO": "Liberar los dioses"
@@ -14633,7 +14639,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - ESTRECHAR MANOS",
+    "REQUISITO": "Modernidad - Estrechar manos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Shake Hands",
     "TITULO": "Estrechar manos"
@@ -14644,10 +14650,10 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CAZA A MONSTRUO",
+    "REQUISITO": "Modernidad - Caza de monstruos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Monster Hunt",
-    "TITULO": "Caza a monstruo"
+    "TITULO": "Caza de monstruos"
   },
   {
     "ID": "LID-GIL-057",
@@ -15332,7 +15338,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - POTENCIAS EXTRANJERAS",
+    "REQUISITO": "Antigüedad - Potencias extranjeras",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Foreign Powers",
     "TITULO": "Potencias extranjeras"
@@ -15343,7 +15349,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - OFRENDA DEVOCIONAL",
+    "REQUISITO": "Antigüedad - Ofrenda devocional",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Devotional Offering",
     "TITULO": "Ofrenda devocional"
@@ -15354,7 +15360,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - FIELES A SALVO",
+    "REQUISITO": "Exploración - Fieles a salvo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Keep the Faithful Safe",
     "TITULO": "Fieles a salvo"
@@ -15365,7 +15371,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - CONTROLAR LA FURIA",
+    "REQUISITO": "Exploración - Controlar la furia",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Control the Fury",
     "TITULO": "Controlar la furia"
@@ -15376,7 +15382,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - DIALOGO FLUIDO",
+    "REQUISITO": "Modernidad - Dialogo fluido",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Open Dialogue",
     "TITULO": "Diálogo fluido"
@@ -15387,7 +15393,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - PASO POR DELANTE",
+    "REQUISITO": "Modernidad - Paso por delante",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - One Step Ahead",
     "TITULO": "Paso por delante"
@@ -16075,7 +16081,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - DESEOS DEL PUEBLO",
+    "REQUISITO": "Antigüedad - Deseos del pueblo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Wishes of the People",
     "TITULO": "Deseos del pueblo"
@@ -16086,7 +16092,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - DIVINIDAD",
+    "REQUISITO": "Antigüedad - Divinidad",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Divinity",
     "TITULO": "Divinidad"
@@ -16097,7 +16103,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - RIQUEZAS",
+    "REQUISITO": "Exploración - Riquezas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Riches",
     "TITULO": "Riquezas"
@@ -16108,7 +16114,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - SACERDOTES",
+    "REQUISITO": "Exploración - Sacerdotes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Priests",
     "TITULO": "Sacerdotes"
@@ -16119,7 +16125,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - LUJOS",
+    "REQUISITO": "Modernidad - Lujos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Luxuries",
     "TITULO": "Lujos"
@@ -16130,7 +16136,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - DETERIORO DEL PODER",
+    "REQUISITO": "Modernidad - Deterioro del poder",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Decay of Power",
     "TITULO": "Deterioro del poder"
@@ -16818,7 +16824,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - INFLUIR",
+    "REQUISITO": "Antigüedad - Influir",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Influence",
     "TITULO": "Influir"
@@ -16829,7 +16835,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - TESOROS",
+    "REQUISITO": "Antigüedad - Tesoros",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Treasures",
     "TITULO": "Tesoros"
@@ -16840,7 +16846,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - HISTORIAS",
+    "REQUISITO": "Exploración - Historias",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Stories",
     "TITULO": "Historias"
@@ -16851,7 +16857,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - CELEBRAR",
+    "REQUISITO": "Exploración - Celebrar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Celebrate",
     "TITULO": "Celebrar"
@@ -16862,7 +16868,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - SIMBOLOS",
+    "REQUISITO": "Modernidad - Simbolos",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Symbols",
     "TITULO": "Símbolos"
@@ -16873,7 +16879,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - PRODUCCION",
+    "REQUISITO": "Modernidad - Produccion",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Production",
     "TITULO": "Producción"
@@ -17561,7 +17567,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - MONTAÑA",
+    "REQUISITO": "Antigüedad - Montaña",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Mountain",
     "TITULO": "Montaña"
@@ -17572,7 +17578,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - RIQUEZA",
+    "REQUISITO": "Antigüedad - Riqueza",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Wealth",
     "TITULO": "Riqueza"
@@ -17583,7 +17589,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - GENTES DEL CAMPO",
+    "REQUISITO": "Exploración - Gentes del campo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Country Folk",
     "TITULO": "Gentes del campo"
@@ -17594,7 +17600,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - ESPACIOS SAGRADOS",
+    "REQUISITO": "Exploración - Espacios sagrados",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Sacred Spaces",
     "TITULO": "Espacios sagrados"
@@ -17605,7 +17611,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - ESFUERZO COLECTIVO",
+    "REQUISITO": "Modernidad - Esfuerzo colectivo",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Collective Effort",
     "TITULO": "Esfuerzo colectivo"
@@ -17616,7 +17622,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - DAR PODER A LOS KAMI",
+    "REQUISITO": "Modernidad - Dar poder a los Kami",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Empower the Kami",
     "TITULO": "Dar poder a los Kami"
@@ -18304,7 +18310,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - SABORES EXTRANJEROS",
+    "REQUISITO": "Antigüedad - Sabores extranjeros",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Foreign Flavors",
     "TITULO": "Sabores extranjeros"
@@ -18315,7 +18321,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - MAQUINAS CON AGUA",
+    "REQUISITO": "Antigüedad - Máquinas con agua",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Water Machines",
     "TITULO": "Máquinas con agua"
@@ -18326,7 +18332,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - CRUCE EL EXTREMO DEL MAPA",
+    "REQUISITO": "Exploración - Cruce el extremo del mapa",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Cross the Edge of the Map",
     "TITULO": "Cruce el extremo del mapa"
@@ -18337,7 +18343,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - MERCADERES Y TURISTAS",
+    "REQUISITO": "Exploración - Mercaderes y turistas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Merchants and Tourists",
     "TITULO": "Mercaderes y turistas"
@@ -18348,7 +18354,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - COSTUMBRES",
+    "REQUISITO": "Modernidad - Costumbres",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Customs",
     "TITULO": "Costumbres"
@@ -18359,7 +18365,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - LUZ SOBRE LOS CORAZONES",
+    "REQUISITO": "Modernidad - Luz sobre los corazones",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Light Upon Hearts",
     "TITULO": "Luz sobre los corazones"
@@ -19047,7 +19053,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - GALERA",
+    "REQUISITO": "Antigüedad - Galera",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Galley",
     "TITULO": "Galera"
@@ -19058,7 +19064,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - CABALLERIA",
+    "REQUISITO": "Antigüedad - Caballería",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Cavalry",
     "TITULO": "Caballería"
@@ -19069,7 +19075,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - BUSCAR COSTAS",
+    "REQUISITO": "Exploración - Buscar costas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Seek New Shores",
     "TITULO": "Buscar costas"
@@ -19080,7 +19086,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - SACERDOTES",
+    "REQUISITO": "Exploración - Sacerdotes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Priests",
     "TITULO": "Sacerdotes"
@@ -19091,7 +19097,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - COMERCIO",
+    "REQUISITO": "Modernidad - Comercio",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Trade",
     "TITULO": "Comercio"
@@ -19102,7 +19108,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - CORONA",
+    "REQUISITO": "Modernidad - Corona",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Crown",
     "TITULO": "Corona"
@@ -23505,7 +23511,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - PUEBLO DE LA PIEDRA",
+    "REQUISITO": "Antigüedad - Pueblo de la piedra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - People of Stone",
     "TITULO": "Pueblo de la piedra"
@@ -23516,7 +23522,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - MENSAJE CELESTIAL",
+    "REQUISITO": "Antigüedad - Mensaje celestial",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Celestial Message",
     "TITULO": "Un mensaje celestial"
@@ -23527,7 +23533,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - RUMORES DE RIQUEZAS",
+    "REQUISITO": "Exploración - Rumores de riquezas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Rumors of Riches",
     "TITULO": "Rumores de riquezas"
@@ -23538,7 +23544,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - HIMNOS SAGRADOS",
+    "REQUISITO": "Exploración - Himnos sagrados",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Sacred Hymns",
     "TITULO": "Himnos sagrados"
@@ -23549,7 +23555,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - LA SABIDURIA DEL FUTURO",
+    "REQUISITO": "Modernidad - La sabiduria del futuro",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Wisdom of the Future",
     "TITULO": "La sabiduría del futuro"
@@ -23560,7 +23566,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - HIJO DEL SOL",
+    "REQUISITO": "Modernidad - Hijo del sol",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Child of the Sun",
     "TITULO": "Hijo del sol"
@@ -24248,7 +24254,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Antigüedad - Biblioteca",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library",
     "TITULO": "Alternativas"
@@ -24259,7 +24265,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Antigüedad - Nuevo hogar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "Creación de un legado"
@@ -24270,7 +24276,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Exploración - Mejores y más brillantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "El modelo del éxito"
@@ -24281,7 +24287,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Exploración - Ayudar al pueblo mediante oración",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "Cambio de rumbo"
@@ -24292,7 +24298,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Modernidad - Viajar a las estrellas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "Un dilema"
@@ -24303,7 +24309,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Modernidad - Conocimiento bajo tierra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "Un eco"
@@ -24991,7 +24997,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Antigüedad - Biblioteca",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library",
     "TITULO": "Un pueblo"
@@ -25002,7 +25008,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Antigüedad - Nuevo hogar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "Preparados para todo"
@@ -25013,7 +25019,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Exploración - Mejores y más brillantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "Si no hay más remedio"
@@ -25024,7 +25030,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Exploración - Ayudar al pueblo mediante oración",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "Un puñado de flechas"
@@ -25035,7 +25041,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Modernidad - Viajar a las estrellas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "Una puerta abierta"
@@ -25046,7 +25052,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Modernidad - Conocimiento bajo tierra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "Ahínco infatigable"
@@ -25734,7 +25740,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Antigüedad - Biblioteca",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library",
     "TITULO": "Rescoldos diseminados"
@@ -25745,7 +25751,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Antigüedad - Nuevo hogar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "La pipa ceremonial"
@@ -25756,7 +25762,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Exploración - Mejores y más brillantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "La víspera de la batalla"
@@ -25767,7 +25773,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Exploración - Ayudar al pueblo mediante oración",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "Nuevas tierras"
@@ -25778,7 +25784,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Modernidad - Viajar a las estrellas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "Unión y armonía"
@@ -25789,7 +25795,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Modernidad - Conocimiento bajo tierra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "Un pueblo unido"
@@ -26477,7 +26483,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Antigüedad - Biblioteca",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library",
     "TITULO": "Jamás me doblegaré"
@@ -26488,7 +26494,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Antigüedad - Nuevo hogar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "Lecciones de una piedra"
@@ -26499,7 +26505,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Exploración - Mejores y más brillantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "El avance del enemigo"
@@ -26510,7 +26516,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Exploración - Ayudar al pueblo mediante oración",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "Un solo pueblo"
@@ -26521,7 +26527,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Modernidad - Viajar a las estrellas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "Imparable"
@@ -26532,7 +26538,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Modernidad - Conocimiento bajo tierra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "Doi Moi"
@@ -27220,7 +27226,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Antigüedad - Biblioteca",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library",
     "TITULO": "Axis Mundi"
@@ -27231,7 +27237,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Antigüedad - Nuevo hogar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "Ahura Mazda"
@@ -27242,7 +27248,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Exploración - Mejores y más brillantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "Las reglas de la corte"
@@ -27253,7 +27259,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Exploración - Ayudar al pueblo mediante oración",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "Las llamas de la guerra"
@@ -27264,7 +27270,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Modernidad - Viajar a las estrellas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "El orden del universo"
@@ -27275,7 +27281,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Modernidad - Conocimiento bajo tierra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "Una orden nueva"
@@ -27963,7 +27969,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Antigüedad - Biblioteca",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library",
     "TITULO": "Axis Mundi"
@@ -27974,7 +27980,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "BASE",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Antigüedad - Nuevo hogar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home",
     "TITULO": "Ahura Mazda"
@@ -27985,7 +27991,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Exploración - Mejores y más brillantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest",
     "TITULO": "Las reglas de la corte"
@@ -27996,7 +28002,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "BASE",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Exploración - Ayudar al pueblo mediante oración",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer",
     "TITULO": "Las llamas de la guerra"
@@ -28007,7 +28013,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Modernidad - Viajar a las estrellas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars",
     "TITULO": "El orden del universo"
@@ -28018,7 +28024,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "BASE",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Modernidad - Conocimiento bajo tierra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground",
     "TITULO": "Una orden nueva"
@@ -30192,7 +30198,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Antigüedad - Biblioteca",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library"
   },
@@ -30202,7 +30208,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Antigüedad - Nuevo hogar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home"
   },
@@ -30212,7 +30218,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Exploración - Mejores y más brillantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest"
   },
@@ -30222,7 +30228,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Exploración - Ayudar al pueblo mediante oración",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer"
   },
@@ -30232,7 +30238,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Modernidad - Viajar a las estrellas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars"
   },
@@ -30242,7 +30248,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Modernidad - Conocimiento bajo tierra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground"
   },
@@ -30929,7 +30935,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - BIBLIOTECA",
+    "REQUISITO": "Antigüedad - Biblioteca",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - Library"
   },
@@ -30939,7 +30945,7 @@
     "SUBCATEGORIA": "",
     "ERA": "ANTIGÜEDAD",
     "ORIGEN": "DLC",
-    "REQUISITO": "ANTIGUEDAD - NUEVO HOGAR",
+    "REQUISITO": "Antigüedad - Nuevo hogar",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Antiquity - New Home"
   },
@@ -30949,7 +30955,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - MEJORES Y MAS BRILLANTES",
+    "REQUISITO": "Exploración - Mejores y más brillantes",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Best and Brightest"
   },
@@ -30959,7 +30965,7 @@
     "SUBCATEGORIA": "",
     "ERA": "EXPLORACIÓN",
     "ORIGEN": "DLC",
-    "REQUISITO": "DESCUBRIMIENTOS - AYUDAR AL PUEBLO MEDIANTE ORACION",
+    "REQUISITO": "Exploración - Ayudar al pueblo mediante oración",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Exploration - Help the People Through Prayer"
   },
@@ -30969,7 +30975,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - VIAJAR A LAS ESTRELLAS",
+    "REQUISITO": "Modernidad - Viajar a las estrellas",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Journey to the Stars"
   },
@@ -30979,7 +30985,7 @@
     "SUBCATEGORIA": "",
     "ERA": "MODERNA",
     "ORIGEN": "DLC",
-    "REQUISITO": "MODERNIDAD - CONOCIMIENTO BAJO TIERRA",
+    "REQUISITO": "Modernidad - Conocimiento bajo tierra",
     "DESCRIPCION": "",
     "REQUISITO_EN": "Modern - Knowledge Underground"
   },

@@ -1671,6 +1671,7 @@ function renderGrid() {
     els.grid.innerHTML = visible.map(d => {
       const catKey = normalizeText(d.CATEGORIA);
       const isTutorial = catKey === "tutoriales" || catKey === "tutorials";
+      const isLeader = String(d.ID || "").startsWith("LID-");
       const isLeaderTriumph = String(d.ID || "").startsWith("LID-") &&
         /^Triumph:\s/i.test(String(d.REQUISITO_EN || ""));
       const subDisplay = getSubcategoryDisplayName(d);
@@ -1681,8 +1682,11 @@ function renderGrid() {
       const requirementDisplay = getChallengeRequirement(d);
       const descriptionDisplay = getChallengeDescription(d);
       const normalizedTitle = normalizeText(titleDisplay);
+      const hasLeaderDescription = isLeader && Boolean(descriptionDisplay.trim());
+      const redundantLeaderRequirement = hasLeaderDescription &&
+        /^Como\b[\s\S]*\blogra el Triunfo\b/i.test(requirementDisplay);
       const cardRequirementDisplay = isTutorial ? requirementDisplay : isLeaderTriumph ? descriptionDisplay : "";
-      const detailRequirement = !isTutorial && !isLeaderTriumph &&
+      const detailRequirement = !isTutorial && !isLeaderTriumph && !redundantLeaderRequirement &&
         normalizeText(requirementDisplay) !== normalizedTitle ? requirementDisplay : "";
       const detailDescription = !isLeaderTriumph &&
         normalizeText(descriptionDisplay) !== normalizedTitle ? descriptionDisplay : "";
