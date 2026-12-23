@@ -127,7 +127,7 @@ test("data JSON schema, IDs, categories, and paired eras are consistent", () => 
   assert.ok(civMeta, "CIV-032 meta challenge must remain in the catalog");
   assert.equal(wonderMeta.ERA, "TODAS");
   assert.equal(civMeta.ERA, "TODAS");
-  assert.equal(ids.size, 2575);
+  assert.equal(ids.size, 2585);
 
   const getUniqueBySubcategory = (categoryId, excludedId) => {
     const records = challenges.filter(challenge =>
