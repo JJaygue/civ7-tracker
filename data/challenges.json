@@ -940,7 +940,8 @@
     "REQUISITO": "Como Babilonia, completa los Jardines Colgantes.",
     "TITULO": "Jardines Colgantes",
     "TITULO_EN": "Hanging Gardens",
-    "REQUISITO_EN": "Babylon - Hanging Gardens"
+    "REQUISITO_EN": "Babylon - Hanging Gardens",
+    "ICONO": "./assets/icons/hanging_gardens.png"
   },
   {
     "ID": "MAR-048",
@@ -953,7 +954,8 @@
     "REQUISITO": "Como Galia, completa Vix.",
     "TITULO": "Vix",
     "TITULO_EN": "Vix",
-    "REQUISITO_EN": "Gauls - Vix"
+    "REQUISITO_EN": "Gauls - Vix",
+    "ICONO": "./assets/icons/vix.png"
   },
   {
     "ID": "MAR-049",
@@ -966,7 +968,8 @@
     "REQUISITO": "Como Japón de Heian, completa Hoo-Do.",
     "TITULO": "Hoo-Do",
     "TITULO_EN": "Hoo-Do",
-    "REQUISITO_EN": "Heian Japan - Hoo-Do"
+    "REQUISITO_EN": "Heian Japan - Hoo-Do",
+    "ICONO": "./assets/icons/hoo-do.png"
   },
   {
     "ID": "MAR-050",
@@ -979,7 +982,8 @@
     "REQUISITO": "Como Inglaterra, completa el Teatro del Globo.",
     "TITULO": "Teatro del Globo",
     "TITULO_EN": "Globe Theatre",
-    "REQUISITO_EN": "England - Globe Theatre"
+    "REQUISITO_EN": "England - Globe Theatre",
+    "ICONO": "./assets/icons/globe_theatre.png"
   },
   {
     "ID": "MAR-051",
@@ -992,7 +996,8 @@
     "REQUISITO": "Como Japón de Sengoku, completa el Castillo Himeji.",
     "TITULO": "Castillo Himeji",
     "TITULO_EN": "Himeji Castle",
-    "REQUISITO_EN": "Sengoku Japan - Himeji Castle"
+    "REQUISITO_EN": "Sengoku Japan - Himeji Castle",
+    "ICONO": "./assets/icons/himeji_castle.png"
   },
   {
     "ID": "CIV-001",

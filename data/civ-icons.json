@@ -44,5 +44,10 @@
   "TONGA": "./assets/icons/tongan.png",
   "Goryeo": "./assets/icons/goryeo.png",
   "Joseon": "./assets/icons/joseon.png",
-  "Choson": "./assets/icons/joseon.png"
+  "Choson": "./assets/icons/joseon.png",
+  "BABILONIA": "./assets/icons/babylon.png",
+  "GALIA": "./assets/icons/gauls.png",
+  "JAPON DE HEIAN": "./assets/icons/heian_japan.png",
+  "INGLATERRA": "./assets/icons/england.png",
+  "JAPON DE SENGOKU": "./assets/icons/sengoku_japan.png"
 }
