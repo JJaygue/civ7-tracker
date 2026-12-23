@@ -20,6 +20,7 @@ const ERA_ICONS = {
 const notesTimers = new Map();
 let searchTimer = null;
 let copyFeedbackTimer = null;
+let runSuggestion = null;
 
 const CATEGORY_I18N = {
   tutoriales: { es: "Tutoriales", en: "Tutorials" },
@@ -162,9 +163,16 @@ const I18N = {
     sortMeta: "Metas primero",
     sortPending: "Pendientes primero",
     sortRecent: "Completados recientes",
-    shortcutsHint: "Atajos: / buscar · Esc limpiar",
+    shortcutsHint: "Atajos: / buscar · Esc cerrar o limpiar",
+    searchShortcutTitle: "Buscar (atajo /)",
     onlyMeta: "★ Solo metas",
     onlyMetaTitle: "Mostrar solo metas",
+    onlyWithNotes: "Solo con notas",
+    onlyWithNotesTitle: "Mostrar solo desafíos con notas",
+    activityLabel: "Completados recientes",
+    activityAny: "Cualquier fecha",
+    activityToday: "Hoy",
+    activity7Days: "Últimos 7 días",
     resetBtn: "Limpiar",
     closeLabel: "Cerrar",
     autosave: "Guardado automático en este navegador",
@@ -202,6 +210,16 @@ const I18N = {
     planAnyLeader: "Cualquier líder",
     planAnyCiv: "Sin seleccionar",
     planIncludeMilestones: "Incluir hitos",
+    planOnlyCritical: "Solo retos críticos",
+    planOnlyCriticalTitle: "Mostrar solo retos críticos o competitivos",
+    planEraSensitive: "Exclusivo de esta era",
+    planCompetitive: "Primero en",
+    planSuggest: "Sugerir partida óptima",
+    planApplySuggestion: "Aplicar sugerencia",
+    planNoSuggestion: "No hay retos pendientes para recomendar.",
+    planSuggestionUnavailable: "No se pudo aplicar la sugerencia al catálogo actual.",
+    planSuggestionSummary: (count, xp) => `${count} retos pendientes · ${xp} XP confirmada`,
+    planSuggestionDetails: (leader, civs) => `Líder: ${leader} · Civilizaciones: ${civs}`,
     planCopy: "Copiar",
     planCopied: "Copiado ✓",
     planTotalLabel: n => `${n} pendientes`,
@@ -221,6 +239,8 @@ const I18N = {
     chipStatus: "Estado",
     chipMeta: "★ Solo metas",
     chipSearch: "Búsqueda",
+    chipNotes: "Solo con notas",
+    chipActivity: "Completados recientes",
     removeFilterLabel: label => `Quitar filtro ${label}`
   },
   en: {
@@ -344,9 +364,16 @@ const I18N = {
     sortMeta: "Targets first",
     sortPending: "Pending first",
     sortRecent: "Recently completed",
-    shortcutsHint: "Shortcuts: / search · Esc clear",
+    shortcutsHint: "Shortcuts: / search · Esc close or clear",
+    searchShortcutTitle: "Search (shortcut /)",
     onlyMeta: "★ Targets only",
     onlyMetaTitle: "Show targets only",
+    onlyWithNotes: "With notes only",
+    onlyWithNotesTitle: "Show challenges with notes only",
+    activityLabel: "Recently completed",
+    activityAny: "Any date",
+    activityToday: "Today",
+    activity7Days: "Last 7 days",
     resetBtn: "Clear",
     closeLabel: "Close",
     autosave: "Autosaved in this browser",
@@ -384,6 +411,16 @@ const I18N = {
     planAnyLeader: "Any leader",
     planAnyCiv: "None selected",
     planIncludeMilestones: "Include milestones",
+    planOnlyCritical: "Critical challenges only",
+    planOnlyCriticalTitle: "Show only era-sensitive or competitive challenges",
+    planEraSensitive: "Current age only",
+    planCompetitive: "First to",
+    planSuggest: "Suggest optimal run",
+    planApplySuggestion: "Apply suggestion",
+    planNoSuggestion: "No pending challenges to recommend.",
+    planSuggestionUnavailable: "The suggestion could not be applied to the current catalog.",
+    planSuggestionSummary: (count, xp) => `${count} pending challenges · ${xp} confirmed XP`,
+    planSuggestionDetails: (leader, civs) => `Leader: ${leader} · Civilizations: ${civs}`,
     planCopy: "Copy",
     planCopied: "Copied ✓",
     planTotalLabel: n => `${n} pending`,
@@ -403,6 +440,8 @@ const I18N = {
     chipStatus: "Status",
     chipMeta: "★ Targets only",
     chipSearch: "Search",
+    chipNotes: "With notes only",
+    chipActivity: "Recently completed",
     removeFilterLabel: label => `Remove filter ${label}`
   }
 };
@@ -454,7 +493,9 @@ const state = {
     era: "",
     origen: "",
     estado: "",
-    soloMeta: false
+    soloMeta: false,
+    soloNotas: false,
+    actividad: ""
   }
 };
 
@@ -470,6 +511,8 @@ const els = {
   search: document.getElementById("search-input"),
   sortSelect: document.getElementById("sort-select"),
   btnFilterMeta: document.getElementById("btn-filter-meta"),
+  btnFilterNotes: document.getElementById("btn-filter-notes"),
+  activityFilter: document.getElementById("activity-filter"),
   btnReset: document.getElementById("btn-reset-filters"),
   activeFilters: document.getElementById("active-filters"),
   resultsCount: document.getElementById("results-count"),
@@ -506,7 +549,13 @@ const els = {
   planCivMod: document.getElementById("plan-civ-mod"),
   planOnlyMeta: document.getElementById("plan-only-meta"),
   planIncludeMilestones: document.getElementById("plan-include-milestones"),
+  planOnlyCritical: document.getElementById("plan-only-critical"),
   planTotalCount: document.getElementById("plan-total-count"),
+  btnSuggestRun: document.getElementById("btn-suggest-run"),
+  planSuggestion: document.getElementById("plan-suggestion"),
+  planSuggestionSummary: document.getElementById("plan-suggestion-summary"),
+  planSuggestionDetails: document.getElementById("plan-suggestion-details"),
+  btnApplySuggestion: document.getElementById("btn-apply-suggestion"),
   btnGeneratePlan: document.getElementById("btn-generate-plan"),
   btnCopyPlan: document.getElementById("btn-copy-plan"),
   planList: document.getElementById("game-plan-list"),
@@ -646,6 +695,8 @@ function updateFilterCount() {
     filters.origen,
     filters.estado,
     filters.soloMeta,
+    filters.soloNotas,
+    filters.actividad,
     state.sortBy !== "id"
   ].filter(Boolean).length;
   els.filterCount.textContent = String(count);
@@ -707,6 +758,38 @@ function getEraDisplayName(eraKey) {
   const names = t().eraNames;
   const norm = normalizeEraKey(eraKey);
   return names[norm] || String(eraKey || names.todas);
+}
+
+function getLocalDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function getDateKeyDayNumber(dateKey) {
+  const value = String(dateKey || "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return NaN;
+  const [year, month, day] = value.split("-").map(Number);
+  const timestamp = Date.UTC(year, month - 1, day);
+  const parsed = new Date(timestamp);
+  if (
+    parsed.getUTCFullYear() !== year ||
+    parsed.getUTCMonth() !== month - 1 ||
+    parsed.getUTCDate() !== day
+  ) return NaN;
+  return timestamp / 86400000;
+}
+
+function matchesCompletionActivity(challenge, period, today = getLocalDateKey()) {
+  if (!period) return true;
+  if (!challenge.ESTADO) return false;
+  const completedDay = getDateKeyDayNumber(challenge.FECHA_COMPLETADO);
+  const todayDay = getDateKeyDayNumber(today);
+  if (!Number.isFinite(completedDay) || !Number.isFinite(todayDay)) return false;
+  if (period === "today") return completedDay === todayDay;
+  if (period === "7days") return completedDay <= todayDay && completedDay >= todayDay - 6;
+  return false;
 }
 
 function getCategoryDisplayName(rawCategory, challenge = null) {
@@ -855,7 +938,10 @@ function setSyncStatus(key, isError = false) {
 
 function hasActiveFilters() {
   const f = state.filters;
-  return Boolean(f.search.trim() || f.categoria || f.era || f.origen || f.estado || f.soloMeta);
+  return Boolean(
+    f.search.trim() || f.categoria || f.era || f.origen || f.estado ||
+    f.soloMeta || f.soloNotas || f.actividad
+  );
 }
 
 /* --- STORAGE --- */
@@ -1459,6 +1545,8 @@ function getFiltered() {
     if (state.filters.estado === "completed" && !d.ESTADO) return false;
     if (state.filters.estado === "pending" && d.ESTADO) return false;
     if (state.filters.soloMeta && !d.ES_META) return false;
+    if (state.filters.soloNotas && !String(d.NOTAS || "").trim()) return false;
+    if (!matchesCompletionActivity(d, state.filters.actividad)) return false;
     if (q) {
       const hay = normalizeText([
         d.ID,
@@ -1516,6 +1604,16 @@ function syncQuickFilterButtons() {
     els.btnFilterMeta.setAttribute("aria-pressed", String(metaOn));
   }
 
+  if (els.btnFilterNotes) {
+    const notesOn = Boolean(state.filters.soloNotas);
+    els.btnFilterNotes.classList.toggle("is-active", notesOn);
+    els.btnFilterNotes.setAttribute("aria-pressed", String(notesOn));
+  }
+
+  if (els.activityFilter && els.activityFilter.value !== state.filters.actividad) {
+    els.activityFilter.value = state.filters.actividad;
+  }
+
   if (els.sortSelect && els.sortSelect.value !== state.sortBy) {
     els.sortSelect.value = state.sortBy;
   }
@@ -1542,6 +1640,15 @@ function renderActiveFilterChips() {
   }
   if (state.filters.soloMeta) {
     chips.push({ key: "soloMeta", label: tr.chipMeta });
+  }
+  if (state.filters.soloNotas) {
+    chips.push({ key: "soloNotas", label: tr.chipNotes });
+  }
+  if (state.filters.actividad) {
+    const activityText = state.filters.actividad === "today"
+      ? tr.activityToday
+      : tr.activity7Days;
+    chips.push({ key: "actividad", label: `${tr.chipActivity}: ${activityText}` });
   }
   if (state.filters.search.trim()) {
     chips.push({ key: "search", label: `${tr.chipSearch}: "${state.filters.search.trim()}"` });
@@ -1767,13 +1874,17 @@ function renderAll(resetPage = false) {
 }
 
 function resetFilters() {
+  clearTimeout(searchTimer);
+  searchTimer = null;
   state.filters = {
     search: "",
     categoria: "",
     era: "",
     origen: "",
     estado: "",
-    soloMeta: false
+    soloMeta: false,
+    soloNotas: false,
+    actividad: ""
   };
   if (els.search) els.search.value = "";
   renderAll(true);
@@ -1889,6 +2000,169 @@ function isEraOrLater(challengeEra, selectedEra) {
   return chIdx >= selIdx;
 }
 
+function isCompetitiveChallenge(challenge) {
+  const text = normalizeText([
+    challenge?.DESCRIPCION,
+    challenge?.DESCRIPCION_EN,
+    challenge?.REQUISITO,
+    challenge?.REQUISITO_EN
+  ].join(" "));
+  return /\b(?:primero\s+en|first\s+to)\b/.test(text);
+}
+
+function getPlanCriticalTypes(challenge, selectedEra) {
+  const types = [];
+  const planEra = normalizeEraKey(selectedEra);
+  const challengeEra = normalizeEraKey(challenge?.ERA);
+  if (
+    planEra !== "todas" &&
+    challengeEra !== "todas" &&
+    challengeEra === planEra
+  ) types.push("era");
+  if (isCompetitiveChallenge(challenge)) types.push("competitive");
+  return types;
+}
+
+function sumPendingXP(challenges) {
+  return challenges.reduce((total, challenge) => {
+    if (challenge.ESTADO || challenge.XP === null || challenge.XP === undefined || challenge.XP === "") {
+      return total;
+    }
+    const xp = Number(challenge.XP);
+    return Number.isFinite(xp) && xp > 0 ? total + xp : total;
+  }, 0);
+}
+
+function compareSuggestionCandidates(a, b) {
+  return b.pendingCount - a.pendingCount ||
+    b.xp - a.xp ||
+    normalizeText(a.name).localeCompare(normalizeText(b.name), "en") ||
+    String(a.id).localeCompare(String(b.id), "en", { numeric: true, sensitivity: "base" });
+}
+
+function suggestOptimalRun(challenges, leaderCategoryKeys = [], { includeMilestones = false } = {}) {
+  const leaderCategories = new Set([...leaderCategoryKeys].map(normalizeText));
+  const leaderAliases = new Set(["lider", "lideres", "leader", "leaders"]);
+  const leaderGroups = new Map();
+  const civilizationPairs = new Map();
+  const eraNames = {
+    antiguedad: "ANTIGÜEDAD",
+    exploracion: "EXPLORACIÓN",
+    moderna: "MODERNA"
+  };
+
+  for (const challenge of challenges) {
+    const category = normalizeText(challenge.CATEGORIA);
+    let leader = "";
+    if (leaderAliases.has(category)) {
+      leader = String(challenge.SUBCATEGORIA || "").trim();
+    } else if (leaderCategories.has(category)) {
+      leader = String(challenge.CATEGORIA || "").trim();
+    }
+    if (leader) {
+      let candidate = leaderGroups.get(normalizeText(leader));
+      if (!candidate) {
+        candidate = { name: leader, ids: [], pending: [] };
+        leaderGroups.set(normalizeText(leader), candidate);
+      }
+      candidate.ids.push(String(challenge.ID || ""));
+      if (!challenge.ESTADO && isEraOrLater(challenge.ERA, "ANTIGÜEDAD")) {
+        candidate.pending.push(challenge);
+      }
+    }
+
+    const era = normalizeEraKey(challenge.ERA);
+    if (!eraNames[era]) continue;
+    const isCivilization = category === "civilizacion" || category === "civilization";
+    const isWonder = category === "maravillas" || category === "wonders";
+    if (
+      (!isCivilization || !String(challenge.ID || "").startsWith("CIV-")) &&
+      (!isWonder || !String(challenge.ID || "").startsWith("MAR-"))
+    ) continue;
+
+    const subcategory = String(challenge.SUBCATEGORIA || "").trim();
+    const subcategoryKey = normalizeText(subcategory);
+    if (!subcategoryKey) continue;
+    const pairKey = `${era}|${subcategoryKey}`;
+    let pair = civilizationPairs.get(pairKey);
+    if (!pair) {
+      pair = {
+        era,
+        subcategory,
+        labelEs: String(challenge.SUBCATEGORIA_ES || challenge.SUBCATEGORY_ES || "").trim(),
+        labelEn: String(challenge.SUBCATEGORIA_EN || challenge.SUBCATEGORY_EN || "").trim(),
+        civilizations: [],
+        wonders: []
+      };
+      civilizationPairs.set(pairKey, pair);
+    }
+    if (isCivilization) pair.civilizations.push(challenge);
+    if (isWonder) pair.wonders.push(challenge);
+  }
+
+  const leaders = [...leaderGroups.values()]
+    .map(candidate => ({
+      name: candidate.name,
+      id: candidate.ids.sort()[0] || candidate.name,
+      pendingCount: candidate.pending.length,
+      xp: sumPendingXP(candidate.pending)
+    }))
+    .sort(compareSuggestionCandidates);
+  if (!leaders.length) return null;
+
+  const civilizations = {};
+  for (const era of Object.keys(eraNames)) {
+    const candidates = [...civilizationPairs.values()]
+      .filter(pair => pair.era === era && pair.civilizations.length && pair.wonders.length)
+      .map(pair => {
+        const pending = [...pair.civilizations, ...pair.wonders].filter(challenge => !challenge.ESTADO);
+        const civ = pair.civilizations.slice().sort((a, b) =>
+          String(a.ID).localeCompare(String(b.ID), "en", { numeric: true })
+        )[0];
+        const wonder = pair.wonders.slice().sort((a, b) =>
+          String(a.ID).localeCompare(String(b.ID), "en", { numeric: true })
+        )[0];
+        return {
+          era,
+          subcategory: pair.subcategory,
+          labelEs: pair.labelEs || pair.subcategory,
+          labelEn: pair.labelEn || pair.subcategory,
+          id: [civ.ID, wonder.ID].sort().join("|"),
+          pendingCount: pending.length,
+          xp: sumPendingXP(pending)
+        };
+      })
+      .sort(compareSuggestionCandidates);
+    if (!candidates.length) return null;
+    civilizations[era] = candidates[0];
+  }
+
+  const pendingCount = leaders[0].pendingCount +
+    Object.values(civilizations).reduce((total, candidate) => total + candidate.pendingCount, 0);
+  const sharedChallenges = challenges.filter(challenge => {
+    const category = normalizeText(challenge.CATEGORIA);
+    const isTutorialOrFeat =
+      category === "tutoriales" || category === "tutorials" ||
+      category === "hazanas" || category === "feats";
+    const isMilestone = category === "hitos" || category === "milestones";
+    return !challenge.ESTADO &&
+      (isTutorialOrFeat || (includeMilestones && isMilestone)) &&
+      isEraOrLater(challenge.ERA, "ANTIGÜEDAD");
+  });
+  const sharedCount = sharedChallenges.length;
+  if (pendingCount + sharedCount === 0) return null;
+
+  return {
+    leader: leaders[0].name,
+    leaderId: leaders[0].id,
+    civilizations,
+    pendingCount: pendingCount + sharedCount,
+    xp: leaders[0].xp +
+      Object.values(civilizations).reduce((total, candidate) => total + candidate.xp, 0) +
+      sumPendingXP(sharedChallenges)
+  };
+}
+
 function buildRunGroups({
   leader = "",
   era = "",
@@ -1896,7 +2170,8 @@ function buildRunGroups({
   civExp = "",
   civMod = "",
   onlyMeta = false,
-  includeMilestones = false
+  includeMilestones = false,
+  onlyCritical = false
 } = {}) {
   const tr = t();
   const leaderKey = normalizeText(leader);
@@ -1907,6 +2182,7 @@ function buildRunGroups({
   const pending = getMergedChallenges().filter(ch => {
     if (ch.ESTADO) return false;
     if (onlyMeta && !ch.ES_META) return false;
+    if (onlyCritical && !getPlanCriticalTypes(ch, era).length) return false;
     return true;
   });
 
@@ -2052,7 +2328,10 @@ function renderRunGroups() {
   };
   savePlanConfig(cfg);
 
-  const groups = buildRunGroups(cfg);
+  const groups = buildRunGroups({
+    ...cfg,
+    onlyCritical: Boolean(els.planOnlyCritical?.checked)
+  });
   const totalCount = groups.reduce((acc, g) => acc + g.items.length, 0);
   if (els.planTotalCount) {
     els.planTotalCount.textContent = t().planTotalLabel(totalCount);
@@ -2074,6 +2353,9 @@ function renderRunGroups() {
           const eraBadge = ch.ERA
             ? `<span class="badge badge-era plan-era-badge">${eraIcon ? `<img class="badge-icon" src="${escapeHtml(eraIcon)}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ""}${escapeHtml(getEraDisplayName(ch.ERA))}</span>`
             : "";
+          const criticalBadges = getPlanCriticalTypes(ch, cfg.era)
+            .map(type => `<span class="plan-critical-badge plan-critical-badge--${type}">${escapeHtml(type === "era" ? t().planEraSensitive : t().planCompetitive)}</span>`)
+            .join("");
 
           return `
             <li class="plan-item">
@@ -2085,6 +2367,7 @@ function renderRunGroups() {
                 <div class="plan-item-head">
                   <strong>${escapeHtml(ch.ID)}${star}</strong>
                   ${eraBadge}
+                  ${criticalBadges}
                 </div>
                 <span class="plan-item-title">${escapeHtml(req)}</span>
                 ${showDesc ? `<p class="plan-item-desc">${escapeHtml(desc)}</p>` : ""}
@@ -2101,6 +2384,72 @@ function renderRunGroups() {
       </li>
     `;
   }).join("");
+}
+
+function getLeaderCategoryKeys() {
+  return [...state.tipoByCategory.entries()]
+    .filter(([, type]) => type === "LIDER")
+    .map(([category]) => category);
+}
+
+function renderPlanSuggestion(suggestion, unavailable = false) {
+  if (!els.planSuggestion) return;
+  const tr = t();
+  els.planSuggestion.hidden = false;
+  if (!suggestion) {
+    if (els.planSuggestionSummary) {
+      els.planSuggestionSummary.textContent = unavailable ? tr.planSuggestionUnavailable : tr.planNoSuggestion;
+    }
+    if (els.planSuggestionDetails) els.planSuggestionDetails.textContent = "";
+    if (els.btnApplySuggestion) els.btnApplySuggestion.hidden = true;
+    return;
+  }
+
+  const civLabels = ERA_ORDER.map(era => {
+    const civ = suggestion.civilizations[era];
+    const label = state.lang === "en" ? civ.labelEn : civ.labelEs;
+    return `${getEraDisplayName(era)}: ${label}`;
+  });
+  if (els.planSuggestionSummary) {
+    els.planSuggestionSummary.textContent = tr.planSuggestionSummary(suggestion.pendingCount, suggestion.xp);
+  }
+  if (els.planSuggestionDetails) {
+    els.planSuggestionDetails.textContent = tr.planSuggestionDetails(
+      getCategoryDisplayName(suggestion.leader),
+      civLabels.join(" · ")
+    );
+  }
+  if (els.btnApplySuggestion) els.btnApplySuggestion.hidden = false;
+}
+
+function applyOptimalRunSuggestion() {
+  runSuggestion = suggestOptimalRun(getMergedChallenges(), getLeaderCategoryKeys(), {
+    includeMilestones: Boolean(els.planIncludeMilestones?.checked)
+  });
+  if (!runSuggestion) {
+    renderPlanSuggestion(null);
+    return;
+  }
+
+  populateRunSelectors();
+  const values = [
+    [els.planLeader, runSuggestion.leader],
+    [els.planCivAnt, runSuggestion.civilizations.antiguedad.subcategory],
+    [els.planCivExp, runSuggestion.civilizations.exploracion.subcategory],
+    [els.planCivMod, runSuggestion.civilizations.moderna.subcategory]
+  ];
+  if (values.some(([select, value]) => !select || ![...select.options].some(option => option.value === value))) {
+    runSuggestion = null;
+    renderPlanSuggestion(null, true);
+    return;
+  }
+
+  els.planEra.value = "ANTIGÜEDAD";
+  values.forEach(([select, value]) => { select.value = value; });
+  if (els.planOnlyMeta) els.planOnlyMeta.checked = false;
+  if (els.planOnlyCritical) els.planOnlyCritical.checked = false;
+  renderRunGroups();
+  renderPlanSuggestion(runSuggestion);
 }
 
 /* --- EVENTS --- */
@@ -2162,6 +2511,16 @@ function bindEvents() {
     renderAll(true);
   });
 
+  els.btnFilterNotes?.addEventListener("click", () => {
+    state.filters.soloNotas = !state.filters.soloNotas;
+    renderAll(true);
+  });
+
+  els.activityFilter?.addEventListener("change", () => {
+    state.filters.actividad = els.activityFilter.value;
+    renderAll(true);
+  });
+
   els.btnReset?.addEventListener("click", resetFilters);
 
   els.btnLoadMore?.addEventListener("click", () => {
@@ -2213,6 +2572,9 @@ function bindEvents() {
       if (els.planModal?.open) {
         populateRunSelectors();
         renderRunGroups();
+        if (els.planSuggestion && !els.planSuggestion.hidden) {
+          renderPlanSuggestion(runSuggestion);
+        }
       }
     });
   });
@@ -2240,7 +2602,7 @@ function bindEvents() {
     const chip = e.target.closest("[data-clear]");
     if (!chip) return;
     const key = chip.dataset.clear;
-    if (key === "soloMeta") state.filters.soloMeta = false;
+    if (key === "soloMeta" || key === "soloNotas") state.filters[key] = false;
     else if (key === "search") {
       state.filters.search = "";
       if (els.search) els.search.value = "";
@@ -2297,7 +2659,7 @@ function bindEvents() {
     const checked = e.target.checked;
     updateEntry(id, {
       estado: checked,
-      fecha_completado: checked ? new Date().toISOString().slice(0, 10) : ""
+      fecha_completado: checked ? getLocalDateKey() : ""
     });
     renderProgress();
     renderGrid();
@@ -2357,26 +2719,27 @@ function bindEvents() {
 
   /* --- KEYBOARD SHORTCUTS --- */
   document.addEventListener("keydown", e => {
-    if (els.planModal?.open) {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        els.planModal.close();
-      }
-      return;
-    }
-
     if (e.key === "Escape") {
+      const openDialog = document.querySelector("dialog[open]");
+      if (openDialog) {
+        e.preventDefault();
+        openDialog.close();
+        return;
+      }
+
       if (els.sidebar?.classList.contains("is-open")) {
         e.preventDefault();
         setSidebarOpen(false);
         return;
       }
-      if (els.actionsPanel && !els.actionsPanel.hidden) {
+      if (!desktopMedia.matches && els.actionsPanel && !els.actionsPanel.hidden) {
         e.preventDefault();
         setActionsOpen(false, true);
         return;
       }
     }
+
+    if (document.querySelector("dialog[open]")) return;
 
     if (e.key === "Tab" && els.sidebar?.classList.contains("is-open")) {
       const focusable = [...els.sidebar.querySelectorAll(
@@ -2410,20 +2773,20 @@ function bindEvents() {
     }
 
     if (e.key === "Escape") {
-      if (document.activeElement === els.search) {
+      const searchFocused = document.activeElement === els.search;
+      if (els.search && (searchFocused || (els.search.value && !isTyping))) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
         if (els.search.value) {
           els.search.value = "";
           state.filters.search = "";
           renderAll(true);
-        } else {
-          els.search.blur();
         }
+        if (searchFocused) els.search.blur();
         return;
       }
 
-      if (!isTyping && hasActiveFilters()) {
-        resetFilters();
-      }
+      if (!isTyping && hasActiveFilters()) resetFilters();
     }
   });
 
@@ -2439,9 +2802,18 @@ function bindEvents() {
   els.planModal?.addEventListener("click", e => {
     if (e.target === els.planModal) els.planModal.close();
   });
-  [els.planLeader, els.planEra, els.planCivAnt, els.planCivExp, els.planCivMod, els.planOnlyMeta, els.planIncludeMilestones]
+  [els.planLeader, els.planEra, els.planCivAnt, els.planCivExp, els.planCivMod, els.planOnlyMeta, els.planIncludeMilestones, els.planOnlyCritical]
     .filter(Boolean)
     .forEach(el => el.addEventListener("change", renderRunGroups));
+
+  els.btnSuggestRun?.addEventListener("click", () => {
+    runSuggestion = suggestOptimalRun(getMergedChallenges(), getLeaderCategoryKeys(), {
+      includeMilestones: Boolean(els.planIncludeMilestones?.checked)
+    });
+    renderPlanSuggestion(runSuggestion);
+  });
+
+  els.btnApplySuggestion?.addEventListener("click", applyOptimalRunSuggestion);
 
   els.btnCopyPlan?.addEventListener("click", async () => {
     const lines = [];
@@ -2480,7 +2852,7 @@ function bindEvents() {
     const checked = chk.checked;
     if (!updateEntry(id, {
       estado: checked,
-      fecha_completado: checked ? new Date().toISOString().slice(0, 10) : ""
+      fecha_completado: checked ? getLocalDateKey() : ""
     })) {
       chk.checked = !checked;
       chk.closest(".plan-item")?.classList.toggle("is-done", !checked);

@@ -66,6 +66,10 @@ globalThis.__civ7Test = {
   restoreProgressBackup,
   normalizeAssetPath,
   isEraOrLater,
+  isCompetitiveChallenge,
+  getPlanCriticalTypes,
+  getLocalDateKey,
+  suggestOptimalRun,
   buildRunGroups,
   getFiltered,
   renderGrid
@@ -401,6 +405,111 @@ test("Run Planner era logic preserves inclusive ALL behavior and filters Ada by 
   assert.ok(plannerCounts[0] >= plannerCounts[1]);
   assert.ok(plannerCounts[1] >= plannerCounts[2]);
   summary.adaRunPlannerCounts = plannerCounts;
+});
+
+test("optimal run suggestions prioritize pending challenges, break ties deterministically, and return empty at zero", () => {
+  const { api } = createAppHarness();
+  const fixture = [];
+  const add = (ID, CATEGORIA, SUBCATEGORIA, ERA, XP, ESTADO = false, extra = {}) => {
+    fixture.push({ ID, CATEGORIA, SUBCATEGORIA, ERA, XP, ESTADO, ...extra });
+  };
+  add("LID-ADA-001", "ADA", "", "ANTIGÜEDAD", 0);
+  add("LID-ADA-002", "ADA", "", "MODERNA", 0);
+  add("LID-ZETA-001", "ZETA", "", "ANTIGÜEDAD", 0);
+  add("TUT-001", "TUTORIALES", "", "ANTIGÜEDAD", 0);
+
+  const addPair = (suffix, name, era, wonderXp, civDone = false, wonderDone = false) => {
+    add(`CIV-${suffix}`, "CIVILIZACION", name.toUpperCase(), era, undefined, civDone, {
+      SUBCATEGORIA_ES: name,
+      SUBCATEGORIA_EN: name
+    });
+    add(`MAR-${suffix}`, "MARAVILLAS", name.toUpperCase(), era, wonderXp, wonderDone, {
+      SUBCATEGORIA_ES: name,
+      SUBCATEGORIA_EN: name
+    });
+  };
+  addPair("901", "Alpha", "ANTIGÜEDAD", 50);
+  addPair("902", "Delta", "ANTIGÜEDAD", 75);
+  addPair("903", "Gamma", "ANTIGÜEDAD", 75);
+  addPair("904", "Beta", "ANTIGÜEDAD", 200, true);
+  addPair("905", "Explora", "EXPLORACIÓN", 50);
+  addPair("906", "Modern", "MODERNA", 50);
+
+  const categories = ["ADA", "ZETA"];
+  const first = api.suggestOptimalRun(fixture, categories);
+  const second = api.suggestOptimalRun(fixture, categories);
+  assert.deepEqual(first, second);
+  assert.equal(first.leader, "ADA");
+  assert.equal(first.civilizations.antiguedad.subcategory, "DELTA");
+  assert.equal(first.civilizations.antiguedad.pendingCount, 2);
+  assert.equal(first.civilizations.antiguedad.xp, 75);
+  assert.equal(first.pendingCount, 9);
+  assert.equal(first.xp, 175);
+  assert.equal(api.suggestOptimalRun(fixture.map(challenge => ({ ...challenge, ESTADO: true })), categories), null);
+});
+
+test("competitive challenge detection recognizes Spanish and English First-to objectives", () => {
+  const { api } = createAppHarness();
+  assert.equal(api.isCompetitiveChallenge({ REQUISITO: "(Primero en) Construye una maravilla." }), true);
+  assert.equal(api.isCompetitiveChallenge({ DESCRIPCION_EN: "(First to) Build 7 Wonders." }), true);
+  assert.equal(api.isCompetitiveChallenge({ REQUISITO: "Completa cuatro triunfos mayores." }), false);
+  assert.deepEqual(
+    Array.from(api.getPlanCriticalTypes({
+      ERA: "ANTIGÜEDAD",
+      REQUISITO_EN: "(First to) Build 7 Wonders."
+    }, "ANTIGÜEDAD")),
+    ["era", "competitive"]
+  );
+  assert.deepEqual(
+    Array.from(api.getPlanCriticalTypes({ ERA: "TODAS", DESCRIPCION: "(Primero en) ..." }, "ANTIGÜEDAD")),
+    ["competitive"]
+  );
+});
+
+test("notes and recent-completion filters combine with search, category, and status", () => {
+  const { api } = createAppHarness();
+  const dateOffset = days => {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    return api.getLocalDateKey(date);
+  };
+  api.state.catalog = [
+    { ID: "TEST-01", CATEGORIA: "CIVILIZACION", REQUISITO: "needle one", ERA: "ANTIGÜEDAD" },
+    { ID: "TEST-02", CATEGORIA: "CIVILIZACION", REQUISITO: "needle two", ERA: "ANTIGÜEDAD" },
+    { ID: "TEST-03", CATEGORIA: "MARAVILLAS", REQUISITO: "needle three", ERA: "ANTIGÜEDAD" },
+    { ID: "TEST-04", CATEGORIA: "CIVILIZACION", REQUISITO: "needle four", ERA: "ANTIGÜEDAD" },
+    { ID: "TEST-05", CATEGORIA: "CIVILIZACION", REQUISITO: "needle five", ERA: "ANTIGÜEDAD" }
+  ];
+  api.state.progressMap = new Map([
+    ["TEST-01", { estado: true, fecha_completado: dateOffset(0), notas: "needle today" }],
+    ["TEST-02", { estado: true, fecha_completado: dateOffset(-6), notas: "needle this week" }],
+    ["TEST-03", { estado: true, fecha_completado: dateOffset(-8), notas: "needle older" }],
+    ["TEST-04", { estado: false, fecha_completado: dateOffset(0), notas: "needle pending" }],
+    ["TEST-05", { estado: true, fecha_completado: dateOffset(-1), notas: "   " }]
+  ]);
+  api.state.filters = {
+    search: "needle",
+    categoria: "",
+    era: "",
+    origen: "",
+    estado: "",
+    soloMeta: false,
+    soloNotas: true,
+    actividad: ""
+  };
+
+  assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), [
+    "TEST-01", "TEST-02", "TEST-03", "TEST-04"
+  ]);
+  api.state.filters.actividad = "today";
+  assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), ["TEST-01"]);
+  api.state.filters.actividad = "7days";
+  assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), ["TEST-01", "TEST-02"]);
+  api.state.filters.soloNotas = false;
+  api.state.filters.categoria = "CIVILIZACION";
+  assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), [
+    "TEST-01", "TEST-02", "TEST-05"
+  ]);
 });
 
 test("cloud payload sanitizer rejects unsafe shapes and filters invalid progress records", () => {
