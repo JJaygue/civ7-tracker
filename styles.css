@@ -523,7 +523,6 @@ textarea:focus-visible {
   width: 100%;
   min-width: 0;
   min-height: 44px;
-  margin-top: 0.15rem;
   padding: 0.55rem 0.75rem;
   border: 1px solid rgba(227, 190, 104, 0.28);
   border-radius: var(--radius-md);
