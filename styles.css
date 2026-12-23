@@ -2271,3 +2271,181 @@ select {
   }
 }
 
+/* --- SHARE CARD AND CHANGELOG --- */
+.btn-changelog {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.changelog-indicator {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.14);
+}
+
+.statistics-head-actions,
+.share-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.statistics-head-actions .btn,
+.share-card-actions .btn {
+  min-height: 42px;
+}
+
+.share-card-modal,
+.changelog-modal {
+  max-height: min(90dvh, 900px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.share-card-modal {
+  width: min(1100px, 96vw);
+  max-width: 96vw;
+}
+
+.share-card-modal[open],
+.changelog-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.share-card-modal::backdrop,
+.changelog-modal::backdrop {
+  background: rgba(5, 8, 14, 0.74);
+  backdrop-filter: blur(4px);
+}
+
+.share-card-head,
+.changelog-modal-head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface);
+}
+
+.share-card-head h2,
+.changelog-modal-head h2 {
+  min-width: 0;
+  margin: 0;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.share-card-preview {
+  max-width: 100%;
+  padding: 0.85rem;
+  overflow: auto;
+  background: rgba(9, 13, 20, 0.55);
+}
+
+.share-card-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.share-card-actions {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.share-card-status {
+  margin: 0;
+  padding: 0.55rem 1rem 0;
+  color: var(--ok);
+  font-size: 0.8rem;
+}
+
+.share-card-status.is-error {
+  color: #ffc0c0;
+}
+
+.changelog-modal {
+  width: min(560px, calc(100vw - 2rem));
+}
+
+.changelog-content {
+  padding: 0.9rem 1.1rem 1.1rem;
+  overflow-y: auto;
+}
+
+.changelog-entry-meta {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.changelog-entry ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.changelog-entry li {
+  padding-left: 0.15rem;
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 640px) {
+  .statistics-head-actions {
+    gap: 0.35rem;
+  }
+
+  .statistics-head-actions .btn:not(.btn-icon) {
+    min-height: 40px;
+    padding-inline: 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .share-card-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 100dvh;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .share-card-preview {
+    padding: 0.6rem;
+  }
+
+  .share-card-actions {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .changelog-modal {
+    width: min(560px, calc(100vw - 1.5rem));
+    max-height: 86dvh;
+  }
+}
+

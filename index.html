@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary" />
   <title>Civ VII · Desafíos</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=20261223g" />
+  <link rel="stylesheet" href="./styles.css?v=20261223h" />
 </head>
 <body>
   <header class="topbar">
@@ -69,6 +69,10 @@
             </button>
           </div>
           <button type="button" class="btn btn-secondary" id="btn-open-statistics" data-i18n="statisticsBtn">Estadísticas</button>
+          <button type="button" class="btn btn-secondary btn-changelog" id="btn-open-changelog" aria-label="Abrir novedades" title="Abrir novedades">
+            <span data-i18n="changelogBtn">Novedades</span>
+            <span id="changelog-indicator" class="changelog-indicator" aria-hidden="true" hidden></span>
+          </button>
           <button type="button" class="btn btn-secondary" id="btn-export" data-i18n="exportBtn">Exportar JSON</button>
           <button type="button" class="btn btn-secondary" id="btn-restore-backup" data-i18n="restoreBackup" disabled>Restaurar copia</button>
           <label class="btn btn-primary" for="input-import">
@@ -367,9 +371,35 @@
   <dialog id="statistics-modal" class="statistics-modal" aria-labelledby="statistics-title">
     <div class="statistics-modal-head">
       <h2 id="statistics-title" data-i18n="statisticsTitle">Estadísticas</h2>
-      <button type="button" class="btn btn-secondary btn-icon" id="btn-close-statistics" data-i18n-aria="statsClose" data-i18n-title="statsClose" aria-label="Cerrar estadísticas" title="Cerrar estadísticas">✕</button>
+      <div class="statistics-head-actions">
+        <button type="button" class="btn btn-primary" id="btn-share-progress" data-i18n="shareBtn">Compartir progreso</button>
+        <button type="button" class="btn btn-secondary btn-icon" id="btn-close-statistics" data-i18n-aria="statsClose" data-i18n-title="statsClose" aria-label="Cerrar estadísticas" title="Cerrar estadísticas">✕</button>
+      </div>
     </div>
     <div id="statistics-content" class="statistics-content"></div>
+  </dialog>
+
+  <dialog id="share-card-modal" class="share-card-modal" aria-labelledby="share-card-title">
+    <div class="share-card-head">
+      <h2 id="share-card-title" data-i18n="shareTitle">Tarjeta de progreso</h2>
+      <button type="button" class="btn btn-secondary btn-icon" id="btn-close-share-card" data-i18n-aria="shareClose" data-i18n-title="shareClose" aria-label="Cerrar vista previa" title="Cerrar vista previa">✕</button>
+    </div>
+    <p id="share-card-status" class="share-card-status" role="status" aria-live="polite" hidden></p>
+    <div class="share-card-preview">
+      <canvas id="share-card-canvas" width="1200" height="630" role="img" aria-label="Vista previa de tarjeta compartible"></canvas>
+    </div>
+    <div class="share-card-actions">
+      <button type="button" class="btn btn-secondary" id="btn-copy-share-card" data-i18n="shareCopy">Copiar imagen</button>
+      <button type="button" class="btn btn-primary" id="btn-download-share-card" data-i18n="shareDownload">Descargar PNG</button>
+    </div>
+  </dialog>
+
+  <dialog id="changelog-modal" class="changelog-modal" aria-labelledby="changelog-title">
+    <div class="changelog-modal-head">
+      <h2 id="changelog-title" data-i18n="changelogTitle">Novedades</h2>
+      <button type="button" class="btn btn-secondary btn-icon" id="btn-close-changelog" data-i18n-aria="changelogClose" data-i18n-title="changelogClose" aria-label="Cerrar novedades" title="Cerrar novedades">✕</button>
+    </div>
+    <div id="changelog-content" class="changelog-content"></div>
   </dialog>
 
   <dialog id="sync-conflict-dialog" class="sync-dialog" aria-labelledby="sync-conflict-title" aria-describedby="sync-conflict-body">
@@ -402,7 +432,7 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=20261223g" defer></script>
+  <script src="./app.js?v=20261223h" defer></script>
   <script type="module" src="./sync.js?v=20261222b"></script>
 </body>
 </html>

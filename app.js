@@ -2,6 +2,7 @@ const STORAGE_KEY = "civ7_local_progress_v1";
 const LANG_STORAGE_KEY = "civ7_lang_v1";
 const PLAN_STORAGE_KEY = "civ7_game_plan_v1";
 const COLLECTION_STORAGE_KEY = "civ7_collection_v1";
+const CHANGELOG_STORAGE_KEY = "civ7_changelog_seen_v1";
 const SORT_STORAGE_KEY = "civ7_sort_v1";
 const BACKUP_STORAGE_KEY = "civ7_local_progress_backup_v1";
 const QUARANTINE_STORAGE_KEY = "civ7_local_progress_quarantine_v1";
@@ -17,11 +18,28 @@ const ERA_ICONS = {
   exploracion: "./assets/icons/exploration.png",
   moderna: "./assets/icons/modern_age.png"
 };
+const APP_CHANGELOG_VERSION = "2026-12-23.3";
+const APP_CHANGELOG_ENTRIES = Object.freeze([{
+  date: "2026-12-23",
+  es: [
+    "Se añadieron cinco civilizaciones y sus maravillas asociadas con iconos.",
+    "El Run Planner sugiere partidas óptimas y destaca retos sensibles a la Era.",
+    "Mi colección alterna entre juego base y DLC; Estadísticas recalcula progreso, XP y actividad.",
+    "Comparte el progreso con una tarjeta PNG descargable."
+  ],
+  en: [
+    "Added five civilizations and their associated wonders with icons.",
+    "The Run Planner suggests optimal runs and highlights era-sensitive challenges.",
+    "My collection switches between base game and DLC; Statistics recalculates progress, XP, and activity.",
+    "Share your progress with a downloadable PNG card."
+  ]
+}]);
 
 const notesTimers = new Map();
 let searchTimer = null;
 let copyFeedbackTimer = null;
 let runSuggestion = null;
+let currentShareCardData = null;
 
 const CATEGORY_I18N = {
   tutoriales: { es: "Tutoriales", en: "Tutorials" },
@@ -241,6 +259,23 @@ const I18N = {
     statisticsBtn: "Estadísticas",
     statisticsTitle: "Estadísticas",
     statsClose: "Cerrar estadísticas",
+    changelogBtn: "Novedades",
+    changelogBtnAria: "Abrir novedades",
+    changelogUnseenAria: "Abrir novedades sin leer",
+    changelogTitle: "Novedades",
+    changelogClose: "Cerrar novedades",
+    changelogVersion: version => `Versión ${version}`,
+    shareBtn: "Compartir progreso",
+    shareTitle: "Tarjeta de progreso",
+    shareClose: "Cerrar vista previa",
+    shareDownload: "Descargar PNG",
+    shareCopy: "Copiar imagen",
+    shareCopySuccess: "Imagen copiada al portapapeles.",
+    shareCopyUnavailable: "Este navegador no permite copiar imágenes aquí. Puedes descargar el PNG.",
+    shareCopyFailed: "No se pudo copiar la imagen. Puedes descargar el PNG.",
+    shareDownloadFailed: "No se pudo generar el PNG. Vuelve a intentarlo.",
+    shareRenderFailed: "No se pudo dibujar la tarjeta de progreso.",
+    sharePreviewAria: "Vista previa de tarjeta compartible",
     statsXpTitle: "XP confirmada",
     statsXpNote: "El total de XP incluye solo desafíos con recompensa de XP confirmada.",
     statsXpProgress: "Progreso de XP",
@@ -475,6 +510,23 @@ const I18N = {
     statisticsBtn: "Statistics",
     statisticsTitle: "Statistics",
     statsClose: "Close statistics",
+    changelogBtn: "What's new",
+    changelogBtnAria: "Open what's new",
+    changelogUnseenAria: "Open unread updates",
+    changelogTitle: "What's new",
+    changelogClose: "Close what's new",
+    changelogVersion: version => `Version ${version}`,
+    shareBtn: "Share progress",
+    shareTitle: "Progress card",
+    shareClose: "Close preview",
+    shareDownload: "Download PNG",
+    shareCopy: "Copy image",
+    shareCopySuccess: "Image copied to the clipboard.",
+    shareCopyUnavailable: "This browser cannot copy images here. You can download the PNG.",
+    shareCopyFailed: "Could not copy the image. You can download the PNG.",
+    shareDownloadFailed: "Could not create the PNG. Please try again.",
+    shareRenderFailed: "Could not draw the progress card.",
+    sharePreviewAria: "Shareable card preview",
     statsXpTitle: "Confirmed XP",
     statsXpNote: "Total XP includes only challenges with a confirmed XP reward.",
     statsXpProgress: "XP progress",
@@ -622,6 +674,18 @@ const els = {
   statisticsModal: document.getElementById("statistics-modal"),
   btnCloseStatistics: document.getElementById("btn-close-statistics"),
   statisticsContent: document.getElementById("statistics-content"),
+  btnShareProgress: document.getElementById("btn-share-progress"),
+  shareModal: document.getElementById("share-card-modal"),
+  btnCloseShareCard: document.getElementById("btn-close-share-card"),
+  shareCanvas: document.getElementById("share-card-canvas"),
+  shareCardStatus: document.getElementById("share-card-status"),
+  btnCopyShare: document.getElementById("btn-copy-share-card"),
+  btnDownloadShare: document.getElementById("btn-download-share-card"),
+  btnOpenChangelog: document.getElementById("btn-open-changelog"),
+  changelogIndicator: document.getElementById("changelog-indicator"),
+  changelogModal: document.getElementById("changelog-modal"),
+  btnCloseChangelog: document.getElementById("btn-close-changelog"),
+  changelogContent: document.getElementById("changelog-content"),
   planModal: document.getElementById("game-plan-modal"),
   btnClosePlan: document.getElementById("btn-close-plan"),
   planLeader: document.getElementById("plan-leader"),
@@ -1033,6 +1097,377 @@ function calculateCollectionStats(challenges, options = {}) {
     activity: calculateActivityStats(challenges, options),
     milestones: calculateMilestoneStats(challenges)
   };
+}
+
+function shouldShowChangelogNotice({ storedVersion, currentVersion, hasPriorProgress }) {
+  return Boolean(hasPriorProgress) && String(storedVersion || "") !== String(currentVersion || "");
+}
+
+function buildShareCardData(challenges, {
+  lang = "es",
+  collectionMode = "all",
+  today = getLocalDateKey()
+} = {}) {
+  const language = lang === "en" ? "en" : "es";
+  const date = Number.isFinite(getDateKeyDayNumber(today)) ? String(today) : getLocalDateKey();
+  const copy = language === "en"
+    ? {
+        title: "Civ VII · Challenges",
+        collection: collectionMode === "base" ? "Base game only" : "Full collection (Base + DLC)",
+        labels: {
+          global: "GLOBAL PROGRESS",
+          completed: "CHALLENGES COMPLETED",
+          xp: "CONFIRMED XP",
+          eras: "PROGRESS BY AGE",
+          milestones: "HIGHLIGHTS",
+          categories: "Categories/leaders at 100%",
+          civilizations: "Civilizations completed",
+          wonders: "Wonders completed",
+          currentStreak: "Current streak",
+          bestStreak: "Best streak",
+          streakSummary: "Current / best streak",
+          days: "days",
+          eraNames: {
+            antiguedad: "Antiquity",
+            exploracion: "Exploration",
+            moderna: "Modern",
+            todas: "All"
+          }
+        }
+      }
+    : {
+        title: "Civ VII · Desafíos",
+        collection: collectionMode === "base" ? "Solo juego base" : "Colección completa (Base + DLC)",
+        labels: {
+          global: "PROGRESO GLOBAL",
+          completed: "DESAFÍOS COMPLETADOS",
+          xp: "XP CONFIRMADA",
+          eras: "PROGRESO POR ERA",
+          milestones: "HITOS DESTACADOS",
+          categories: "Categorías/líderes al 100%",
+          civilizations: "Civilizaciones completadas",
+          wonders: "Maravillas completadas",
+          currentStreak: "Racha actual",
+          bestStreak: "Mejor racha",
+          streakSummary: "Racha actual / mejor",
+          days: "días",
+          eraNames: {
+            antiguedad: "Antigüedad",
+            exploracion: "Exploración",
+            moderna: "Moderna",
+            todas: "Todas"
+          }
+        }
+      };
+  const activeChallenges = filterChallengesByCollection(challenges, collectionMode);
+  const stats = calculateCollectionStats(activeChallenges, { today: date });
+  const eraBars = ERA_ORDER.map(key => {
+    const eraChallenges = activeChallenges.filter(challenge => normalizeEraKey(challenge.ERA) === key);
+    const completed = eraChallenges.filter(challenge => challenge.ESTADO).length;
+    return {
+      key,
+      label: copy.labels.eraNames[key],
+      completed,
+      total: eraChallenges.length,
+      percent: eraChallenges.length ? Math.round((completed / eraChallenges.length) * 100) : 0
+    };
+  });
+  eraBars.push({
+    key: "todas",
+    label: copy.labels.eraNames.todas,
+    completed: stats.xp.completed,
+    total: stats.xp.total,
+    percent: stats.xp.completionPercent
+  });
+
+  return {
+    language,
+    title: copy.title,
+    collection: copy.collection,
+    date,
+    filename: `civ7-tracker-progress-${date}.png`,
+    footer: "jjaygue.github.io/civ7-tracker",
+    labels: copy.labels,
+    progress: {
+      completed: stats.xp.completed,
+      total: stats.xp.total,
+      percent: stats.xp.completionPercent
+    },
+    xp: {
+      earned: stats.xp.xpEarned,
+      total: stats.xp.xpTotal,
+      percent: stats.xp.xpPercent
+    },
+    eras: eraBars,
+    milestones: {
+      completedCategories: stats.milestones.completedCategories,
+      totalCategories: stats.milestones.totalCategories,
+      completedCivilizations: stats.milestones.completedCivilizations,
+      totalCivilizations: stats.milestones.totalCivilizations,
+      completedWonders: stats.milestones.completedWonders,
+      totalWonders: stats.milestones.totalWonders
+    },
+    streaks: {
+      current: stats.activity.currentStreak,
+      best: stats.activity.bestStreak
+    }
+  };
+}
+
+function drawShareCard(canvas, card) {
+  if (!canvas) throw new Error("Missing share-card canvas");
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("2D canvas is unavailable");
+
+  const roundedRect = (x, y, width, height, radius, fill, stroke = "") => {
+    const r = Math.min(radius, width / 2, height / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + width, y, x + width, y + height, r);
+    ctx.arcTo(x + width, y + height, x, y + height, r);
+    ctx.arcTo(x, y + height, x, y, r);
+    ctx.arcTo(x, y, x + width, y, r);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  };
+  const drawText = (text, x, y, font, color, maxWidth, align = "left") => {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.fillText(String(text), x, y, maxWidth);
+  };
+  const formatNumber = value => new Intl.NumberFormat(card.language === "en" ? "en" : "es", {
+    maximumFractionDigits: 1
+  }).format(value);
+  const drawBar = (x, y, width, height, percent) => {
+    roundedRect(x, y, width, height, height / 2, "#1e2b42");
+    const fillWidth = Math.max(0, Math.min(width, width * percent / 100));
+    if (fillWidth > 0) roundedRect(x, y, fillWidth, height, height / 2, "#e3be68");
+  };
+
+  const background = ctx.createLinearGradient(0, 0, 1200, 630);
+  background.addColorStop(0, "#111825");
+  background.addColorStop(0.55, "#090d14");
+  background.addColorStop(1, "#142035");
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, 1200, 630);
+  ctx.fillStyle = "rgba(227, 190, 104, 0.06)";
+  ctx.beginPath();
+  ctx.arc(1080, 48, 190, 0, Math.PI * 2);
+  ctx.fill();
+  roundedRect(48, 42, 1104, 576, 24, "rgba(9, 13, 20, 0.28)", "rgba(227, 190, 104, 0.24)");
+
+  drawText(card.title, 80, 91, "700 34px system-ui, -apple-system, 'Segoe UI', sans-serif", "#eef2f7", 760);
+  drawText(card.collection, 82, 122, "500 17px system-ui, -apple-system, 'Segoe UI', sans-serif", "#98a6bd", 760);
+  drawText(card.date, 1120, 89, "600 16px ui-monospace, SFMono-Regular, Consolas, monospace", "#e3be68", 250, "right");
+
+  roundedRect(72, 151, 1056, 164, 18, "#111825", "rgba(148, 163, 184, 0.2)");
+  drawText(card.labels.global, 100, 188, "700 13px system-ui, sans-serif", "#98a6bd", 300);
+  drawText(`${card.progress.percent}%`, 98, 272, "700 72px system-ui, -apple-system, 'Segoe UI', sans-serif", "#e3be68", 300);
+
+  ctx.fillStyle = "rgba(148, 163, 184, 0.25)";
+  ctx.fillRect(420, 179, 1, 108);
+  ctx.fillRect(785, 179, 1, 108);
+  drawText(card.labels.completed, 458, 201, "700 13px system-ui, sans-serif", "#98a6bd", 300);
+  drawText(`${formatNumber(card.progress.completed)} / ${formatNumber(card.progress.total)}`, 458, 247, "700 34px system-ui, -apple-system, 'Segoe UI', sans-serif", "#eef2f7", 300);
+  drawText(card.labels.xp, 825, 201, "700 13px system-ui, sans-serif", "#98a6bd", 260);
+  drawText(`${formatNumber(card.xp.earned)} / ${formatNumber(card.xp.total)} XP`, 825, 247, "700 27px system-ui, -apple-system, 'Segoe UI', sans-serif", "#eef2f7", 265);
+  drawBar(458, 270, 590, 9, card.progress.percent);
+
+  roundedRect(72, 337, 650, 222, 18, "#111825", "rgba(148, 163, 184, 0.2)");
+  roundedRect(744, 337, 384, 222, 18, "#111825", "rgba(148, 163, 184, 0.2)");
+  drawText(card.labels.eras, 98, 377, "700 15px system-ui, sans-serif", "#e3be68", 590);
+  card.eras.forEach((era, index) => {
+    const y = 414 + index * 34;
+    drawText(era.label, 98, y + 5, "600 14px system-ui, sans-serif", "#eef2f7", 165);
+    drawBar(278, y - 7, 330, 12, era.percent);
+    drawText(`${era.percent}%`, 674, y + 5, "700 14px system-ui, sans-serif", "#e3be68", 40, "right");
+  });
+  drawText(card.labels.milestones, 770, 377, "700 15px system-ui, sans-serif", "#e3be68", 335);
+  const milestoneRows = [
+    [card.labels.categories, `${card.milestones.completedCategories} / ${card.milestones.totalCategories}`],
+    [card.labels.civilizations, `${card.milestones.completedCivilizations} / ${card.milestones.totalCivilizations}`],
+    [card.labels.wonders, `${card.milestones.completedWonders} / ${card.milestones.totalWonders}`],
+    [card.labels.streakSummary, `${card.streaks.current} / ${card.streaks.best} ${card.labels.days}`]
+  ];
+  milestoneRows.forEach(([label, value], index) => {
+    const y = 415 + index * 34;
+    drawText(label, 770, y, "500 13px system-ui, sans-serif", "#98a6bd", 225);
+    drawText(value, 1100, y, "700 13px system-ui, sans-serif", "#eef2f7", 105, "right");
+  });
+
+  ctx.fillStyle = "rgba(148, 163, 184, 0.2)";
+  ctx.fillRect(80, 576, 1040, 1);
+  drawText(card.footer, 82, 603, "500 13px system-ui, sans-serif", "#98a6bd", 600);
+  drawText("Civ VII Tracker", 1118, 603, "600 13px system-ui, sans-serif", "#e3be68", 250, "right");
+}
+
+function getSavedChangelogVersion() {
+  try {
+    return localStorage.getItem(CHANGELOG_STORAGE_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+function hasStoredProgressSnapshot() {
+  try {
+    return localStorage.getItem(STORAGE_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+function recordCurrentChangelogVersion() {
+  try {
+    localStorage.setItem(CHANGELOG_STORAGE_KEY, APP_CHANGELOG_VERSION);
+    renderChangelogButton();
+    return true;
+  } catch {
+    setSyncStatus("saveError", true);
+    showStorageNotice("storageWriteError");
+    renderChangelogButton();
+    return false;
+  }
+}
+
+function renderChangelogButton() {
+  const unseen = shouldShowChangelogNotice({
+    storedVersion: getSavedChangelogVersion(),
+    currentVersion: APP_CHANGELOG_VERSION,
+    hasPriorProgress: hasStoredProgressSnapshot()
+  });
+  if (els.changelogIndicator) els.changelogIndicator.hidden = !unseen;
+  if (els.btnOpenChangelog) {
+    const ariaLabel = unseen ? t().changelogUnseenAria : t().changelogBtnAria;
+    els.btnOpenChangelog.setAttribute("aria-label", ariaLabel);
+    els.btnOpenChangelog.title = ariaLabel;
+  }
+  return unseen;
+}
+
+function initializeChangelogNotice() {
+  const hasPriorProgress = hasStoredProgressSnapshot();
+  let storedVersion = getSavedChangelogVersion();
+  if (!hasPriorProgress && storedVersion !== APP_CHANGELOG_VERSION) {
+    recordCurrentChangelogVersion();
+    storedVersion = getSavedChangelogVersion();
+  }
+  return renderChangelogButton() ||
+    shouldShowChangelogNotice({
+      storedVersion,
+      currentVersion: APP_CHANGELOG_VERSION,
+      hasPriorProgress
+    });
+}
+
+function renderChangelog() {
+  if (!els.changelogContent) return;
+  const locale = state.lang === "en" ? "en" : "es";
+  const tr = t();
+  els.changelogContent.innerHTML = APP_CHANGELOG_ENTRIES.map(entry => {
+    const [year, month, day] = entry.date.split("-").map(Number);
+    const dateLabel = new Intl.DateTimeFormat(locale, {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC"
+    }).format(new Date(Date.UTC(year, month - 1, day)));
+    const points = entry[locale] || entry.en;
+    return `<article class="changelog-entry">
+      <p class="changelog-entry-meta">${escapeHtml(dateLabel)} · ${escapeHtml(tr.changelogVersion(APP_CHANGELOG_VERSION))}</p>
+      <ul>${points.map(point => `<li>${escapeHtml(point)}</li>`).join("")}</ul>
+    </article>`;
+  }).join("");
+}
+
+function setShareCardStatus(message, isError = false) {
+  if (!els.shareCardStatus) return;
+  els.shareCardStatus.textContent = message;
+  els.shareCardStatus.classList.toggle("is-error", isError);
+  els.shareCardStatus.hidden = !message;
+}
+
+function renderShareCard() {
+  if (!els.shareCanvas) return false;
+  const card = buildShareCardData(getActiveChallenges(), {
+    lang: state.lang,
+    collectionMode: state.collectionMode,
+    today: getLocalDateKey()
+  });
+  try {
+    drawShareCard(els.shareCanvas, card);
+    currentShareCardData = card;
+    els.shareCanvas.setAttribute("aria-label", [
+      card.title,
+      card.collection,
+      `${card.progress.percent}%`,
+      `${card.progress.completed} / ${card.progress.total}`,
+      `${card.xp.earned} / ${card.xp.total} XP`
+    ].join(". "));
+    setShareCardStatus("");
+    if (els.btnDownloadShare) els.btnDownloadShare.disabled = false;
+    if (els.btnCopyShare) els.btnCopyShare.disabled = false;
+    return true;
+  } catch {
+    currentShareCardData = null;
+    setShareCardStatus(t().shareRenderFailed, true);
+    if (els.btnDownloadShare) els.btnDownloadShare.disabled = true;
+    if (els.btnCopyShare) els.btnCopyShare.disabled = true;
+    return false;
+  }
+}
+
+function downloadShareCard() {
+  if (!currentShareCardData || !els.shareCanvas) return;
+  try {
+    const dataUrl = els.shareCanvas.toDataURL("image/png");
+    const link = document.createElement("a");
+    link.href = dataUrl;
+    link.download = currentShareCardData.filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setShareCardStatus("");
+  } catch {
+    setShareCardStatus(t().shareDownloadFailed, true);
+  }
+}
+
+async function copyShareCardImage() {
+  if (!currentShareCardData || !els.shareCanvas) return;
+  if (
+    !navigator.clipboard ||
+    typeof navigator.clipboard.write !== "function" ||
+    typeof ClipboardItem === "undefined"
+  ) {
+    setShareCardStatus(t().shareCopyUnavailable, true);
+    return;
+  }
+  try {
+    const blob = await new Promise((resolve, reject) => {
+      try {
+        els.shareCanvas.toBlob(result => {
+          if (result) resolve(result);
+          else reject(new Error("Canvas did not produce a PNG blob"));
+        }, "image/png");
+      } catch (error) {
+        reject(error);
+      }
+    });
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    setShareCardStatus(t().shareCopySuccess);
+  } catch {
+    setShareCardStatus(t().shareCopyFailed, true);
+  }
 }
 
 function getCategoryDisplayName(rawCategory, challenge = null) {
@@ -1739,6 +2174,7 @@ function applyStaticTranslations() {
   renderStorageNotice();
 
   setSyncStatus(state.syncStatus.key, state.syncStatus.isError);
+  renderChangelogButton();
 
   if (state.initError && els.resultsCount) {
     els.resultsCount.textContent = `${tr.missingJsonHint} (${state.initError})`;
@@ -2220,6 +2656,7 @@ function renderAll(resetPage = false) {
   renderActiveFilterChips();
   renderProgress();
   renderGrid();
+  if (els.shareModal?.open) renderShareCard();
 }
 
 function setCollectionMode(mode) {
@@ -2887,6 +3324,27 @@ function bindEvents() {
     if (e.target === els.statisticsModal) els.statisticsModal.close();
   });
 
+  els.btnShareProgress?.addEventListener("click", () => {
+    renderShareCard();
+    els.shareModal?.showModal?.();
+  });
+  els.btnCloseShareCard?.addEventListener("click", () => els.shareModal?.close?.());
+  els.shareModal?.addEventListener("click", e => {
+    if (e.target === els.shareModal) els.shareModal.close();
+  });
+  els.btnDownloadShare?.addEventListener("click", downloadShareCard);
+  els.btnCopyShare?.addEventListener("click", copyShareCardImage);
+
+  els.btnOpenChangelog?.addEventListener("click", () => {
+    renderChangelog();
+    els.changelogModal?.showModal?.();
+  });
+  els.btnCloseChangelog?.addEventListener("click", () => els.changelogModal?.close?.());
+  els.changelogModal?.addEventListener("click", e => {
+    if (e.target === els.changelogModal) els.changelogModal.close();
+  });
+  els.changelogModal?.addEventListener("close", recordCurrentChangelogVersion);
+
   els.sortSelect?.addEventListener("change", () => {
     state.sortBy = els.sortSelect.value;
     try {
@@ -3414,6 +3872,7 @@ async function init() {
 
   loadProgress();
   applyStaticTranslations();
+  initializeChangelogNotice();
   syncResponsiveControls();
   bindEvents();
 

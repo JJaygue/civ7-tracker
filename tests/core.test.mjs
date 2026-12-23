@@ -74,6 +74,12 @@ globalThis.__civ7Test = {
   calculateActivityStats,
   calculateMilestoneStats,
   calculateCollectionStats,
+  buildShareCardData,
+  shouldShowChangelogNotice,
+  APP_CHANGELOG_VERSION,
+  CHANGELOG_STORAGE_KEY,
+  initializeChangelogNotice,
+  recordCurrentChangelogVersion,
   getActiveChallenges,
   setCollectionMode,
   suggestOptimalRun,
@@ -661,6 +667,117 @@ test("daily activity aggregates local dates, streaks, and months while ignoring 
   assert.equal(api.calculateActivityStats([], { today: "2026-03-10" }).datedCompletions, 0);
   assert.equal(api.calculateActivityStats([], { today: "2026-03-10" }).bestStreak, 0);
   assert.deepEqual(Array.from(api.calculateActivityStats([], { today: "2026-03-10" }).months, month => month.count), Array(12).fill(0));
+});
+
+test("share-card data localizes metrics and recalculates era, XP, milestone, and collection totals", () => {
+  const { api } = createAppHarness();
+  const fixture = [
+    { ID: "LID-BASE-001", CATEGORIA: "Leader A", ORIGEN: "BASE", ERA: "ANTIGÜEDAD", XP: 10, ESTADO: true, FECHA_COMPLETADO: "2026-12-23" },
+    { ID: "LID-BASE-002", CATEGORIA: "Leader A", ORIGEN: "BASE", ERA: "ANTIGÜEDAD", XP: 20, ESTADO: true, FECHA_COMPLETADO: "2026-12-22" },
+    { ID: "CIV-901", CATEGORIA: "CIVILIZACION", ORIGEN: "BASE", ERA: "ANTIGÜEDAD", ESTADO: true, FECHA_COMPLETADO: "2026-12-23" },
+    { ID: "MAR-901", CATEGORIA: "MARAVILLAS", ORIGEN: "BASE", ERA: "ANTIGÜEDAD", XP: 50, ESTADO: true, FECHA_COMPLETADO: "2026-12-23" },
+    { ID: "CIV-902", CATEGORIA: "CIVILIZACION", ORIGEN: "BASE", ERA: "EXPLORACIÓN", ESTADO: false },
+    { ID: "MAR-902", CATEGORIA: "MARAVILLAS", ORIGEN: "BASE", ERA: "EXPLORACIÓN", XP: 0, ESTADO: true, FECHA_COMPLETADO: "2026-12-21" },
+    { ID: "LID-DLC-001", CATEGORIA: "Leader DLC", ORIGEN: "DLC", ERA: "MODERNA", XP: 100, ESTADO: false },
+    { ID: "CIV-903", CATEGORIA: "CIVILIZACION", ORIGEN: "DLC", ERA: "MODERNA", ESTADO: true, FECHA_COMPLETADO: "2026-12-22" },
+    { ID: "MAR-903", CATEGORIA: "MARAVILLAS", ORIGEN: "DLC", ERA: "MODERNA", XP: 75, ESTADO: false }
+  ];
+  const allEs = api.buildShareCardData(fixture, {
+    lang: "es",
+    collectionMode: "all",
+    today: "2026-12-23"
+  });
+  const baseEs = api.buildShareCardData(fixture, {
+    lang: "es",
+    collectionMode: "base",
+    today: "2026-12-23"
+  });
+  const allEn = api.buildShareCardData(fixture, {
+    lang: "en",
+    collectionMode: "all",
+    today: "2026-12-23"
+  });
+  const baseEn = api.buildShareCardData(fixture, {
+    lang: "en",
+    collectionMode: "base",
+    today: "2026-12-23"
+  });
+
+  assert.equal(allEs.title, "Civ VII · Desafíos");
+  assert.equal(allEs.collection, "Colección completa (Base + DLC)");
+  assert.equal(baseEs.collection, "Solo juego base");
+  assert.equal(allEs.filename, "civ7-tracker-progress-2026-12-23.png");
+  assert.equal(allEs.footer, "jjaygue.github.io/civ7-tracker");
+  assert.deepEqual(JSON.parse(JSON.stringify(allEs.progress)), { completed: 6, total: 9, percent: 67 });
+  assert.deepEqual(JSON.parse(JSON.stringify(baseEs.progress)), { completed: 5, total: 6, percent: 83 });
+  assert.deepEqual(JSON.parse(JSON.stringify(allEs.xp)), { earned: 80, total: 255, percent: 31 });
+  assert.deepEqual(JSON.parse(JSON.stringify(baseEs.xp)), { earned: 80, total: 80, percent: 100 });
+  assert.deepEqual(
+    Array.from(allEs.eras, era => [era.key, era.label, era.completed, era.total, era.percent]),
+    [
+      ["antiguedad", "Antigüedad", 4, 4, 100],
+      ["exploracion", "Exploración", 1, 2, 50],
+      ["moderna", "Moderna", 1, 3, 33],
+      ["todas", "Todas", 6, 9, 67]
+    ]
+  );
+  assert.deepEqual(
+    Array.from(baseEs.eras, era => [era.key, era.completed, era.total, era.percent]),
+    [
+      ["antiguedad", 4, 4, 100],
+      ["exploracion", 1, 2, 50],
+      ["moderna", 0, 0, 0],
+      ["todas", 5, 6, 83]
+    ]
+  );
+  assert.equal(allEs.milestones.completedCategories, 1);
+  assert.equal(allEs.milestones.totalCategories, 4);
+  assert.equal(baseEs.milestones.completedCategories, 2);
+  assert.equal(baseEs.milestones.totalCategories, 3);
+  assert.equal(allEs.milestones.completedCivilizations, 2);
+  assert.equal(allEs.milestones.totalCivilizations, 3);
+  assert.equal(baseEs.milestones.completedWonders, 2);
+  assert.equal(baseEs.milestones.totalWonders, 2);
+  assert.deepEqual(JSON.parse(JSON.stringify(allEs.streaks)), { current: 3, best: 3 });
+  assert.equal(allEn.title, "Civ VII · Challenges");
+  assert.equal(allEn.collection, "Full collection (Base + DLC)");
+  assert.equal(baseEn.collection, "Base game only");
+  assert.equal(allEn.labels.eraNames.antiguedad, "Antiquity");
+  assert.equal(allEn.labels.categories, "Categories/leaders at 100%");
+  assert.equal(baseEn.labels.streakSummary, "Current / best streak");
+});
+
+test("changelog notice is versioned, quiet for first visits, and excluded from sync payload", () => {
+  const { api: returningApi, values: returningValues } = createAppHarness({
+    civ7_local_progress_v1: JSON.stringify({ "KNOWN-001": { estado: true } }),
+    civ7_changelog_seen_v1: "2026-12-22.2"
+  });
+  assert.equal(returningApi.shouldShowChangelogNotice({
+    storedVersion: "2026-12-22.2",
+    currentVersion: returningApi.APP_CHANGELOG_VERSION,
+    hasPriorProgress: true
+  }), true);
+  assert.equal(returningApi.shouldShowChangelogNotice({
+    storedVersion: returningApi.APP_CHANGELOG_VERSION,
+    currentVersion: returningApi.APP_CHANGELOG_VERSION,
+    hasPriorProgress: true
+  }), false);
+  assert.equal(returningApi.shouldShowChangelogNotice({
+    storedVersion: "",
+    currentVersion: returningApi.APP_CHANGELOG_VERSION,
+    hasPriorProgress: false
+  }), false);
+
+  assert.equal(returningApi.initializeChangelogNotice(), true);
+  assert.equal(returningValues.get("civ7_changelog_seen_v1"), "2026-12-22.2");
+  assert.equal(returningApi.recordCurrentChangelogVersion(), true);
+  assert.equal(returningValues.get("civ7_changelog_seen_v1"), returningApi.APP_CHANGELOG_VERSION);
+  assert.deepEqual(Object.keys(returningApi.getSyncLocalSnapshot()), ["progress", "planner"]);
+
+  const { api: newUserApi, values: newUserValues } = createAppHarness();
+  assert.equal(newUserApi.initializeChangelogNotice(), false);
+  assert.equal(newUserValues.get("civ7_changelog_seen_v1"), newUserApi.APP_CHANGELOG_VERSION);
+  assert.deepEqual(Object.keys(newUserApi.getSyncLocalSnapshot()), ["progress", "planner"]);
 });
 
 test("cloud payload sanitizer rejects unsafe shapes and filters invalid progress records", () => {
