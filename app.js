@@ -647,6 +647,7 @@ const els = {
   sortSelect: document.getElementById("sort-select"),
   btnFilterMeta: document.getElementById("btn-filter-meta"),
   btnFilterNotes: document.getElementById("btn-filter-notes"),
+  activityControl: document.getElementById("activity-filter-control"),
   activityFilter: document.getElementById("activity-filter"),
   btnReset: document.getElementById("btn-reset-filters"),
   activeFilters: document.getElementById("active-filters"),
@@ -849,7 +850,7 @@ function updateFilterCount() {
     filters.estado,
     filters.soloMeta,
     filters.soloNotas,
-    filters.actividad,
+    getEffectiveCompletionActivity(filters.estado, filters.actividad),
     state.sortBy !== "id"
   ].filter(Boolean).length;
   els.filterCount.textContent = String(count);
@@ -943,6 +944,21 @@ function matchesCompletionActivity(challenge, period, today = getLocalDateKey())
   if (period === "today") return completedDay === todayDay;
   if (period === "7days") return completedDay <= todayDay && completedDay >= todayDay - 6;
   return false;
+}
+
+function shouldShowRecentCompletionFilter(status) {
+  return status === "completed";
+}
+
+function getEffectiveCompletionActivity(status, activity) {
+  return shouldShowRecentCompletionFilter(status) ? activity : "";
+}
+
+function setStatusFilter(status) {
+  state.filters.estado = status;
+  if (!shouldShowRecentCompletionFilter(status)) {
+    state.filters.actividad = "";
+  }
 }
 
 function filterChallengesByCollection(challenges, mode = "all") {
@@ -1661,7 +1677,7 @@ function hasActiveFilters() {
   const f = state.filters;
   return Boolean(
     f.search.trim() || f.categoria || f.era || f.origen || f.estado ||
-    f.soloMeta || f.soloNotas || f.actividad
+    f.soloMeta || f.soloNotas || getEffectiveCompletionActivity(f.estado, f.actividad)
   );
 }
 
@@ -2272,7 +2288,10 @@ function getFiltered() {
     if (state.filters.estado === "pending" && d.ESTADO) return false;
     if (state.filters.soloMeta && !d.ES_META) return false;
     if (state.filters.soloNotas && !String(d.NOTAS || "").trim()) return false;
-    if (!matchesCompletionActivity(d, state.filters.actividad)) return false;
+    if (!matchesCompletionActivity(
+      d,
+      getEffectiveCompletionActivity(state.filters.estado, state.filters.actividad)
+    )) return false;
     if (q) {
       const hay = normalizeText([
         d.ID,
@@ -2326,6 +2345,10 @@ function syncQuickFilterButtons() {
     btn.setAttribute("aria-pressed", String(on));
   });
 
+  const showRecentCompletions = shouldShowRecentCompletionFilter(activeStatus);
+  if (els.activityControl) els.activityControl.hidden = !showRecentCompletions;
+  if (!showRecentCompletions) state.filters.actividad = "";
+
   if (els.btnFilterMeta) {
     const metaOn = Boolean(state.filters.soloMeta);
     els.btnFilterMeta.classList.toggle("is-active", metaOn);
@@ -2372,8 +2395,12 @@ function renderActiveFilterChips() {
   if (state.filters.soloNotas) {
     chips.push({ key: "soloNotas", label: tr.chipNotes });
   }
-  if (state.filters.actividad) {
-    const activityText = state.filters.actividad === "today"
+  const activityFilter = getEffectiveCompletionActivity(
+    state.filters.estado,
+    state.filters.actividad
+  );
+  if (activityFilter) {
+    const activityText = activityFilter === "today"
       ? tr.activityToday
       : tr.activity7Days;
     chips.push({ key: "actividad", label: `${tr.chipActivity}: ${activityText}` });
@@ -3436,7 +3463,10 @@ function bindEvents() {
   });
 
   els.activityFilter?.addEventListener("change", () => {
-    state.filters.actividad = els.activityFilter.value;
+    state.filters.actividad = getEffectiveCompletionActivity(
+      state.filters.estado,
+      els.activityFilter.value
+    );
     renderAll(true);
   });
 
@@ -3469,7 +3499,7 @@ function bindEvents() {
 
   document.querySelectorAll(".status-btn[data-status]").forEach(btn => {
     btn.addEventListener("click", () => {
-      state.filters.estado = btn.dataset.status;
+      setStatusFilter(btn.dataset.status);
       renderAll(true);
     });
   });

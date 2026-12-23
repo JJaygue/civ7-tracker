@@ -123,6 +123,9 @@ globalThis.__civ7Test = {
   recordCurrentChangelogVersion,
   getActiveChallenges,
   setCollectionMode,
+  shouldShowRecentCompletionFilter,
+  getEffectiveCompletionActivity,
+  setStatusFilter,
   suggestOptimalRun,
   buildRunGroups,
   getFiltered,
@@ -521,6 +524,62 @@ test("competitive challenge detection recognizes Spanish and English First-to ob
   );
 });
 
+test("recent-completion controls are enabled only for completed status and clear on exit", () => {
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const control = html.match(/<label\b(?=[^>]*id="activity-filter-control")[^>]*>/);
+  assert.ok(control, "recent-completion filter control should exist");
+  assert.match(control[0], /\shidden(?:\s|>)/, "control should start hidden");
+
+  const { api } = createAppHarness();
+  assert.equal(api.shouldShowRecentCompletionFilter(""), false);
+  assert.equal(api.shouldShowRecentCompletionFilter("pending"), false);
+  assert.equal(api.shouldShowRecentCompletionFilter("completed"), true);
+  assert.equal(api.getEffectiveCompletionActivity("", "today"), "");
+  assert.equal(api.getEffectiveCompletionActivity("pending", "7days"), "");
+  assert.equal(api.getEffectiveCompletionActivity("completed", "today"), "today");
+
+  api.state.catalog = [
+    { ID: "DONE-TODAY", CATEGORIA: "CIVILIZACION", ERA: "ANTIGÜEDAD" },
+    { ID: "DONE-OLD", CATEGORIA: "CIVILIZACION", ERA: "ANTIGÜEDAD" },
+    { ID: "PENDING", CATEGORIA: "CIVILIZACION", ERA: "ANTIGÜEDAD" }
+  ];
+  const today = api.getLocalDateKey();
+  const oldDate = new Date();
+  oldDate.setDate(oldDate.getDate() - 8);
+  api.state.progressMap = new Map([
+    ["DONE-TODAY", { estado: true, fecha_completado: today }],
+    ["DONE-OLD", { estado: true, fecha_completado: api.getLocalDateKey(oldDate) }],
+    ["PENDING", { estado: false, fecha_completado: today }]
+  ]);
+  api.state.filters = {
+    search: "",
+    categoria: "",
+    era: "",
+    origen: "",
+    estado: "completed",
+    soloMeta: false,
+    soloNotas: false,
+    actividad: "today"
+  };
+  assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), ["DONE-TODAY"]);
+
+  api.setStatusFilter("");
+  assert.equal(api.state.filters.actividad, "");
+  assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), [
+    "DONE-OLD", "DONE-TODAY", "PENDING"
+  ]);
+  api.state.filters.actividad = "today";
+  assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), [
+    "DONE-OLD", "DONE-TODAY", "PENDING"
+  ], "a stale activity filter must not affect the all-status listing");
+
+  api.setStatusFilter("pending");
+  assert.equal(api.state.filters.actividad, "");
+  assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), ["PENDING"]);
+  api.state.filters.actividad = "today";
+  assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), ["PENDING"]);
+});
+
 test("notes and recent-completion filters combine with search, category, and status", () => {
   const { api } = createAppHarness();
   const dateOffset = days => {
@@ -547,14 +606,14 @@ test("notes and recent-completion filters combine with search, category, and sta
     categoria: "",
     era: "",
     origen: "",
-    estado: "",
+    estado: "completed",
     soloMeta: false,
     soloNotas: true,
     actividad: ""
   };
 
   assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), [
-    "TEST-01", "TEST-02", "TEST-03", "TEST-04"
+    "TEST-01", "TEST-02", "TEST-03"
   ]);
   api.state.filters.actividad = "today";
   assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), ["TEST-01"]);

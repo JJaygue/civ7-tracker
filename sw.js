@@ -1,4 +1,4 @@
-const CACHE_NAME = "civ7-tracker-v20261223i";
+const CACHE_NAME = "civ7-tracker-v20261223j";
 const SHELL_FILES = [
   "./",
   "./index.html",
