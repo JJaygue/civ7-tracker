@@ -69,10 +69,18 @@ globalThis.__civ7Test = {
   isCompetitiveChallenge,
   getPlanCriticalTypes,
   getLocalDateKey,
+  filterChallengesByCollection,
+  calculateXpStats,
+  calculateActivityStats,
+  calculateMilestoneStats,
+  calculateCollectionStats,
+  getActiveChallenges,
+  setCollectionMode,
   suggestOptimalRun,
   buildRunGroups,
   getFiltered,
-  renderGrid
+  renderGrid,
+  getSyncLocalSnapshot
 };`,
     context,
     { filename: sourcePath }
@@ -510,6 +518,149 @@ test("notes and recent-completion filters combine with search, category, and sta
   assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), [
     "TEST-01", "TEST-02", "TEST-05"
   ]);
+});
+
+test("base-game collection filters progress and recommendations without changing saved DLC progress", () => {
+  const { api, values } = createAppHarness();
+  api.state.catalog = [
+    { ID: "BASE-DONE", CATEGORIA: "TUTORIALES", ORIGEN: "BASE", XP: 10, ERA: "ANTIGÜEDAD" },
+    { ID: "BASE-PENDING", CATEGORIA: "TUTORIALES", ORIGEN: "BASE", XP: 20, ERA: "ANTIGÜEDAD" },
+    { ID: "DLC-DONE", CATEGORIA: "TUTORIALES", ORIGEN: "DLC", XP: 90, ERA: "ANTIGÜEDAD" }
+  ];
+  api.state.progressMap = new Map([
+    ["BASE-DONE", { estado: false, notas: "" }],
+    ["BASE-PENDING", { estado: false, notas: "" }],
+    ["DLC-DONE", { estado: true, fecha_completado: "2026-03-10", notas: "DLC note" }]
+  ]);
+  const savedProgressBefore = JSON.stringify(Object.fromEntries(api.state.progressMap));
+
+  api.setCollectionMode("base");
+  const baseChallenges = Array.from(api.getActiveChallenges());
+  const baseStats = api.calculateCollectionStats(baseChallenges, { today: "2026-03-10" });
+  assert.deepEqual(baseChallenges.map(challenge => challenge.ID), ["BASE-DONE", "BASE-PENDING"]);
+  assert.equal(baseStats.xp.total, 2);
+  assert.equal(baseStats.xp.completed, 0);
+  assert.equal(baseStats.xp.completionPercent, 0);
+  assert.equal(baseStats.milestones.totalCivilizations, 0);
+  const baseCatalogMilestones = api.calculateMilestoneStats(api.filterChallengesByCollection(challenges, "base"));
+  const allCatalogMilestones = api.calculateMilestoneStats(challenges);
+  assert.equal(baseCatalogMilestones.totalCivilizations, 30);
+  assert.equal(baseCatalogMilestones.totalWonders, 30);
+  assert.equal(allCatalogMilestones.totalCivilizations, 50);
+  assert.equal(allCatalogMilestones.totalWonders, 50);
+  assert.deepEqual(Array.from(api.getFiltered(), challenge => challenge.ID), ["BASE-DONE", "BASE-PENDING"]);
+  assert.equal(api.state.progressMap.get("DLC-DONE").notas, "DLC note");
+  assert.equal(api.state.progressMap.get("DLC-DONE").estado, true);
+  assert.equal(values.get("civ7_collection_v1"), "base");
+  assert.deepEqual(Object.keys(api.getSyncLocalSnapshot()), ["progress", "planner"]);
+  assert.equal(JSON.stringify(Object.fromEntries(api.state.progressMap)), savedProgressBefore);
+
+  const run = [];
+  const add = (ID, CATEGORIA, SUBCATEGORIA, ERA, ORIGEN, EXTRA = {}) => {
+    run.push({ ID, CATEGORIA, SUBCATEGORIA, ERA, ORIGEN, ESTADO: false, ...EXTRA });
+  };
+  add("LID-BASE-001", "Base Leader", "", "ANTIGÜEDAD", "BASE");
+  add("LID-DLC-001", "DLC Leader", "", "ANTIGÜEDAD", "DLC");
+  add("LID-DLC-002", "DLC Leader", "", "MODERNA", "DLC");
+  for (const [era, suffix] of [["ANTIGÜEDAD", "101"], ["EXPLORACIÓN", "102"], ["MODERNA", "103"]]) {
+    add(`CIV-${suffix}`, "CIVILIZACION", "Z BASE", era, "BASE", {
+      SUBCATEGORIA_ES: "Z Base",
+      SUBCATEGORIA_EN: "Z Base"
+    });
+    add(`MAR-${suffix}`, "MARAVILLAS", "Z BASE", era, "BASE");
+    add(`CIV-${Number(suffix) + 100}`, "CIVILIZACION", "A DLC", era, "DLC", {
+      SUBCATEGORIA_ES: "A DLC",
+      SUBCATEGORIA_EN: "A DLC"
+    });
+    add(`MAR-${Number(suffix) + 100}`, "MARAVILLAS", "A DLC", era, "DLC");
+  }
+  const allSuggestion = api.suggestOptimalRun(run, ["Base Leader", "DLC Leader"]);
+  const baseSuggestion = api.suggestOptimalRun(
+    api.filterChallengesByCollection(run, "base"),
+    ["Base Leader", "DLC Leader"]
+  );
+  assert.equal(allSuggestion.leader, "DLC Leader");
+  assert.equal(baseSuggestion.leader, "Base Leader");
+  for (const era of ["antiguedad", "exploracion", "moderna"]) {
+    assert.equal(allSuggestion.civilizations[era].labelEn, "A DLC");
+    assert.equal(baseSuggestion.civilizations[era].labelEn, "Z Base");
+  }
+
+  api.setCollectionMode("all");
+  assert.equal(api.getActiveChallenges().length, 3);
+  assert.equal(api.state.progressMap.get("DLC-DONE").notas, "DLC note");
+  assert.equal(JSON.stringify(Object.fromEntries(api.state.progressMap)), savedProgressBefore);
+});
+
+test("collection XP totals accept only positive finite numeric rewards", () => {
+  const { api } = createAppHarness();
+  const records = [
+    { ID: "BASE-1", ORIGEN: "BASE", XP: 50, ESTADO: true, FECHA_COMPLETADO: "2026-03-10" },
+    { ID: "BASE-2", ORIGEN: "BASE", XP: 25, ESTADO: false },
+    { ID: "DLC-1", ORIGEN: "DLC", XP: 75, ESTADO: true },
+    { ID: "DLC-2", ORIGEN: "DLC", XP: "900", ESTADO: true },
+    { ID: "INVALID-1", ORIGEN: "BASE", XP: 0, ESTADO: true },
+    { ID: "INVALID-2", ORIGEN: "BASE", XP: -5, ESTADO: true },
+    { ID: "INVALID-3", ORIGEN: "BASE", XP: Number.NaN, ESTADO: true },
+    { ID: "INVALID-4", ORIGEN: "BASE", XP: Number.POSITIVE_INFINITY, ESTADO: true }
+  ];
+
+  const all = api.calculateXpStats(records);
+  const base = api.calculateXpStats(api.filterChallengesByCollection(records, "base"));
+  const zeroProgress = api.calculateXpStats(records.map(record => ({ ...record, ESTADO: false })));
+  assert.equal(all.xpTotal, 150);
+  assert.equal(all.xpEarned, 125);
+  assert.equal(all.xpPercent, 83);
+  assert.equal(all.completionPercent, 88);
+  assert.equal(base.xpTotal, 75);
+  assert.equal(base.xpEarned, 50);
+  assert.equal(base.xpPercent, 67);
+  assert.equal(base.completionPercent, 83);
+  assert.equal(zeroProgress.xpEarned, 0);
+  assert.equal(zeroProgress.xpPercent, 0);
+  assert.deepEqual(JSON.parse(JSON.stringify(api.calculateXpStats([]))), {
+    xpEarned: 0,
+    xpTotal: 0,
+    xpPercent: 0,
+    total: 0,
+    completed: 0,
+    completionPercent: 0,
+    datedCompleted: 0,
+    undatedCompleted: 0
+  });
+});
+
+test("daily activity aggregates local dates, streaks, and months while ignoring missing or invalid dates", () => {
+  const { api } = createAppHarness();
+  const records = [
+    { ID: "A", ESTADO: true, FECHA_COMPLETADO: "2026-03-10" },
+    { ID: "B", ESTADO: true, FECHA_COMPLETADO: "2026-03-10" },
+    { ID: "C", ESTADO: true, FECHA_COMPLETADO: "2026-03-09" },
+    { ID: "D", ESTADO: true, FECHA_COMPLETADO: "2026-03-07" },
+    { ID: "E", ESTADO: true, FECHA_COMPLETADO: "2026-03-01" },
+    { ID: "F", ESTADO: true, FECHA_COMPLETADO: "2026-02-28" },
+    { ID: "G", ESTADO: true, FECHA_COMPLETADO: "2026-03-12" },
+    { ID: "H", ESTADO: true, FECHA_COMPLETADO: "2026-02-30" },
+    { ID: "I", ESTADO: true, FECHA_COMPLETADO: "03/08/2026" },
+    { ID: "J", ESTADO: true, FECHA_COMPLETADO: "" },
+    { ID: "K", ESTADO: false, FECHA_COMPLETADO: "2026-03-10" }
+  ];
+  const activity = api.calculateActivityStats(records, {
+    today: "2026-03-10",
+    heatmapWeeks: 16,
+    monthCount: 12
+  });
+  assert.equal(activity.datedCompletions, 7);
+  assert.equal(activity.heatmap.length, 112);
+  assert.equal(activity.heatmap.find(day => day.date === "2026-03-10").count, 2);
+  assert.equal(activity.currentStreak, 2);
+  assert.equal(activity.bestStreak, 2);
+  assert.deepEqual(JSON.parse(JSON.stringify(activity.mostProductiveDay)), { date: "2026-03-10", count: 2 });
+  assert.equal(activity.months.find(month => month.month === "2026-03").count, 5);
+  assert.equal(activity.months.find(month => month.month === "2026-02").count, 1);
+  assert.equal(api.calculateActivityStats([], { today: "2026-03-10" }).datedCompletions, 0);
+  assert.equal(api.calculateActivityStats([], { today: "2026-03-10" }).bestStreak, 0);
+  assert.deepEqual(Array.from(api.calculateActivityStats([], { today: "2026-03-10" }).months, month => month.count), Array(12).fill(0));
 });
 
 test("cloud payload sanitizer rejects unsafe shapes and filters invalid progress records", () => {

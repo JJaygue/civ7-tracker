@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary" />
   <title>Civ VII · Desafíos</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=20261223f" />
+  <link rel="stylesheet" href="./styles.css?v=20261223g" />
 </head>
 <body>
   <header class="topbar">
@@ -68,6 +68,7 @@
               <span>EN</span>
             </button>
           </div>
+          <button type="button" class="btn btn-secondary" id="btn-open-statistics" data-i18n="statisticsBtn">Estadísticas</button>
           <button type="button" class="btn btn-secondary" id="btn-export" data-i18n="exportBtn">Exportar JSON</button>
           <button type="button" class="btn btn-secondary" id="btn-restore-backup" data-i18n="restoreBackup" disabled>Restaurar copia</button>
           <label class="btn btn-primary" for="input-import">
@@ -248,6 +249,16 @@
             </label>
           </div>
         </div>
+        <div class="collection-toolbar">
+          <label class="collection-mode-field" for="collection-mode">
+            <span data-i18n="collectionLabel">Mi colección</span>
+            <select id="collection-mode" data-i18n-aria="collectionLabel" aria-label="Mi colección">
+              <option value="all" data-i18n="collectionAll">Todo (Base + DLC)</option>
+              <option value="base" data-i18n="collectionBase">Solo juego base</option>
+            </select>
+          </label>
+          <span id="collection-mode-indicator" class="collection-mode-indicator" role="status" aria-live="polite" hidden></span>
+        </div>
       </form>
 
       <div id="active-filters" class="active-filters" hidden></div>
@@ -353,6 +364,14 @@
     </div>
   </dialog>
 
+  <dialog id="statistics-modal" class="statistics-modal" aria-labelledby="statistics-title">
+    <div class="statistics-modal-head">
+      <h2 id="statistics-title" data-i18n="statisticsTitle">Estadísticas</h2>
+      <button type="button" class="btn btn-secondary btn-icon" id="btn-close-statistics" data-i18n-aria="statsClose" data-i18n-title="statsClose" aria-label="Cerrar estadísticas" title="Cerrar estadísticas">✕</button>
+    </div>
+    <div id="statistics-content" class="statistics-content"></div>
+  </dialog>
+
   <dialog id="sync-conflict-dialog" class="sync-dialog" aria-labelledby="sync-conflict-title" aria-describedby="sync-conflict-body">
     <h2 id="sync-conflict-title" data-i18n="syncConflictTitle">Elegir qué progreso usar</h2>
     <p id="sync-conflict-body" data-i18n="syncConflictBody">No se combinará ni sobrescribirá ningún progreso hasta que elijas una opción.</p>
@@ -383,7 +402,7 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=20261223f" defer></script>
+  <script src="./app.js?v=20261223g" defer></script>
   <script type="module" src="./sync.js?v=20261222b"></script>
 </body>
 </html>

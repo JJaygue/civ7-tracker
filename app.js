@@ -1,6 +1,7 @@
 const STORAGE_KEY = "civ7_local_progress_v1";
 const LANG_STORAGE_KEY = "civ7_lang_v1";
 const PLAN_STORAGE_KEY = "civ7_game_plan_v1";
+const COLLECTION_STORAGE_KEY = "civ7_collection_v1";
 const SORT_STORAGE_KEY = "civ7_sort_v1";
 const BACKUP_STORAGE_KEY = "civ7_local_progress_backup_v1";
 const QUARANTINE_STORAGE_KEY = "civ7_local_progress_quarantine_v1";
@@ -233,6 +234,39 @@ const I18N = {
       tutsFeats: "Tutoriales y hazañas",
       milestones: "Hitos acumulativos"
     },
+    collectionLabel: "Mi colección",
+    collectionAll: "Todo (Base + DLC)",
+    collectionBase: "Solo juego base",
+    collectionBaseActive: "Vista limitada al juego base",
+    statisticsBtn: "Estadísticas",
+    statisticsTitle: "Estadísticas",
+    statsClose: "Cerrar estadísticas",
+    statsXpTitle: "XP confirmada",
+    statsXpNote: "El total de XP incluye solo desafíos con recompensa de XP confirmada.",
+    statsXpProgress: "Progreso de XP",
+    statsChallengesProgress: "Progreso de desafíos",
+    statsDated: "Completados con fecha",
+    statsUndated: "Completados sin fecha",
+    statsActivityTitle: "Actividad diaria",
+    statsNoActivity: "Aún no hay desafíos completados con fecha.",
+    statsHeatmapAria: "Actividad diaria de las últimas 16 semanas",
+    statsLess: "Menos",
+    statsMore: "Más",
+    statsCurrentStreak: "Racha actual",
+    statsBestStreak: "Mejor racha",
+    statsDayUnit: "días",
+    statsMostProductive: "Día más productivo",
+    statsNoProductiveDay: "Sin actividad registrada",
+    statsMonthTitle: "Progreso mensual · últimos 12 meses",
+    statsMonthAria: "Desafíos completados por mes",
+    statsMonthCell: (month, count) => `${month}: ${count} completados`,
+    statsMilestonesTitle: "Hitos destacados",
+    statsCategoriesComplete: "Categorías/líderes al 100%",
+    statsCivilizationsComplete: "Civilizaciones completadas",
+    statsWondersComplete: "Maravillas completadas",
+    statsCompletionSummary: (done, total, pct) => `${done} / ${total} desafíos (${pct}%)`,
+    statsXpSummary: (earned, total) => `${earned} / ${total} XP`,
+    statsHeatmapCell: (date, count) => `${date}: ${count} completados`,
     chipCategory: "Categoría",
     chipEra: "Era",
     chipOrigin: "Origen",
@@ -434,6 +468,39 @@ const I18N = {
       tutsFeats: "Tutorials & Feats",
       milestones: "Cumulative Milestones"
     },
+    collectionLabel: "My collection",
+    collectionAll: "All (Base + DLC)",
+    collectionBase: "Base game only",
+    collectionBaseActive: "Showing base game only",
+    statisticsBtn: "Statistics",
+    statisticsTitle: "Statistics",
+    statsClose: "Close statistics",
+    statsXpTitle: "Confirmed XP",
+    statsXpNote: "Total XP includes only challenges with a confirmed XP reward.",
+    statsXpProgress: "XP progress",
+    statsChallengesProgress: "Challenge progress",
+    statsDated: "Completed with a date",
+    statsUndated: "Completed without a date",
+    statsActivityTitle: "Daily activity",
+    statsNoActivity: "No challenges with a completion date yet.",
+    statsHeatmapAria: "Daily activity for the last 16 weeks",
+    statsLess: "Less",
+    statsMore: "More",
+    statsCurrentStreak: "Current streak",
+    statsBestStreak: "Best streak",
+    statsDayUnit: "days",
+    statsMostProductive: "Most productive day",
+    statsNoProductiveDay: "No activity recorded",
+    statsMonthTitle: "Monthly progress · last 12 months",
+    statsMonthAria: "Completed challenges by month",
+    statsMonthCell: (month, count) => `${month}: ${count} completed`,
+    statsMilestonesTitle: "Highlights",
+    statsCategoriesComplete: "Categories/leaders at 100%",
+    statsCivilizationsComplete: "Civilizations completed",
+    statsWondersComplete: "Wonders completed",
+    statsCompletionSummary: (done, total, pct) => `${done} / ${total} challenges (${pct}%)`,
+    statsXpSummary: (earned, total) => `${earned} / ${total} XP`,
+    statsHeatmapCell: (date, count) => `${date}: ${count} completed`,
     chipCategory: "Category",
     chipEra: "Age",
     chipOrigin: "Source",
@@ -463,9 +530,18 @@ function getSavedSort() {
   }
 }
 
+function getSavedCollectionMode() {
+  try {
+    return localStorage.getItem(COLLECTION_STORAGE_KEY) === "base" ? "base" : "all";
+  } catch {
+    return "all";
+  }
+}
+
 const state = {
   lang: getLang(),
   sortBy: getSavedSort(),
+  collectionMode: getSavedCollectionMode(),
   syncStatus: { key: "ready", isError: false },
   initError: "",
   catalog: [],
@@ -540,6 +616,12 @@ const els = {
   filterCount: document.getElementById("filter-count"),
   filterControls: document.getElementById("filter-controls"),
   btnGamePlan: document.getElementById("btn-game-plan"),
+  collectionMode: document.getElementById("collection-mode"),
+  collectionModeIndicator: document.getElementById("collection-mode-indicator"),
+  btnOpenStatistics: document.getElementById("btn-open-statistics"),
+  statisticsModal: document.getElementById("statistics-modal"),
+  btnCloseStatistics: document.getElementById("btn-close-statistics"),
+  statisticsContent: document.getElementById("statistics-content"),
   planModal: document.getElementById("game-plan-modal"),
   btnClosePlan: document.getElementById("btn-close-plan"),
   planLeader: document.getElementById("plan-leader"),
@@ -790,6 +872,167 @@ function matchesCompletionActivity(challenge, period, today = getLocalDateKey())
   if (period === "today") return completedDay === todayDay;
   if (period === "7days") return completedDay <= todayDay && completedDay >= todayDay - 6;
   return false;
+}
+
+function filterChallengesByCollection(challenges, mode = "all") {
+  if (mode !== "base") return challenges.slice();
+  return challenges.filter(challenge => {
+    const origin = normalizeText(challenge.ORIGEN);
+    return origin === "base" || origin === "juego base" || origin === "base game";
+  });
+}
+
+function calculateXpStats(challenges) {
+  const completed = challenges.filter(challenge => challenge.ESTADO);
+  const xpFor = challenge =>
+    typeof challenge.XP === "number" && Number.isFinite(challenge.XP) && challenge.XP > 0
+      ? challenge.XP
+      : 0;
+  const xpTotal = challenges.reduce((total, challenge) => total + xpFor(challenge), 0);
+  const xpEarned = completed.reduce((total, challenge) => total + xpFor(challenge), 0);
+  const datedCompleted = completed.filter(challenge =>
+    Number.isFinite(getDateKeyDayNumber(challenge.FECHA_COMPLETADO))
+  ).length;
+  const total = challenges.length;
+  const completedCount = completed.length;
+  return {
+    xpEarned,
+    xpTotal,
+    xpPercent: xpTotal ? Math.round((xpEarned / xpTotal) * 100) : 0,
+    total,
+    completed: completedCount,
+    completionPercent: total ? Math.round((completedCount / total) * 100) : 0,
+    datedCompleted,
+    undatedCompleted: completedCount - datedCompleted
+  };
+}
+
+function dayNumberToDateKey(dayNumber) {
+  return new Date(dayNumber * 86400000).toISOString().slice(0, 10);
+}
+
+function calculateActivityStats(challenges, {
+  today = getLocalDateKey(),
+  heatmapWeeks = 16,
+  monthCount = 12
+} = {}) {
+  const todayDay = getDateKeyDayNumber(today);
+  if (!Number.isFinite(todayDay)) {
+    return {
+      datedCompletions: 0,
+      heatmap: [],
+      currentStreak: 0,
+      bestStreak: 0,
+      mostProductiveDay: null,
+      months: []
+    };
+  }
+
+  const allDateCounts = new Map();
+  for (const challenge of challenges) {
+    if (!challenge.ESTADO) continue;
+    const dateKey = String(challenge.FECHA_COMPLETADO || "");
+    if (!Number.isFinite(getDateKeyDayNumber(dateKey))) continue;
+    allDateCounts.set(dateKey, (allDateCounts.get(dateKey) || 0) + 1);
+  }
+
+  const datedCompletions = [...allDateCounts.values()].reduce((sum, count) => sum + count, 0);
+  const dateCounts = new Map([...allDateCounts].filter(([dateKey]) =>
+    getDateKeyDayNumber(dateKey) <= todayDay
+  ));
+  const weekDay = new Date(todayDay * 86400000).getUTCDay();
+  const startDay = todayDay - ((weekDay + 6) % 7) - (Math.max(1, Math.floor(heatmapWeeks)) - 1) * 7;
+  const heatmap = Array.from({ length: Math.max(1, Math.floor(heatmapWeeks)) * 7 }, (_, index) => {
+    const date = dayNumberToDateKey(startDay + index);
+    const count = dateCounts.get(date) || 0;
+    return {
+      date,
+      count,
+      level: count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 6 ? 3 : 4
+    };
+  });
+
+  let currentStreak = 0;
+  let streakCursor = todayDay;
+  if (!dateCounts.has(dayNumberToDateKey(streakCursor)) &&
+      dateCounts.has(dayNumberToDateKey(streakCursor - 1))) {
+    streakCursor--;
+  }
+  while (dateCounts.has(dayNumberToDateKey(streakCursor))) {
+    currentStreak++;
+    streakCursor--;
+  }
+
+  const sortedDays = [...dateCounts.keys()]
+    .map(getDateKeyDayNumber)
+    .sort((a, b) => a - b);
+  let bestStreak = 0;
+  let runningStreak = 0;
+  let previousDay = NaN;
+  for (const day of sortedDays) {
+    runningStreak = day === previousDay + 1 ? runningStreak + 1 : 1;
+    bestStreak = Math.max(bestStreak, runningStreak);
+    previousDay = day;
+  }
+
+  const mostProductiveDay = [...dateCounts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] || null;
+
+  const [year, month] = today.split("-").map(Number);
+  const months = Array.from({ length: Math.max(1, Math.floor(monthCount)) }, (_, index) => {
+    const date = new Date(Date.UTC(year, month - 1 - (Math.max(1, Math.floor(monthCount)) - index - 1), 1));
+    const monthKey = `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
+    const count = [...dateCounts.entries()].reduce((sum, [dateKey, value]) =>
+      dateKey.startsWith(monthKey) ? sum + value : sum, 0
+    );
+    return { month: monthKey, count };
+  });
+
+  return {
+    datedCompletions,
+    heatmap,
+    currentStreak,
+    bestStreak,
+    mostProductiveDay: mostProductiveDay
+      ? { date: mostProductiveDay[0], count: mostProductiveDay[1] }
+      : null,
+    months
+  };
+}
+
+function calculateMilestoneStats(challenges) {
+  const categories = new Map();
+  const civilizations = [];
+  const wonders = [];
+  for (const challenge of challenges) {
+    const category = String(challenge.CATEGORIA || "").trim();
+    if (category) {
+      const progress = categories.get(category) || { total: 0, completed: 0 };
+      progress.total++;
+      if (challenge.ESTADO) progress.completed++;
+      categories.set(category, progress);
+    }
+
+    if (normalizeEraKey(challenge.ERA) === "todas") continue;
+    if (/^CIV-/i.test(String(challenge.ID || ""))) civilizations.push(challenge);
+    if (/^MAR-/i.test(String(challenge.ID || ""))) wonders.push(challenge);
+  }
+  return {
+    completedCategories: [...categories.values()].filter(item => item.total && item.total === item.completed).length,
+    totalCategories: categories.size,
+    completedCivilizations: civilizations.filter(challenge => challenge.ESTADO).length,
+    totalCivilizations: civilizations.length,
+    completedWonders: wonders.filter(challenge => challenge.ESTADO).length,
+    totalWonders: wonders.length
+  };
+}
+
+function calculateCollectionStats(challenges, options = {}) {
+  return {
+    xp: calculateXpStats(challenges),
+    activity: calculateActivityStats(challenges, options),
+    milestones: calculateMilestoneStats(challenges)
+  };
 }
 
 function getCategoryDisplayName(rawCategory, challenge = null) {
@@ -1433,6 +1676,10 @@ function getMergedChallenges() {
   });
 }
 
+function getActiveChallenges() {
+  return filterChallengesByCollection(getMergedChallenges(), state.collectionMode);
+}
+
 /* --- I18N --- */
 function applyStaticTranslations() {
   const tr = t();
@@ -1536,7 +1783,7 @@ function matchesOrigin(challengeOrigin, filterOrigin) {
 function getFiltered() {
   const q = normalizeText(state.filters.search);
   const eraFilter = state.filters.era ? normalizeEraKey(state.filters.era) : "";
-  const items = getMergedChallenges();
+  const items = getActiveChallenges();
 
   const matched = items.filter(d => {
     if (state.filters.categoria && d.CATEGORIA !== state.filters.categoria) return false;
@@ -1586,6 +1833,8 @@ function syncQuickFilterButtons() {
 
   const activeOrigin = String(state.filters.origen || "").toUpperCase();
   document.querySelectorAll(".origin-btn[data-origin]").forEach(btn => {
+    const disabled = state.collectionMode === "base" && btn.dataset.origin === "DLC";
+    btn.disabled = disabled;
     const on = String(btn.dataset.origin || "").toUpperCase() === activeOrigin;
     btn.classList.toggle("is-active", on);
     btn.setAttribute("aria-pressed", String(on));
@@ -1683,9 +1932,101 @@ function renderCategoryList(targetEl, entries) {
   }).join("");
 }
 
+function formatStatisticsNumber(value) {
+  return new Intl.NumberFormat(state.lang === "en" ? "en" : "es", {
+    maximumFractionDigits: 1
+  }).format(value);
+}
+
+function renderStatistics() {
+  if (!els.statisticsContent) return;
+  const tr = t();
+  const challenges = getActiveChallenges();
+  const stats = calculateCollectionStats(challenges, { today: getLocalDateKey() });
+  const { xp, activity, milestones } = stats;
+  const xpTotalForBar = Math.max(1, xp.xpTotal);
+  const xpBarValue = Math.min(xp.xpEarned, xp.xpTotal);
+  const weekdays = state.lang === "en" ? ["M", "", "W", "", "F", "", ""] : ["L", "", "X", "", "V", "", ""];
+  const heatmap = activity.datedCompletions
+    ? `<div class="stats-heatmap-scroll">
+        <div class="stats-heatmap-layout" role="group" aria-label="${escapeHtml(tr.statsHeatmapAria)}">
+          <div class="stats-weekdays" aria-hidden="true">${weekdays.map(day => `<span>${day}</span>`).join("")}</div>
+          <div class="stats-heatmap-grid">
+            ${activity.heatmap.map(day =>
+              `<span class="stats-heatmap-cell" data-level="${day.level}" role="img" title="${escapeHtml(tr.statsHeatmapCell(day.date, day.count))}" aria-label="${escapeHtml(tr.statsHeatmapCell(day.date, day.count))}"></span>`
+            ).join("")}
+          </div>
+        </div>
+      </div>`
+    : `<p class="stats-empty">${escapeHtml(tr.statsNoActivity)}</p>`;
+  const legend = `<div class="stats-heatmap-legend"><span>${escapeHtml(tr.statsLess)}</span>${[0, 1, 2, 3, 4].map(level =>
+    `<span class="stats-heatmap-cell" data-level="${level}" aria-hidden="true"></span>`
+  ).join("")}<span>${escapeHtml(tr.statsMore)}</span></div>`;
+  const productive = activity.mostProductiveDay
+    ? `${activity.mostProductiveDay.date} · ${activity.mostProductiveDay.count}`
+    : tr.statsNoProductiveDay;
+  const monthMax = Math.max(1, ...activity.months.map(month => month.count));
+  const months = activity.months.map(item => {
+    const [year, month] = item.month.split("-").map(Number);
+    const label = new Intl.DateTimeFormat(state.lang === "en" ? "en" : "es", { month: "short" })
+      .format(new Date(year, month - 1, 1))
+      .replace(/\.$/, "");
+    const barHeight = Math.round((item.count / monthMax) * 100);
+    const labelText = tr.statsMonthCell(label, item.count);
+    return `<div class="stats-month-item" role="img" aria-label="${escapeHtml(labelText)}" title="${escapeHtml(labelText)}">
+      <span class="stats-month-value">${item.count}</span>
+      <span class="stats-month-track"><span style="height:${barHeight}%"></span></span>
+      <span class="stats-month-label">${escapeHtml(label)}</span>
+    </div>`;
+  }).join("");
+  const xpProgressText = tr.statsXpSummary(formatStatisticsNumber(xp.xpEarned), formatStatisticsNumber(xp.xpTotal));
+  const challengeProgressText = tr.statsCompletionSummary(
+    xp.completed,
+    xp.total,
+    xp.completionPercent
+  );
+  const streakSuffix = `${tr.statsDayUnit}`;
+  els.statisticsContent.innerHTML = `
+    <section class="stats-card stats-xp-card" aria-labelledby="stats-xp-heading">
+      <h3 id="stats-xp-heading">${escapeHtml(tr.statsXpTitle)}</h3>
+      <div class="stats-metric-line"><strong>${escapeHtml(xpProgressText)}</strong><span>${xp.xpPercent}%</span></div>
+      <div class="stats-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${xpTotalForBar}" aria-valuenow="${xpBarValue}" aria-valuetext="${escapeHtml(`${xpProgressText} (${xp.xpPercent}%)`)}">
+        <span style="width:${xp.xpPercent}%"></span>
+      </div>
+      <p class="stats-note">${escapeHtml(tr.statsXpNote)}</p>
+      <div class="stats-completion-row">
+        <div><span>${escapeHtml(tr.statsChallengesProgress)}</span><strong>${escapeHtml(challengeProgressText)}</strong></div>
+        <div><span>${escapeHtml(tr.statsDated)}</span><strong>${xp.datedCompleted}</strong></div>
+        <div><span>${escapeHtml(tr.statsUndated)}</span><strong>${xp.undatedCompleted}</strong></div>
+      </div>
+    </section>
+    <section class="stats-card" aria-labelledby="stats-activity-heading">
+      <h3 id="stats-activity-heading">${escapeHtml(tr.statsActivityTitle)}</h3>
+      ${heatmap}
+      ${legend}
+      <div class="stats-activity-metrics">
+        <div><span>${escapeHtml(tr.statsCurrentStreak)}</span><strong>${activity.currentStreak} ${escapeHtml(streakSuffix)}</strong></div>
+        <div><span>${escapeHtml(tr.statsBestStreak)}</span><strong>${activity.bestStreak} ${escapeHtml(streakSuffix)}</strong></div>
+        <div><span>${escapeHtml(tr.statsMostProductive)}</span><strong>${escapeHtml(productive)}</strong></div>
+      </div>
+    </section>
+    <section class="stats-card" aria-labelledby="stats-month-heading">
+      <h3 id="stats-month-heading">${escapeHtml(tr.statsMonthTitle)}</h3>
+      <div class="stats-month-chart" role="group" aria-label="${escapeHtml(tr.statsMonthAria)}">${months}</div>
+    </section>
+    <section class="stats-card" aria-labelledby="stats-milestones-heading">
+      <h3 id="stats-milestones-heading">${escapeHtml(tr.statsMilestonesTitle)}</h3>
+      <div class="stats-milestone-grid">
+        <div><span>${escapeHtml(tr.statsCategoriesComplete)}</span><strong>${milestones.completedCategories} / ${milestones.totalCategories}</strong></div>
+        <div><span>${escapeHtml(tr.statsCivilizationsComplete)}</span><strong>${milestones.completedCivilizations} / ${milestones.totalCivilizations}</strong></div>
+        <div><span>${escapeHtml(tr.statsWondersComplete)}</span><strong>${milestones.completedWonders} / ${milestones.totalWonders}</strong></div>
+      </div>
+    </section>`;
+}
+
 function renderProgress() {
   const tr = t();
-  const items = getMergedChallenges();
+  const items = getActiveChallenges();
   const total = items.length;
   const done = items.filter(d => d.ESTADO).length;
   const pct = total ? Math.round((done / total) * 100) : 0;
@@ -1696,6 +2037,13 @@ function renderProgress() {
     els.globalBar.setAttribute("aria-valuemax", String(total));
     els.globalBar.setAttribute("aria-valuenow", String(done));
     els.globalBar.setAttribute("aria-valuetext", tr.globalText(done, total, pct));
+  }
+  if (els.collectionMode && els.collectionMode.value !== state.collectionMode) {
+    els.collectionMode.value = state.collectionMode;
+  }
+  if (els.collectionModeIndicator) {
+    els.collectionModeIndicator.hidden = state.collectionMode !== "base";
+    els.collectionModeIndicator.textContent = tr.collectionBaseActive;
   }
   if (els.sidebarButtonLabel) {
     els.sidebarButtonLabel.textContent = state.filters.categoria
@@ -1754,6 +2102,7 @@ function renderProgress() {
 
   renderCategoryList(els.foundationList, foundationCats);
   renderCategoryList(els.leaderList, leaderCats);
+  if (els.statisticsModal?.open) renderStatistics();
 }
 
 function renderGrid() {
@@ -1763,7 +2112,7 @@ function renderGrid() {
   const remaining = filtered.length - visible.length;
 
   if (els.resultsCount) {
-    els.resultsCount.textContent = tr.resultsCount(visible.length, filtered.length, state.catalog.length);
+    els.resultsCount.textContent = tr.resultsCount(visible.length, filtered.length, getActiveChallenges().length);
   }
 
   if (!visible.length) {
@@ -1873,6 +2222,35 @@ function renderAll(resetPage = false) {
   renderGrid();
 }
 
+function setCollectionMode(mode) {
+  const nextMode = mode === "base" ? "base" : "all";
+  if (state.collectionMode === nextMode) return;
+  state.collectionMode = nextMode;
+  if (nextMode === "base" && normalizeText(state.filters.origen) === "dlc") {
+    state.filters.origen = "";
+  }
+  try {
+    localStorage.setItem(COLLECTION_STORAGE_KEY, nextMode);
+  } catch {
+    setSyncStatus("saveError", true);
+    showStorageNotice("storageWriteError");
+  }
+
+  runSuggestion = null;
+  renderAll(true);
+  if (els.planModal?.open) {
+    const hadSuggestion = Boolean(els.planSuggestion && !els.planSuggestion.hidden);
+    populateRunSelectors();
+    renderRunGroups();
+    if (hadSuggestion) {
+      runSuggestion = suggestOptimalRun(getActiveChallenges(), getLeaderCategoryKeys(), {
+        includeMilestones: Boolean(els.planIncludeMilestones?.checked)
+      });
+      renderPlanSuggestion(runSuggestion);
+    }
+  }
+}
+
 function resetFilters() {
   clearTimeout(searchTimer);
   searchTimer = null;
@@ -1917,7 +2295,7 @@ function getCivEraMap() {
     all: new Map()
   };
 
-  for (const ch of state.catalog) {
+  for (const ch of getActiveChallenges()) {
     const cat = normalizeText(ch.CATEGORIA);
     const sub = String(ch.SUBCATEGORIA || "").trim();
     if (!sub) continue;
@@ -1941,7 +2319,7 @@ function populateRunSelectors() {
   const saved = loadSavedPlanConfig() || {};
 
   const leadersMap = new Map();
-  for (const ch of state.catalog) {
+  for (const ch of getActiveChallenges()) {
     const cat = normalizeText(ch.CATEGORIA);
     const subLabel = getSubcategoryDisplayName(ch) || String(ch.SUBCATEGORIA || "").trim();
     const leaderRaw = getLeaderName(ch);
@@ -2025,11 +2403,10 @@ function getPlanCriticalTypes(challenge, selectedEra) {
 
 function sumPendingXP(challenges) {
   return challenges.reduce((total, challenge) => {
-    if (challenge.ESTADO || challenge.XP === null || challenge.XP === undefined || challenge.XP === "") {
+    if (challenge.ESTADO || typeof challenge.XP !== "number" || !Number.isFinite(challenge.XP) || challenge.XP <= 0) {
       return total;
     }
-    const xp = Number(challenge.XP);
-    return Number.isFinite(xp) && xp > 0 ? total + xp : total;
+    return total + challenge.XP;
   }, 0);
 }
 
@@ -2124,6 +2501,7 @@ function suggestOptimalRun(challenges, leaderCategoryKeys = [], { includeMilesto
         )[0];
         return {
           era,
+          name: pair.subcategory,
           subcategory: pair.subcategory,
           labelEs: pair.labelEs || pair.subcategory,
           labelEn: pair.labelEn || pair.subcategory,
@@ -2179,7 +2557,7 @@ function buildRunGroups({
   const selectedCivSet = new Set(selectedCivKeys);
   const eraKey = normalizeEraKey(era);
 
-  const pending = getMergedChallenges().filter(ch => {
+  const pending = getActiveChallenges().filter(ch => {
     if (ch.ESTADO) return false;
     if (onlyMeta && !ch.ES_META) return false;
     if (onlyCritical && !getPlanCriticalTypes(ch, era).length) return false;
@@ -2423,7 +2801,7 @@ function renderPlanSuggestion(suggestion, unavailable = false) {
 }
 
 function applyOptimalRunSuggestion() {
-  runSuggestion = suggestOptimalRun(getMergedChallenges(), getLeaderCategoryKeys(), {
+  runSuggestion = suggestOptimalRun(getActiveChallenges(), getLeaderCategoryKeys(), {
     includeMilestones: Boolean(els.planIncludeMilestones?.checked)
   });
   if (!runSuggestion) {
@@ -2495,6 +2873,20 @@ function bindEvents() {
     }, 120);
   });
 
+  els.collectionMode?.addEventListener("change", () => {
+    setCollectionMode(els.collectionMode.value);
+  });
+
+  els.btnOpenStatistics?.addEventListener("click", () => {
+    renderStatistics();
+    els.statisticsModal?.showModal?.();
+  });
+
+  els.btnCloseStatistics?.addEventListener("click", () => els.statisticsModal?.close?.());
+  els.statisticsModal?.addEventListener("click", e => {
+    if (e.target === els.statisticsModal) els.statisticsModal.close();
+  });
+
   els.sortSelect?.addEventListener("change", () => {
     state.sortBy = els.sortSelect.value;
     try {
@@ -2529,7 +2921,7 @@ function bindEvents() {
   });
 
   els.btnShowAll?.addEventListener("click", () => {
-    state.visibleLimit = state.catalog.length;
+    state.visibleLimit = getActiveChallenges().length;
     renderGrid();
   });
 
@@ -2807,7 +3199,7 @@ function bindEvents() {
     .forEach(el => el.addEventListener("change", renderRunGroups));
 
   els.btnSuggestRun?.addEventListener("click", () => {
-    runSuggestion = suggestOptimalRun(getMergedChallenges(), getLeaderCategoryKeys(), {
+    runSuggestion = suggestOptimalRun(getActiveChallenges(), getLeaderCategoryKeys(), {
       includeMilestones: Boolean(els.planIncludeMilestones?.checked)
     });
     renderPlanSuggestion(runSuggestion);
