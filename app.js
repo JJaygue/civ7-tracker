@@ -1670,6 +1670,9 @@ function renderGrid() {
   if (els.grid) {
     els.grid.innerHTML = visible.map(d => {
       const catKey = normalizeText(d.CATEGORIA);
+      const isTutorial = catKey === "tutoriales" || catKey === "tutorials";
+      const isLeaderTriumph = String(d.ID || "").startsWith("LID-") &&
+        /^Triumph:\s/i.test(String(d.REQUISITO_EN || ""));
       const subDisplay = getSubcategoryDisplayName(d);
       const showSub = allowsSubcategory(d.CATEGORIA) && Boolean(subDisplay);
       const catDisplay = getCategoryDisplayName(d.CATEGORIA, d);
@@ -1678,8 +1681,11 @@ function renderGrid() {
       const requirementDisplay = getChallengeRequirement(d);
       const descriptionDisplay = getChallengeDescription(d);
       const normalizedTitle = normalizeText(titleDisplay);
-      const detailRequirement = normalizeText(requirementDisplay) !== normalizedTitle ? requirementDisplay : "";
-      const detailDescription = normalizeText(descriptionDisplay) !== normalizedTitle ? descriptionDisplay : "";
+      const cardRequirementDisplay = isTutorial ? requirementDisplay : isLeaderTriumph ? descriptionDisplay : "";
+      const detailRequirement = !isTutorial && !isLeaderTriumph &&
+        normalizeText(requirementDisplay) !== normalizedTitle ? requirementDisplay : "";
+      const detailDescription = !isLeaderTriumph &&
+        normalizeText(descriptionDisplay) !== normalizedTitle ? descriptionDisplay : "";
       const hasDetails = Boolean(detailRequirement || detailDescription);
       const xpBadge = typeof d.XP === "number" && Number.isFinite(d.XP)
         ? `<span class="badge badge-xp">${escapeHtml(`${d.XP} XP`)}</span>`
@@ -1721,6 +1727,7 @@ function renderGrid() {
                   ${xpBadge}
                 </div>
                 <h2 class="card-title ${officialTitle ? "card-title-official" : ""}">${escapeHtml(titleDisplay)}</h2>
+                ${cardRequirementDisplay ? `<p class="card-requirement">${escapeHtml(cardRequirementDisplay)}</p>` : ""}
               </div>
             </div>
             ${iconHtml}

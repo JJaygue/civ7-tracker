@@ -59,13 +59,16 @@ function createAppHarness(initialStorage = {}) {
     `${sourceWithoutBootstrap}
 globalThis.__civ7Test = {
   state,
+  els,
   loadProgress,
   saveProgress,
   importProgressFile,
   restoreProgressBackup,
   normalizeAssetPath,
   isEraOrLater,
-  buildRunGroups
+  buildRunGroups,
+  getFiltered,
+  renderGrid
 };`,
     context,
     { filename: sourcePath }
@@ -154,6 +157,67 @@ test("data JSON schema, IDs, categories, and paired eras are consistent", () => 
     uniqueIds: ids.size,
     pairedWonderCivilizations: wonders.size
   };
+});
+
+test("Tutorial cards show the localized requirement and search matches it", () => {
+  const { api } = createAppHarness();
+  const tutorial = challenges.find(challenge => challenge.ID === "TUT-001");
+  api.state.catalog = [tutorial];
+  api.state.filters.search = "";
+  api.state.lang = "es";
+  api.els.grid = { innerHTML: "" };
+  api.els.resultsCount = null;
+  api.els.paginationBar = { hidden: false };
+  api.els.btnLoadMore = { textContent: "" };
+
+  api.renderGrid();
+  assert.match(api.els.grid.innerHTML, /<h2 class="card-title card-title-official">Hic Sunt Dracones<\/h2>/);
+  assert.match(api.els.grid.innerHTML, /<p class="card-requirement">EXPLORA 100 CASILLAS<\/p>/);
+  assert.match(api.els.grid.innerHTML, /class="badge badge-xp">10 XP<\/span>/);
+  assert.doesNotMatch(api.els.grid.innerHTML, /card-detail|details-toggle/);
+
+  api.state.lang = "en";
+  api.renderGrid();
+  assert.match(api.els.grid.innerHTML, /<h2 class="card-title card-title-official">Hic Sunt Dracones<\/h2>/);
+  assert.match(api.els.grid.innerHTML, /<p class="card-requirement">Explore 100 tiles\.<\/p>/);
+
+  api.state.filters.search = "explore 100 tiles";
+  const searchResults = api.getFiltered();
+  assert.equal(searchResults.length, 1);
+  assert.equal(searchResults[0].ID, "TUT-001");
+
+  api.state.lang = "es";
+  api.state.filters.search = "casillas";
+  const spanishSearchResults = api.getFiltered();
+  assert.equal(spanishSearchResults.length, 1);
+  assert.equal(spanishSearchResults[0].ID, "TUT-001");
+});
+
+test("Leader Triumph cards show the localized title and objective", () => {
+  const { api } = createAppHarness();
+  const triumph = challenges.find(challenge => challenge.ID === "LID-EDW-003");
+  api.state.catalog = [triumph];
+  api.state.filters.search = "";
+  api.els.grid = { innerHTML: "" };
+  api.els.resultsCount = null;
+  api.els.paginationBar = { hidden: false };
+  api.els.btnLoadMore = { textContent: "" };
+
+  api.state.lang = "es";
+  api.renderGrid();
+  assert.match(api.els.grid.innerHTML, /<h2 class="card-title card-title-official">Maravillas del Mundo Antiguo<\/h2>/);
+  assert.match(api.els.grid.innerHTML, /<p class="card-requirement">\(Primero en\) construir 7 maravillas\.<\/p>/);
+  assert.doesNotMatch(api.els.grid.innerHTML, /card-detail|details-toggle/);
+
+  api.state.lang = "en";
+  api.renderGrid();
+  assert.match(api.els.grid.innerHTML, /<h2 class="card-title card-title-official">Wonders of the Ancient World<\/h2>/);
+  assert.match(api.els.grid.innerHTML, /<p class="card-requirement">\(First to\) Build 7 Wonders\.<\/p>/);
+
+  api.state.filters.search = "Build 7 Wonders";
+  const searchResults = api.getFiltered();
+  assert.equal(searchResults.length, 1);
+  assert.equal(searchResults[0].ID, "LID-EDW-003");
 });
 
 test("real app.js import, backup, restore, and quarantine protect progress", async () => {

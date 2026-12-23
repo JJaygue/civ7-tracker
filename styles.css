@@ -937,6 +937,15 @@ select {
   color: var(--gold);
 }
 
+.card-requirement {
+  margin: 0.4rem 0 0;
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .card.is-done .card-title {
   color: #bbf7d0;
 }
