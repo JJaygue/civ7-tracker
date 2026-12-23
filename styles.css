@@ -488,8 +488,6 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  position: sticky;
-  top: 5.5rem;
 }
 
 .panel-summary {
@@ -504,10 +502,27 @@ textarea:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.55rem;
 }
 
 .panel-summary::-webkit-details-marker {
   display: none;
+}
+
+.panel-summary::after {
+  content: "";
+  width: 0.48rem;
+  height: 0.48rem;
+  flex: 0 0 0.48rem;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.sidebar-details[open] > .panel-summary::after {
+  border-color: var(--gold);
+  transform: rotate(45deg);
 }
 
 .summary-hint {
@@ -523,9 +538,11 @@ textarea:focus-visible {
   gap: 0.38rem;
 }
 
-.progress-list--scroll {
-  max-height: 380px;
-  overflow-y: auto;
+.progress-list--leaders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0 0.6rem 0.7rem;
 }
 
 .kofi-support-link {
@@ -602,6 +619,52 @@ textarea:focus-visible {
 .progress-btn.is-active {
   background: var(--gold-soft);
   border-color: rgba(227, 190, 104, 0.45);
+}
+
+.progress-btn--leader {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.5rem;
+}
+
+.leader-card-heading {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.leader-card-name {
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.leader-card-progress {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.leader-card-count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.leader-card-progress .progress-track {
+  height: 4px;
 }
 
 .progress-row-head {
@@ -1535,9 +1598,6 @@ select {
   .progress-btn,
   .panel-summary {
     min-height: 44px;
-  }
-  .progress-list--scroll {
-    max-height: none;
   }
   .search-row-controls:not([hidden]) {
     padding-top: 0.55rem;

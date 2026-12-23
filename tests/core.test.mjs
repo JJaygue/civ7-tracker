@@ -55,7 +55,7 @@ test("service worker routing ignores external and non-GET requests and selects c
   assert.equal(classify("https://firestore.googleapis.com/firestore/v1", "GET", origin), "ignore");
   assert.equal(classify(`${origin}/civ7-tracker/data/challenges.json`, "POST", origin), "ignore");
   assert.equal(classify(`${origin}/civ7-tracker/`, "GET", origin, "navigate"), "network-first");
-  assert.equal(classify(`${origin}/civ7-tracker/app.js?v=20261223i`, "GET", origin), "network-first");
+  assert.equal(classify(`${origin}/civ7-tracker/app.js?v=20261223l`, "GET", origin), "network-first");
   assert.equal(classify(`${origin}/civ7-tracker/styles.css`, "GET", origin), "network-first");
   assert.equal(classify(`${origin}/civ7-tracker/data/categories.json`, "GET", origin), "network-first");
   assert.equal(classify(`${origin}/civ7-tracker/assets/icons/antiquity.png`, "GET", origin), "cache-first");
@@ -65,8 +65,10 @@ test("service worker routing ignores external and non-GET requests and selects c
   assert.equal(syntax.status, 0, syntax.stderr || syntax.error?.message);
 });
 
-function createAppHarness(initialStorage = {}) {
+function createAppHarness(initialStorage = {}, options = {}) {
   const values = new Map(Object.entries(initialStorage));
+  const frameCallbacks = [];
+  const scrollCalls = [];
   const localStorage = {
     getItem(key) {
       return values.has(key) ? values.get(key) : null;
@@ -87,10 +89,21 @@ function createAppHarness(initialStorage = {}) {
     title: ""
   };
   const window = {
-    matchMedia: () => ({ matches: false }),
+    matchMedia: query => ({
+      matches: query === "(prefers-reduced-motion: reduce)" && Boolean(options.prefersReducedMotion)
+    }),
+    scrollY: 0,
+    scrollTo: options => scrollCalls.push(options),
+    getComputedStyle: () => ({ position: "static", top: "0px" }),
     confirm: () => true
   };
-  const context = vm.createContext({ localStorage, document, window, console });
+  const context = vm.createContext({
+    localStorage,
+    document,
+    window,
+    console,
+    requestAnimationFrame: callback => frameCallbacks.push(callback)
+  });
   const sourcePath = path.join(ROOT, "app.js");
   const appSource = fs.readFileSync(sourcePath, "utf8");
   const sourceWithoutBootstrap = appSource.replace(/\ninit\(\);\s*$/, "\n");
@@ -101,6 +114,8 @@ function createAppHarness(initialStorage = {}) {
 globalThis.__civ7Test = {
   state,
   els,
+  handleCategorySelectionClick,
+  handleChallengeCompletionChange,
   loadProgress,
   saveProgress,
   importProgressFile,
@@ -136,8 +151,70 @@ globalThis.__civ7Test = {
     { filename: sourcePath }
   );
 
-  return { api: context.__civ7Test, values };
+  return { api: context.__civ7Test, values, frameCallbacks, scrollCalls };
 }
+
+test("sidebar sections start collapsed and the leader list uses compact two-column cards", () => {
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const styles = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+  const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+  const sections = [...html.matchAll(/<details class="sidebar-details panel">([\s\S]*?)<\/details>/g)];
+
+  assert.equal(sections.length, 3);
+  for (const [, section] of sections) {
+    const summary = section.match(/<summary\b[^>]*>/)?.[0] || "";
+    assert.match(summary, /aria-expanded="false"/);
+    assert.match(section, /data-i18n="(?:eraTitle|foundationTitle|leadersTitle)"/);
+  }
+  assert.match(html, /id="leader-progress-list" class="progress-list progress-list--leaders"/);
+  assert.match(styles, /\.progress-list--leaders\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s);
+  assert.doesNotMatch(styles, /\.progress-list--scroll/);
+  assert.doesNotMatch(styles.match(/\.sidebar\s*\{[^}]*\}/s)?.[0] || "", /position:\s*sticky/);
+  assert.match(app, /section\.addEventListener\("toggle", syncExpanded\)/);
+  assert.match(app, /class="progress-btn progress-btn--leader/);
+  assert.match(app, /class="leader-card-count">\$\{c\.done\}\/\$\{c\.total\}/);
+  assert.match(app, /els\.leaderList\?\.addEventListener\("click", e => handleCategorySelectionClick\(e, true\)\)/);
+  assert.match(app, /els\.foundationList\?\.addEventListener\("click", handleCategorySelectionClick\)/);
+});
+
+test("leader selection scrolls to results but marking a challenge does not", () => {
+  const { api, frameCallbacks, scrollCalls } = createAppHarness();
+  api.els.resultsToolbar = { getBoundingClientRect: () => ({ top: 200 }) };
+
+  api.handleCategorySelectionClick({
+    target: {
+      closest: () => ({ dataset: { categoria: "Leader B" } })
+    }
+  }, true);
+  assert.equal(api.state.filters.categoria, "Leader B");
+  assert.equal(frameCallbacks.length, 1);
+  frameCallbacks.shift()();
+  assert.equal(scrollCalls.length, 1);
+  assert.equal(scrollCalls[0].top, 188);
+  assert.equal(scrollCalls[0].behavior, "smooth");
+
+  api.state.catalog = [{ ID: "CHECK-001", CATEGORIA: "Leader B", ERA: "MODERNA" }];
+  api.handleChallengeCompletionChange({
+    target: {
+      classList: { contains: className => className === "card-check" },
+      closest: () => ({ dataset: { id: "CHECK-001" } }),
+      checked: true
+    }
+  });
+  assert.equal(api.state.progressMap.get("CHECK-001").estado, true);
+  assert.equal(frameCallbacks.length, 0);
+  assert.equal(scrollCalls.length, 1);
+
+  const reducedMotionHarness = createAppHarness({}, { prefersReducedMotion: true });
+  reducedMotionHarness.api.els.resultsToolbar = { getBoundingClientRect: () => ({ top: 200 }) };
+  reducedMotionHarness.api.handleCategorySelectionClick({
+    target: {
+      closest: () => ({ dataset: { categoria: "Leader B" } })
+    }
+  }, true);
+  reducedMotionHarness.frameCallbacks.shift()();
+  assert.equal(reducedMotionHarness.scrollCalls[0].behavior, "auto");
+});
 
 test("data JSON schema, IDs, categories, and paired eras are consistent", () => {
   assert.ok(Array.isArray(challenges));

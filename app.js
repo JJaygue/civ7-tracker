@@ -652,6 +652,7 @@ const els = {
   btnReset: document.getElementById("btn-reset-filters"),
   activeFilters: document.getElementById("active-filters"),
   resultsCount: document.getElementById("results-count"),
+  resultsToolbar: document.querySelector(".results-toolbar"),
   grid: document.getElementById("challenges-grid"),
   paginationBar: document.getElementById("pagination-bar"),
   btnLoadMore: document.getElementById("btn-load-more"),
@@ -2416,7 +2417,7 @@ function renderActiveFilterChips() {
   updateFilterCount();
 }
 
-function renderCategoryList(targetEl, entries) {
+function renderCategoryList(targetEl, entries, compactLeaders = false) {
   if (!targetEl) return;
   targetEl.innerHTML = entries.map(c => {
     const p = c.total ? Math.round((c.done / c.total) * 100) : 0;
@@ -2426,6 +2427,20 @@ function renderCategoryList(targetEl, entries) {
     const iconHtml = icon
       ? `<img class="leader-icon" src="${escapeHtml(icon)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
       : "";
+    if (compactLeaders) {
+      return `
+        <button type="button" class="progress-btn progress-btn--leader ${isActive ? "is-active" : ""}" data-categoria="${escapeHtml(c.name)}" aria-label="${escapeHtml(`${displayName} ${c.done}/${c.total}`)}" aria-pressed="${isActive}">
+          <span class="leader-card-heading">
+            ${iconHtml}
+            <span class="leader-card-name" title="${escapeHtml(displayName)}">${escapeHtml(displayName)}</span>
+          </span>
+          <span class="leader-card-progress">
+            <span class="leader-card-count">${c.done}/${c.total}</span>
+            <span class="progress-track" aria-hidden="true"><span class="progress-fill" style="width:${p}%"></span></span>
+          </span>
+        </button>
+      `;
+    }
     return `
       <button type="button" class="progress-btn ${isActive ? "is-active" : ""}" data-categoria="${escapeHtml(c.name)}" aria-pressed="${isActive}">
         <div class="progress-row-head">
@@ -2607,7 +2622,7 @@ function renderProgress() {
     .sort((a, b) => b.done - a.done || getCategoryDisplayName(a.name).localeCompare(getCategoryDisplayName(b.name), locale));
 
   renderCategoryList(els.foundationList, foundationCats);
-  renderCategoryList(els.leaderList, leaderCats);
+  renderCategoryList(els.leaderList, leaderCats, true);
   if (els.statisticsModal?.open) renderStatistics();
 }
 
@@ -2718,6 +2733,59 @@ function renderGrid() {
 
   if (els.paginationBar) els.paginationBar.hidden = remaining <= 0;
   if (els.btnLoadMore) els.btnLoadMore.textContent = tr.loadMore(Math.min(PAGE_SIZE, remaining));
+}
+
+function scrollToChallengeList() {
+  const target = els.resultsToolbar;
+  if (!target || typeof window.scrollTo !== "function") return;
+
+  requestAnimationFrame(() => {
+    const stickyElements = [
+      document.querySelector(".topbar"),
+      els.filtersForm,
+      els.storageNotice && !els.storageNotice.hidden ? els.storageNotice : null
+    ];
+    let stickyBottom = 0;
+    for (const element of stickyElements) {
+      if (!element) continue;
+      const style = window.getComputedStyle(element);
+      if (style.position !== "sticky" && style.position !== "fixed") continue;
+      const top = Number.parseFloat(style.top);
+      stickyBottom = Math.max(
+        stickyBottom,
+        (Number.isFinite(top) ? top : 0) + element.getBoundingClientRect().height
+      );
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const top = window.scrollY + target.getBoundingClientRect().top - stickyBottom - 12;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: reducedMotion ? "auto" : "smooth"
+    });
+  });
+}
+
+function handleCategorySelectionClick(e, scrollToList = false) {
+  const button = e.target.closest("[data-categoria]");
+  if (!button) return;
+  state.filters.categoria = state.filters.categoria === button.dataset.categoria ? "" : button.dataset.categoria;
+  renderAll(true);
+  if (!desktopMedia.matches) setSidebarOpen(false);
+  if (scrollToList) scrollToChallengeList();
+}
+
+function handleChallengeCompletionChange(e) {
+  if (!e.target.classList.contains("card-check")) return;
+  const id = e.target.closest(".card")?.dataset.id;
+  if (!id) return;
+  const checked = e.target.checked;
+  updateEntry(id, {
+    estado: checked,
+    fecha_completado: checked ? getLocalDateKey() : ""
+  });
+  renderProgress();
+  renderGrid();
 }
 
 function renderAll(resetPage = false) {
@@ -3339,6 +3407,14 @@ function applyOptimalRunSuggestion() {
 
 /* --- EVENTS --- */
 function bindEvents() {
+  for (const section of els.sidebarDetails) {
+    const summary = section.querySelector("summary");
+    if (!summary) continue;
+    const syncExpanded = () => summary.setAttribute("aria-expanded", String(section.open));
+    section.addEventListener("toggle", syncExpanded);
+    syncExpanded();
+  }
+
   els.filtersForm?.addEventListener("submit", e => e.preventDefault());
 
   updateOnlineStatus();
@@ -3537,15 +3613,8 @@ function bindEvents() {
     if (!desktopMedia.matches) setSidebarOpen(false);
   });
 
-  const onCategoryClick = e => {
-    const b = e.target.closest("[data-categoria]");
-    if (!b) return;
-    state.filters.categoria = state.filters.categoria === b.dataset.categoria ? "" : b.dataset.categoria;
-    renderAll(true);
-    if (!desktopMedia.matches) setSidebarOpen(false);
-  };
-  els.foundationList?.addEventListener("click", onCategoryClick);
-  els.leaderList?.addEventListener("click", onCategoryClick);
+  els.foundationList?.addEventListener("click", handleCategorySelectionClick);
+  els.leaderList?.addEventListener("click", e => handleCategorySelectionClick(e, true));
 
   els.activeFilters?.addEventListener("click", e => {
     const chip = e.target.closest("[data-clear]");
@@ -3601,18 +3670,7 @@ function bindEvents() {
     renderGrid();
   });
 
-  els.grid?.addEventListener("change", e => {
-    if (!e.target.classList.contains("card-check")) return;
-    const id = e.target.closest(".card")?.dataset.id;
-    if (!id) return;
-    const checked = e.target.checked;
-    updateEntry(id, {
-      estado: checked,
-      fecha_completado: checked ? getLocalDateKey() : ""
-    });
-    renderProgress();
-    renderGrid();
-  });
+  els.grid?.addEventListener("change", handleChallengeCompletionChange);
 
   els.grid?.addEventListener("input", e => {
     if (!e.target.classList.contains("card-notes")) return;

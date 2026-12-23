@@ -16,7 +16,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./assets/pwa/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=20261223j" />
+  <link rel="stylesheet" href="./styles.css?v=20261223l" />
 </head>
 <body>
   <header class="topbar">
@@ -141,28 +141,28 @@
         </span>
       </a>
       <nav id="sidebar-navigation" data-i18n-aria="sidebarNavigation" aria-label="Navegación por desafíos">
-        <details class="sidebar-details panel" open>
-          <summary class="panel-summary">
+        <details class="sidebar-details panel">
+          <summary class="panel-summary" aria-expanded="false">
             <span data-i18n="eraTitle">Progreso por era</span>
             <span class="summary-hint" data-i18n="filterHint">Filtrar</span>
           </summary>
           <div id="era-progress-list" class="progress-list"></div>
         </details>
 
-        <details class="sidebar-details panel" open>
-          <summary class="panel-summary">
+        <details class="sidebar-details panel">
+          <summary class="panel-summary" aria-expanded="false">
             <span data-i18n="foundationTitle">Fundación</span>
             <span class="summary-hint" data-i18n="pathHint">Ruta</span>
           </summary>
           <div id="foundation-progress-list" class="progress-list"></div>
         </details>
 
-        <details class="sidebar-details panel" open>
-          <summary class="panel-summary">
+        <details class="sidebar-details panel">
+          <summary class="panel-summary" aria-expanded="false">
             <span data-i18n="leadersTitle">Líderes</span>
             <span class="summary-hint" data-i18n="iconsHint">Iconos</span>
           </summary>
-          <div id="leader-progress-list" class="progress-list progress-list--scroll"></div>
+          <div id="leader-progress-list" class="progress-list progress-list--leaders"></div>
         </details>
       </nav>
     </aside>
@@ -436,7 +436,7 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=20261223j" defer></script>
+  <script src="./app.js?v=20261223l" defer></script>
   <script type="module" src="./sync.js?v=20261222b"></script>
 </body>
 </html>
