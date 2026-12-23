@@ -516,6 +516,61 @@ textarea:focus-visible {
   overflow-y: auto;
 }
 
+.kofi-support-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-top: 0.15rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(227, 190, 104, 0.28);
+  border-radius: var(--radius-md);
+  background: rgba(227, 190, 104, 0.045);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.kofi-support-link:hover {
+  border-color: rgba(227, 190, 104, 0.55);
+  background: rgba(227, 190, 104, 0.09);
+  transform: translateY(-1px);
+}
+
+.kofi-support-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.kofi-support-link > svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  color: var(--gold);
+}
+
+.kofi-support-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.kofi-support-label {
+  color: var(--gold);
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.kofi-support-subtitle {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
 .progress-btn {
   width: 100%;
   text-align: left;

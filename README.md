@@ -86,3 +86,5 @@ Estas comprobaciones también se ejecutan en **GitHub Actions** (`.github/workfl
 1. Ve a **Settings → Pages** en el repositorio de GitHub.
 2. En **Build and deployment → Source**, elige **Deploy from a branch**.
 3. Selecciona la rama `main` y la carpeta `/ (root)` y pulsa **Save**.
+
+¿Te resulta útil? [Apoya el proyecto en Ko-fi](https://ko-fi.com/jjaygue).
