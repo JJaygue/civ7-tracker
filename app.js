@@ -40,6 +40,7 @@ let searchTimer = null;
 let copyFeedbackTimer = null;
 let runSuggestion = null;
 let currentShareCardData = null;
+let deferredInstallPrompt = null;
 
 const CATEGORY_I18N = {
   tutoriales: { es: "Tutoriales", en: "Tutorials" },
@@ -77,6 +78,8 @@ const I18N = {
     closeSidebar: "Cerrar navegación",
     openActions: "Abrir acciones",
     closeActions: "Cerrar acciones",
+    installApp: "Instalar app",
+    offlineStatus: "Sin conexión (modo local)",
     actionsMenu: "Acciones",
     languageLabel: "Idioma / Language",
     filtersBtn: "Filtros",
@@ -328,6 +331,8 @@ const I18N = {
     closeSidebar: "Close navigation",
     openActions: "Open actions",
     closeActions: "Close actions",
+    installApp: "Install app",
+    offlineStatus: "Offline (local mode)",
     actionsMenu: "Actions",
     languageLabel: "Language",
     filtersBtn: "Filters",
@@ -629,6 +634,8 @@ const state = {
 
 const els = {
   syncStatus: document.getElementById("sync-status"),
+  offlineStatus: document.getElementById("offline-status"),
+  btnInstallApp: document.getElementById("btn-install-app"),
   globalText: document.getElementById("global-progress-text"),
   globalBar: document.getElementById("global-progress-bar"),
   eraList: document.getElementById("era-progress-list"),
@@ -1612,6 +1619,42 @@ function setSyncStatus(key, isError = false) {
   const tr = t();
   els.syncStatus.textContent = typeof tr[key] === "string" ? tr[key] : key;
   els.syncStatus.className = `status-pill ${isError ? "status-offline" : "status-ok"}`;
+}
+
+function isStandaloneApp() {
+  const standaloneDisplay = typeof window.matchMedia === "function" &&
+    window.matchMedia("(display-mode: standalone)").matches;
+  return standaloneDisplay ||
+    (typeof navigator !== "undefined" && navigator.standalone === true);
+}
+
+function updateInstallButton() {
+  if (els.btnInstallApp) {
+    els.btnInstallApp.hidden = !deferredInstallPrompt || isStandaloneApp();
+  }
+}
+
+function updateOnlineStatus() {
+  if (els.offlineStatus) {
+    els.offlineStatus.hidden =
+      typeof navigator === "undefined" || navigator.onLine !== false;
+  }
+}
+
+function registerServiceWorker() {
+  if (
+    typeof navigator === "undefined" ||
+    !navigator.serviceWorker ||
+    typeof location === "undefined"
+  ) {
+    return;
+  }
+  const localHost = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(location.hostname);
+  if (location.protocol !== "https:" && !localHost) return;
+
+  navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(error => {
+    console.error("Service worker registration failed:", error);
+  });
 }
 
 function hasActiveFilters() {
@@ -3271,6 +3314,32 @@ function applyOptimalRunSuggestion() {
 function bindEvents() {
   els.filtersForm?.addEventListener("submit", e => e.preventDefault());
 
+  updateOnlineStatus();
+  updateInstallButton();
+  window.addEventListener("online", updateOnlineStatus);
+  window.addEventListener("offline", updateOnlineStatus);
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    updateInstallButton();
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    updateInstallButton();
+  });
+  els.btnInstallApp?.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    const promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    updateInstallButton();
+    try {
+      await promptEvent.prompt();
+      await promptEvent.userChoice;
+    } catch (error) {
+      console.error("PWA installation prompt failed:", error);
+    }
+  });
+
   const onViewportChange = () => syncResponsiveControls();
   if (desktopMedia.addEventListener) {
     desktopMedia.addEventListener("change", onViewportChange);
@@ -3875,6 +3944,7 @@ async function init() {
   initializeChangelogNotice();
   syncResponsiveControls();
   bindEvents();
+  registerServiceWorker();
 
   try {
     await loadCatalog();

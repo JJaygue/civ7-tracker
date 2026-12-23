@@ -13,8 +13,10 @@
   <meta property="og:url" content="https://jjaygue.github.io/civ7-tracker/" />
   <meta name="twitter:card" content="summary" />
   <title>Civ VII · Desafíos</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./assets/pwa/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=20261223h" />
+  <link rel="stylesheet" href="./styles.css?v=20261223i" />
 </head>
 <body>
   <header class="topbar">
@@ -26,6 +28,7 @@
             <h1 class="brand-title" data-i18n="brandTitle">Civ VII · Desafíos</h1>
             <span class="badge-mode" data-i18n="modeBadge">LOCAL</span>
             <span id="sync-status" class="status-pill status-ok">Listo</span>
+            <span id="offline-status" class="offline-status" data-i18n="offlineStatus" role="status" aria-live="polite" hidden>Sin conexión (modo local)</span>
           </div>
           <p class="brand-subtitle" data-i18n="brandSubtitle">Seguimiento de hitos, líderes, eras y estrategias</p>
         </div>
@@ -69,6 +72,7 @@
             </button>
           </div>
           <button type="button" class="btn btn-secondary" id="btn-open-statistics" data-i18n="statisticsBtn">Estadísticas</button>
+          <button type="button" class="btn btn-secondary" id="btn-install-app" data-i18n="installApp" hidden>Instalar app</button>
           <button type="button" class="btn btn-secondary btn-changelog" id="btn-open-changelog" aria-label="Abrir novedades" title="Abrir novedades">
             <span data-i18n="changelogBtn">Novedades</span>
             <span id="changelog-indicator" class="changelog-indicator" aria-hidden="true" hidden></span>
@@ -432,7 +436,7 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=20261223h" defer></script>
+  <script src="./app.js?v=20261223i" defer></script>
   <script type="module" src="./sync.js?v=20261222b"></script>
 </body>
 </html>

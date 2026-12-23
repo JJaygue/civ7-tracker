@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import test, { after } from "node:test";
@@ -23,6 +24,46 @@ const challenges = readJson("data/challenges.json");
 const categories = readJson("data/categories.json");
 const civIcons = readJson("data/civ-icons.json");
 let summary = {};
+
+test("PWA manifest uses relative scope and references existing icons", () => {
+  const manifest = readJson("manifest.json");
+  assert.equal(manifest.start_url.startsWith("/"), false);
+  assert.equal(manifest.scope.startsWith("/"), false);
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.short_name, "Civ VII Tracker");
+  assert.deepEqual(
+    manifest.icons.map(icon => icon.sizes).sort(),
+    ["192x192", "512x512"]
+  );
+  for (const icon of manifest.icons) {
+    assert.equal(icon.src.startsWith("/"), false);
+    assert.equal(fs.existsSync(path.resolve(ROOT, icon.src)), true, `${icon.src} must exist`);
+  }
+});
+
+test("service worker routing ignores external and non-GET requests and selects cache strategies", () => {
+  const swPath = path.join(ROOT, "sw.js");
+  const swSource = fs.readFileSync(swPath, "utf8");
+  const context = vm.createContext({
+    URL,
+    self: { addEventListener: () => {} }
+  });
+  vm.runInContext(swSource, context, { filename: swPath });
+  const classify = context.classifyServiceWorkerRequest;
+  const origin = "https://jjaygue.github.io";
+
+  assert.equal(classify("https://firestore.googleapis.com/firestore/v1", "GET", origin), "ignore");
+  assert.equal(classify(`${origin}/civ7-tracker/data/challenges.json`, "POST", origin), "ignore");
+  assert.equal(classify(`${origin}/civ7-tracker/`, "GET", origin, "navigate"), "network-first");
+  assert.equal(classify(`${origin}/civ7-tracker/app.js?v=20261223i`, "GET", origin), "network-first");
+  assert.equal(classify(`${origin}/civ7-tracker/styles.css`, "GET", origin), "network-first");
+  assert.equal(classify(`${origin}/civ7-tracker/data/categories.json`, "GET", origin), "network-first");
+  assert.equal(classify(`${origin}/civ7-tracker/assets/icons/antiquity.png`, "GET", origin), "cache-first");
+  assert.equal(classify(`${origin}/civ7-tracker/assets/pwa/icon-192.png`, "GET", origin), "cache-first");
+
+  const syntax = spawnSync(process.execPath, ["--check", swPath], { encoding: "utf8" });
+  assert.equal(syntax.status, 0, syntax.stderr || syntax.error?.message);
+});
 
 function createAppHarness(initialStorage = {}) {
   const values = new Map(Object.entries(initialStorage));
