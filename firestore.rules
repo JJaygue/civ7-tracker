@@ -1,0 +1,83 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function hasValidPlannerFields(planner) {
+      return planner.leader is string && planner.leader.size() <= 100 &&
+        planner.era is string &&
+        planner.era in ['', 'ANTIGÜEDAD', 'EXPLORACIÓN', 'MODERNA'] &&
+        planner.civAnt is string && planner.civAnt.size() <= 100 &&
+        planner.civExp is string && planner.civExp.size() <= 100 &&
+        planner.civMod is string && planner.civMod.size() <= 100 &&
+        planner.onlyMeta is bool &&
+        planner.includeMilestones is bool;
+    }
+
+    function isValidPlanner(planner) {
+      return planner == null || (
+        planner is map && (
+          (
+            planner.keys().hasAll([
+              'leader', 'era', 'civAnt', 'civExp', 'civMod',
+              'onlyMeta', 'includeMilestones'
+            ]) &&
+            planner.keys().hasOnly([
+              'leader', 'era', 'civAnt', 'civExp', 'civMod',
+              'onlyMeta', 'includeMilestones'
+            ]) &&
+            planner.keys().size() == 7 &&
+            hasValidPlannerFields(planner)
+          ) ||
+          (
+            planner.keys().hasAll([
+              'leader', 'era', 'civAnt', 'civExp', 'civMod',
+              'difficulty', 'victory', 'onlyPending', 'onlyMeta',
+              'includeMilestones', 'onlyCritical'
+            ]) &&
+            planner.keys().hasOnly([
+              'leader', 'era', 'civAnt', 'civExp', 'civMod',
+              'difficulty', 'victory', 'onlyPending', 'onlyMeta',
+              'includeMilestones', 'onlyCritical'
+            ]) &&
+            planner.keys().size() == 11 &&
+            hasValidPlannerFields(planner) &&
+            planner.difficulty is string &&
+            planner.difficulty in ['any', 'deity'] &&
+            planner.victory is string &&
+            planner.victory in ['any', 'cultural', 'military', 'economic', 'scientific'] &&
+            planner.onlyPending is bool &&
+            planner.onlyCritical is bool
+          )
+        )
+      );
+    }
+
+    function isValidUserDoc(data) {
+      return data.keys().hasAll(['version', 'updatedAt', 'progress', 'planner']) &&
+        data.keys().hasOnly(['version', 'updatedAt', 'progress', 'planner']) &&
+        data.version is int &&
+        data.version == 1 &&
+        data.updatedAt == request.time &&
+        data.progress is map &&
+        data.progress.size() <= 4000 &&
+        isValidPlanner(data.planner);
+    }
+
+    match /users/{uid} {
+      allow get: if isOwner(uid);
+      allow list: if false;
+      allow create, update: if isOwner(uid) && isValidUserDoc(request.resource.data);
+      allow delete: if isOwner(uid);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+// Rules Playground: owner get/write succeeds; another uid is denied; list is denied; extra email field is denied.

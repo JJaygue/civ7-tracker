@@ -1,0 +1,112 @@
+[
+  {
+    "id": "crossroads_of_the_world",
+    "group": "collections",
+    "name": {
+      "es": "Crossroads of the World",
+      "en": "Crossroads of the World"
+    },
+    "leaders": ["ADA LOVELACE", "SIMON BOLIVAR"],
+    "civilizations": ["CARTAGO", "GRAN BRETAÑA", "BULGARIA", "NEPAL"],
+    "wonders": ["MACHAPUCHARE", "MONTE FUJI", "VIHREN", "VINICUNCA"]
+  },
+  {
+    "id": "right_to_rule",
+    "group": "collections",
+    "name": {
+      "es": "Right to Rule",
+      "en": "Right to Rule"
+    },
+    "leaders": ["GENGIS KAN", "LAKSHMIBAI"],
+    "civilizations": ["ASIRIA", "DAI VIET", "KAYAR", "SILLA"],
+    "wonders": ["GRAN BAZAR", "MAUSOLEO DE HALICARNASO", "MEZQUITA UBUDIAH", "WAT XIENG THONG"]
+  },
+  {
+    "id": "tides_of_power",
+    "group": "collections",
+    "name": {
+      "es": "Tides of Power",
+      "en": "Tides of Power"
+    },
+    "leaders": ["EDWARD TEACH", "SAYYIDA AL HURRA"],
+    "civilizations": ["REPUBLICA DE LOS PIRATAS", "TONGA", "IMPERIO OTOMANO", "ISLANDIA"],
+    "wonders": ["GRAN FARO", "NAN MADOL", "GRAN AGUJERO AZUL", "MAPU'A VAEA BLOWHOLES"]
+  },
+  {
+    "id": "brush_and_blade",
+    "group": "collections",
+    "name": {
+      "es": "Brush and Blade",
+      "en": "Brush and Blade"
+    },
+    "leaders": ["TOYOTOMI HIDEYOSHI", "YI SUN-SIN"],
+    "civilizations": ["JAPON DE HEIAN", "JAPON DE SENGOKU", "GORYEO", "CHOSON"],
+    "wonders": ["MIREUKSA", "HORNO DE NIRAYAMA", "SEONGSAN ILCHULBONG", "CATARATAS DE NACHI"]
+  },
+  {
+    "id": "hall_of_history",
+    "group": "collections",
+    "name": {
+      "es": "Hall of History",
+      "en": "Hall of History"
+    },
+    "leaders": ["ELIZABETH", "GEORGE WASHINGTON"],
+    "civilizations": ["BABILONIA", "GALIA", "INGLATERRA"],
+    "wonders": []
+  },
+  {
+    "id": "tecumseh_shawnee",
+    "group": "individual",
+    "name": {
+      "es": "Pack de Tecumseh y los shawnees",
+      "en": "Tecumseh and Shawnee Pack"
+    },
+    "leaders": ["TECUMSEH"],
+    "civilizations": ["SHAWNEE"],
+    "wonders": []
+  },
+  {
+    "id": "deluxe_content",
+    "group": "individual",
+    "name": {
+      "es": "Deluxe Content Pack",
+      "en": "Deluxe Content Pack"
+    },
+    "leaders": ["JERJES AQUEMENIDA", "FEDERICO BARROCO"],
+    "civilizations": [],
+    "wonders": []
+  },
+  {
+    "id": "founders_content",
+    "group": "individual",
+    "name": {
+      "es": "Founders Content Pack",
+      "en": "Founders Content Pack"
+    },
+    "leaders": ["HIMIKO CHAMANA", "ASHOKA CONQUISTADOR"],
+    "civilizations": [],
+    "wonders": []
+  },
+  {
+    "id": "napoleon_persona",
+    "group": "individual",
+    "name": {
+      "es": "Persona Pack – Napoleón",
+      "en": "Napoleon Persona Pack"
+    },
+    "leaders": ["NAPOLEON EMPERADOR"],
+    "civilizations": [],
+    "wonders": []
+  },
+  {
+    "id": "other_dlc",
+    "group": "individual",
+    "name": {
+      "es": "Otros DLC (pack sin identificar)",
+      "en": "Other DLC (pack not identified)"
+    },
+    "leaders": [],
+    "civilizations": [],
+    "wonders": []
+  }
+]

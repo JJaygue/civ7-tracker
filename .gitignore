@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+*.log
+.cache/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+/tutorial-demo/
+/tests/
+/scripts/
